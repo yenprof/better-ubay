@@ -1,0 +1,13 @@
+# Data model
+Records: Source, Service, Office, Official, Barangay, Notice, PublicDocument,
+EmergencyContact.
+Shared: id, status (draft|published|archived), verification
+(official|community-verified|unverified), sourceIds, lastReviewed, reviewedBy,
+reviewEveryDays, supersededBy.
+Source: id, title, publisher, url?, filePath?, documentDate, retrievedOn.
+Service: title, category, officeId, whoCanApply, requirements, fees, steps,
+processingTime. Unknown = null.
+- fees: null = unknown, [] = confirmed free.
+- Published needs a source, lastReviewed and reviewedBy.
+- Every officeId and sourceId must exist. Barangays carry PSGC codes.
+- Officials: term start, term end (nullable), holdover flag.

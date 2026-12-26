@@ -1,0 +1,142 @@
+import { z } from 'zod';
+
+export const statusSchema = z.enum(['draft', 'published', 'archived']);
+export const verificationSchema = z.enum([
+  'official',
+  'community-verified',
+  'unverified',
+]);
+
+export const sharedRecordSchema = z.object({
+  id: z.string().min(1),
+  status: statusSchema,
+  verification: verificationSchema,
+  sourceIds: z.array(z.string().min(1)),
+  lastReviewed: z.string().datetime().nullable(),
+  reviewedBy: z.string().min(1).nullable(),
+  reviewEveryDays: z.number().int().positive(),
+  supersededBy: z.string().min(1).nullable(),
+});
+
+export const publishedRecordSchema = sharedRecordSchema.superRefine(
+  (record, context) => {
+    if (record.status !== 'published') return;
+    if (record.sourceIds.length === 0) {
+      context.addIssue({
+        code: 'custom',
+        message: 'Published records require at least one sourceId',
+        path: ['sourceIds'],
+      });
+    }
+    if (!record.lastReviewed) {
+      context.addIssue({
+        code: 'custom',
+        message: 'Published records require lastReviewed',
+        path: ['lastReviewed'],
+      });
+    }
+    if (!record.reviewedBy) {
+      context.addIssue({
+        code: 'custom',
+        message: 'Published records require reviewedBy',
+        path: ['reviewedBy'],
+      });
+    }
+  }
+);
+
+export const sourceSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  publisher: z.string().min(1),
+  url: z.url().nullable(),
+  filePath: z.string().min(1).nullable(),
+  documentDate: z.string().date().nullable(),
+  retrievedOn: z.string().date(),
+});
+
+export const serviceSchema = publishedRecordSchema.extend({
+  title: z.string().min(1),
+  category: z.string().min(1),
+  officeId: z.string().min(1),
+  whoCanApply: z.string().nullable(),
+  requirements: z.array(z.string()).nullable(),
+  fees: z.array(z.string()).nullable(),
+  steps: z.array(z.string()).nullable(),
+  processingTime: z.string().nullable(),
+});
+
+export const officeSchema = publishedRecordSchema.extend({
+  name: z.string().min(1),
+  address: z.string().min(1).nullable(),
+  phone: z.string().min(1).nullable(),
+  email: z.string().email().nullable(),
+  website: z.url().nullable(),
+  parentOfficeId: z.string().min(1).nullable(),
+  barangayIds: z.array(z.string().min(1)),
+});
+
+export const officialSchema = publishedRecordSchema.extend({
+  name: z.string().min(1),
+  officeId: z.string().min(1),
+  position: z.string().min(1),
+  termStart: z.string().date(),
+  termEnd: z.string().date().nullable(),
+  holdover: z.boolean(),
+});
+
+export const barangaySchema = publishedRecordSchema.extend({
+  name: z.string().min(1),
+  psgcCode: z.string().regex(/^\d+$/),
+  municipality: z.string().min(1),
+});
+
+export const noticeSchema = publishedRecordSchema.extend({
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  publishedAt: z.string().datetime(),
+  expiresAt: z.string().datetime().nullable(),
+  severity: z.enum(['routine', 'important', 'urgent']),
+  officeId: z.string().min(1).nullable(),
+});
+
+export const publicDocumentSchema = publishedRecordSchema
+  .extend({
+    title: z.string().min(1),
+    documentType: z.string().min(1),
+    publisher: z.string().min(1),
+    fiscalYear: z.number().int().min(1000).max(9999).nullable(),
+    officeId: z.string().min(1).nullable(),
+    fileFormat: z.string().min(1).nullable(),
+    fileSizeBytes: z.number().int().positive().nullable(),
+    fileUrl: z.url().nullable(),
+    filePath: z.string().min(1).nullable(),
+    documentDate: z.string().date().nullable(),
+  })
+  .superRefine((document, context) => {
+    if (document.status !== 'published') return;
+    if (document.fileUrl === null && document.filePath === null) {
+      context.addIssue({
+        code: 'custom',
+        message: 'Published documents require a fileUrl or filePath',
+        path: ['fileUrl'],
+      });
+    }
+  });
+
+export const emergencyContactSchema = publishedRecordSchema.extend({
+  name: z.string().min(1),
+  phone: z.string().min(1),
+  scope: z.string().min(1),
+  available24Hours: z.boolean(),
+  secondaryReviewRequired: z.literal(true),
+});
+
+export type Source = z.infer<typeof sourceSchema>;
+export type Service = z.infer<typeof serviceSchema>;
+export type Office = z.infer<typeof officeSchema>;
+export type Official = z.infer<typeof officialSchema>;
+export type Barangay = z.infer<typeof barangaySchema>;
+export type Notice = z.infer<typeof noticeSchema>;
+export type PublicDocument = z.infer<typeof publicDocumentSchema>;
+export type EmergencyContact = z.infer<typeof emergencyContactSchema>;

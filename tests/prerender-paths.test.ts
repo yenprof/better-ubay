@@ -1,0 +1,144 @@
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  getPrerenderPaths,
+  staticSitePaths,
+} from '../src/data/prerenderPaths';
+
+const sharedRecord = {
+  verification: 'community-verified',
+  sourceIds: ['fake-source'],
+  lastReviewed: '2026-01-01T00:00:00.000Z',
+  reviewedBy: 'Fake Human Reviewer',
+  reviewEveryDays: 180,
+  supersededBy: null,
+} as const;
+
+const sharedService = {
+  ...sharedRecord,
+  category: 'Test fixture',
+  officeId: 'fake-office',
+  whoCanApply: null,
+  requirements: null,
+  fees: null,
+  steps: null,
+  processingTime: null,
+};
+
+const sharedOffice = {
+  ...sharedRecord,
+  address: null,
+  phone: null,
+  email: null,
+  website: null,
+  parentOfficeId: null,
+  barangayIds: [],
+};
+
+const sharedBarangay = {
+  ...sharedRecord,
+  psgcCode: '000000001',
+  municipality: 'Fake Municipality',
+};
+
+async function writeRecords(
+  root: string,
+  collection: string,
+  records: Record<string, unknown>[]
+) {
+  await mkdir(join(root, 'content', collection), { recursive: true });
+  for (const record of records) {
+    await writeFile(
+      join(root, 'content', collection, `${String(record.id)}.json`),
+      JSON.stringify(record)
+    );
+  }
+}
+
+function recordVersions(
+  prefix: string,
+  base: Record<string, unknown>
+): Record<string, unknown>[] {
+  return [
+    {
+      ...base,
+      id: `fake-published-${prefix}`,
+      status: 'published',
+    },
+    {
+      ...base,
+      id: `fake-draft-${prefix}`,
+      status: 'draft',
+    },
+    {
+      ...base,
+      id: `fake-archived-${prefix}`,
+      status: 'archived',
+    },
+    {
+      ...base,
+      id: `fake-superseded-${prefix}`,
+      status: 'published',
+      supersededBy: `fake-published-${prefix}`,
+    },
+  ];
+}
+
+describe('prerender paths', () => {
+  it('includes static paths and only published, non-superseded details', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'better-ubay-prerender-'));
+    try {
+      await writeRecords(
+        root,
+        'services',
+        recordVersions('service', {
+          ...sharedService,
+          title: 'Fake Service',
+        })
+      );
+      await writeRecords(
+        root,
+        'offices',
+        recordVersions('office', {
+          ...sharedOffice,
+          name: 'Fake Office',
+        })
+      );
+      await writeRecords(
+        root,
+        'barangays',
+        recordVersions('barangay', {
+          ...sharedBarangay,
+          name: 'Fake Barangay',
+        })
+      );
+
+      const paths = await getPrerenderPaths(root);
+
+      for (const staticPath of staticSitePaths) {
+        expect(paths).toContain(staticPath);
+      }
+      expect(paths).toContain('/services/fake-published-service');
+      expect(paths).toContain('/government/offices/fake-published-office');
+      expect(paths).toContain('/barangays/fake-published-barangay');
+
+      for (const excluded of [
+        '/services/fake-draft-service',
+        '/services/fake-archived-service',
+        '/services/fake-superseded-service',
+        '/government/offices/fake-draft-office',
+        '/government/offices/fake-archived-office',
+        '/government/offices/fake-superseded-office',
+        '/barangays/fake-draft-barangay',
+        '/barangays/fake-archived-barangay',
+        '/barangays/fake-superseded-barangay',
+      ]) {
+        expect(paths).not.toContain(excluded);
+      }
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+});

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">Better Ubay</title>
+  <desc id="description">Original circular civic emblem with a rising sun, sea, land, and a U-shaped gateway.</desc>
+  <circle cx="64" cy="64" r="60" fill="#FFFFFF" stroke="#12366F" stroke-width="6"/>
+  <circle cx="64" cy="64" r="52" fill="#EEF4FB"/>
+  <path d="M34 58h60v34H34z" fill="#72B98D"/>
+  <path d="M34 58c14-8 31-12 60 0v15H34z" fill="#43A6A8"/>
+  <path d="M34 73c18-8 38-8 60 0v19H34z" fill="#1C83A4"/>
+  <path d="M34 92c18-7 38-7 60 0v11H34z" fill="#12366F"/>
+  <circle cx="64" cy="48" r="11" fill="#F4C64E"/>
+  <g stroke="#F4C64E" stroke-width="3" stroke-linecap="round">
+    <path d="M64 30v-7"/>
+    <path d="M64 73v-7"/>
+    <path d="M46 48h-7"/>
+    <path d="M89 48h-7"/>
+    <path d="M51 35l-5-5"/>
+    <path d="M77 35l5-5"/>
+  </g>
+  <path d="M40 54V42c0-5 4-9 9-9h30c5 0 9 4 9 9v12" fill="none" stroke="#12366F" stroke-width="7" stroke-linecap="round"/>
+  <path d="M48 42v28c0 11 7 18 16 18s16-7 16-18V42" fill="none" stroke="#12366F" stroke-width="7" stroke-linecap="round"/>
+</svg>

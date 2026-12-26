@@ -1,0 +1,268 @@
+import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { loadCivicContent } from '../src/data/loaders';
+
+const temporaryRoots: string[] = [];
+
+afterEach(async () => {
+  await Promise.all(
+    temporaryRoots.splice(0).map(root =>
+      rm(root, { recursive: true, force: true })
+    )
+  );
+});
+
+async function makeRoot() {
+  const root = await mkdtemp(join(tmpdir(), 'better-ubay-'));
+  temporaryRoots.push(root);
+  for (const directory of [
+    'sources',
+    'services',
+    'offices',
+    'officials',
+    'barangays',
+    'notices',
+    'documents',
+    'emergency',
+  ]) {
+    await mkdir(join(root, 'content', directory), { recursive: true });
+  }
+  return root;
+}
+
+async function writeFakeSource(root: string) {
+  await writeFile(
+    join(root, 'content/sources/fake-source.json'),
+    JSON.stringify({
+      id: 'fake-source',
+      title: 'Fake public source',
+      publisher: 'Fake test publisher',
+      url: null,
+      filePath: null,
+      documentDate: null,
+      retrievedOn: '2026-01-01',
+    })
+  );
+}
+
+function fakePublicDocument(overrides: Record<string, unknown> = {}) {
+  return {
+    id: 'fake-document',
+    status: 'published',
+    verification: 'community-verified',
+    sourceIds: ['fake-source'],
+    lastReviewed: '2026-01-01T00:00:00.000Z',
+    reviewedBy: 'Fake Human Reviewer',
+    reviewEveryDays: 365,
+    supersededBy: null,
+    title: 'Fake public document',
+    documentType: 'Fake report',
+    publisher: 'Fake test publisher',
+    fiscalYear: 2025,
+    officeId: null,
+    fileFormat: 'PDF',
+    fileSizeBytes: 1234,
+    fileUrl: 'https://example.test/fake-document.pdf',
+    filePath: null,
+    documentDate: '2025-01-01',
+    ...overrides,
+  };
+}
+
+describe('content validation', () => {
+  it('accepts an empty content repository', async () => {
+    const root = await makeRoot();
+    await expect(loadCivicContent(root)).resolves.toMatchObject({
+      sources: [],
+      services: [],
+      offices: [],
+      officials: [],
+      barangays: [],
+      notices: [],
+      documents: [],
+      emergency: [],
+    });
+  });
+
+  it('rejects a service with an unknown officeId', async () => {
+    const root = await makeRoot();
+    await writeFile(
+      join(root, 'content/sources/fake-source.json'),
+      JSON.stringify({
+        id: 'fake-source',
+        title: 'Fake public source',
+        publisher: 'Fake test publisher',
+        url: null,
+        filePath: null,
+        documentDate: null,
+        retrievedOn: '2026-01-01',
+      })
+    );
+    await writeFile(
+      join(root, 'content/services/fake-service.json'),
+      JSON.stringify({
+        id: 'fake-service',
+        status: 'published',
+        verification: 'community-verified',
+        sourceIds: ['fake-source'],
+        lastReviewed: '2026-01-01T00:00:00.000Z',
+        reviewedBy: 'Fake Human Reviewer',
+        reviewEveryDays: 180,
+        supersededBy: null,
+        title: 'Fake service',
+        category: 'Fake category',
+        officeId: 'missing-office',
+        whoCanApply: null,
+        requirements: null,
+        fees: null,
+        steps: null,
+        processingTime: null,
+      })
+    );
+
+    await expect(loadCivicContent(root)).rejects.toThrow(
+      'Unknown officeId'
+    );
+  });
+
+  it('rejects a published record with an unknown sourceId', async () => {
+    const root = await makeRoot();
+    await writeFile(
+      join(root, 'content/services/fake-service.json'),
+      JSON.stringify({
+        id: 'fake-service',
+        status: 'published',
+        verification: 'community-verified',
+        sourceIds: ['missing-source'],
+        lastReviewed: '2026-01-01T00:00:00.000Z',
+        reviewedBy: 'Fake Human Reviewer',
+        reviewEveryDays: 180,
+        supersededBy: null,
+        title: 'Fake service',
+        category: 'Fake category',
+        officeId: 'fake-office',
+        whoCanApply: null,
+        requirements: null,
+        fees: null,
+        steps: null,
+        processingTime: null,
+      })
+    );
+
+    await expect(loadCivicContent(root)).rejects.toThrow(
+      'Unknown sourceId'
+    );
+  });
+
+  it('rejects a published document without a fileUrl or filePath', async () => {
+    const root = await makeRoot();
+    await writeFakeSource(root);
+    await writeFile(
+      join(root, 'content/documents/fake-document.json'),
+      JSON.stringify(
+        fakePublicDocument({ fileUrl: null, filePath: null })
+      )
+    );
+
+    await expect(loadCivicContent(root)).rejects.toThrow(
+      'Published documents require a fileUrl or filePath'
+    );
+  });
+
+  it('rejects a document with an unknown officeId', async () => {
+    const root = await makeRoot();
+    await writeFakeSource(root);
+    await writeFile(
+      join(root, 'content/documents/fake-document.json'),
+      JSON.stringify(
+        fakePublicDocument({ officeId: 'missing-office' })
+      )
+    );
+
+    await expect(loadCivicContent(root)).rejects.toThrow(
+      'Unknown officeId'
+    );
+  });
+
+  it('rejects a published document linked to an unpublished office', async () => {
+    const root = await makeRoot();
+    await writeFakeSource(root);
+    await writeFile(
+      join(root, 'content/offices/fake-draft-office.json'),
+      JSON.stringify({
+        id: 'fake-draft-office',
+        status: 'draft',
+        verification: 'unverified',
+        sourceIds: [],
+        lastReviewed: null,
+        reviewedBy: null,
+        reviewEveryDays: 180,
+        supersededBy: null,
+        name: 'Draft Fake Office',
+        address: null,
+        phone: null,
+        email: null,
+        website: null,
+        parentOfficeId: null,
+        barangayIds: [],
+      })
+    );
+    await writeFile(
+      join(root, 'content/documents/fake-document.json'),
+      JSON.stringify(
+        fakePublicDocument({ officeId: 'fake-draft-office' })
+      )
+    );
+
+    await expect(loadCivicContent(root)).rejects.toThrow(
+      'Unpublished officeId'
+    );
+  });
+
+  it('accepts a published document linked to a published office', async () => {
+    const root = await makeRoot();
+    await writeFakeSource(root);
+    await writeFile(
+      join(root, 'content/offices/fake-published-office.json'),
+      JSON.stringify({
+        id: 'fake-published-office',
+        status: 'published',
+        verification: 'community-verified',
+        sourceIds: ['fake-source'],
+        lastReviewed: '2026-01-01T00:00:00.000Z',
+        reviewedBy: 'Fake Human Reviewer',
+        reviewEveryDays: 180,
+        supersededBy: null,
+        name: 'Published Fake Office',
+        address: null,
+        phone: null,
+        email: null,
+        website: null,
+        parentOfficeId: null,
+        barangayIds: [],
+      })
+    );
+    await writeFile(
+      join(root, 'content/documents/fake-document.json'),
+      JSON.stringify(
+        fakePublicDocument({
+          officeId: 'fake-published-office',
+          fileUrl: null,
+          filePath: 'content/documents/fake-document.pdf',
+        })
+      )
+    );
+
+    await expect(loadCivicContent(root)).resolves.toMatchObject({
+      documents: [
+        {
+          id: 'fake-document',
+          officeId: 'fake-published-office',
+          filePath: 'content/documents/fake-document.pdf',
+        },
+      ],
+    });
+  });
+});
