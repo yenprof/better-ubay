@@ -73,4 +73,12 @@ Better Ubay is under active development. Several information directories and ser
 
 ## License
 
-This repository currently uses the CC0 1.0 license; review [LICENSE](LICENSE) before reuse.
+CC0 1.0 Universal applies to Better Ubay's own code and content. The full legal text is in [LICENSE](LICENSE).
+
+Third-party material keeps its own terms:
+
+- Third-party npm packages listed in `package.json` and `package-lock.json` (including React, React Router, Vite, TypeScript, Zod, Lucide, Leaflet, Pagefind, Playwright, and axe-core) retain their respective licenses.
+- The Manrope and Newsreader fonts loaded from Google Fonts retain their respective font licenses.
+- OpenStreetMap map data and tiles remain © OpenStreetMap contributors and subject to the Open Database License and OpenStreetMap's terms.
+- Open-Meteo weather data and API remain subject to Open-Meteo's terms and attribution requirements.
+- Linked or quoted government documents, public records, and other third-party source material remain subject to their original publishers' terms.

@@ -14,6 +14,7 @@ export default [
   route('barangays/:slug', './routes/barangay-detail.tsx'),
   route('news', './routes/news.tsx'),
   route('transparency', './routes/transparency.tsx'),
+  route('transparency/:slug', './routes/document-detail.tsx'),
   route('about', './routes/about.tsx'),
   route('sources', './routes/sources.tsx'),
   route('corrections', './routes/corrections.tsx'),

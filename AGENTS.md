@@ -34,10 +34,19 @@ decision in docs/decisions/ approves it.
 - External APIs need timeout, error, stale and attribution states.
 - Add a dependency only with a reason and after checking compatibility.
 
+## Design skills
+- Repository skills live in `.agents/skills/<name>/SKILL.md`.
+- Use `ubay-design` before changing any page, component, colour, type,
+  imagery or layout.
+- Use `design-references` before proposing a new page design or redesign; log
+  references in `docs/design-references.md`.
+- Use `ux-review` after building or changing a page; capture 360 px and
+  1280 px screenshots and report findings before editing.
+
 ## Workflow for every task
 1. Read docs/PROGRESS.md, then ONLY the current phase file in docs/phases/.
-   Open a docs/ref/ file only when the phase file lists it under "Read".
-   Do not open other phase files. Do one task per session.
+   Open a docs/ref/ file or a skill only when the phase file lists it under
+   "Read". Do not open other phase files. Do one task per session.
 2. State a short plan and the files you will change. For schema, routing,
    dependency or deletion changes, wait for approval.
 3. Make the smallest complete change. One concern per pull request.

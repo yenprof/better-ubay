@@ -1,4 +1,4 @@
-import DirectoryPage from '../../pages/DirectoryPage';
+import TransparencyPage from '../../pages/TransparencyPage';
 
 export function meta() {
   return [
@@ -6,11 +6,11 @@ export function meta() {
     {
       name: 'description',
       content:
-        'Explore public records, budgets, procurement, and accountability information for Ubay, Bohol.',
+        'Browse verified public documents, budgets, procurement notices, reports, and accountability records for Ubay, Bohol.',
     },
   ];
 }
 
 export default function TransparencyRoute() {
-  return <DirectoryPage kind="transparency" />;
+  return <TransparencyPage />;
 }

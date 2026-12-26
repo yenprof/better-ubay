@@ -3,11 +3,13 @@ import {
   emergencyContactSchema,
   officeSchema,
   officialSchema,
+  publicDocumentSchema,
   serviceSchema,
   sourceSchema,
   type Barangay,
   type Office,
   type Official,
+  type PublicDocument,
   type Service,
   type Source,
 } from '../domain/schemas';
@@ -44,6 +46,11 @@ const sourceModules = import.meta.glob('/content/sources/*.json', {
 });
 
 const emergencyModules = import.meta.glob('/content/emergency/*.json', {
+  eager: true,
+  import: 'default',
+});
+
+const documentModules = import.meta.glob('/content/documents/*.json', {
   eager: true,
   import: 'default',
 });
@@ -103,6 +110,18 @@ export function loadPublishedBarangayById(id: string): Barangay | null {
 
 export function loadSources(): Source[] {
   return parseModules(sourceModules, sourceSchema);
+}
+
+export function loadPublishedDocuments(): PublicDocument[] {
+  return parseModules(documentModules, publicDocumentSchema)
+    .filter(isPublishedRecord)
+    .sort((first, second) => first.title.localeCompare(second.title));
+}
+
+export function loadPublishedDocumentById(id: string): PublicDocument | null {
+  return (
+    loadPublishedDocuments().find(document => document.id === id) ?? null
+  );
 }
 
 export function loadEmergencyContactEntries(): EmergencyContactEntry[] {

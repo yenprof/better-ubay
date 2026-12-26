@@ -1,6 +1,14 @@
+import { ExternalLink } from 'lucide-react';
 import { Link } from 'react-router';
+import { siteConfig } from '../data/siteConfig';
 
-export default function Footer() {
+export default function Footer({
+  repoUrl = siteConfig.repoUrl,
+}: {
+  repoUrl?: string | null;
+}) {
+  const trimmedRepoUrl = repoUrl?.trim();
+
   return (
     <footer className="site-footer">
       <div className="footer-inner">
@@ -8,7 +16,7 @@ export default function Footer() {
           <img src="/better-ubay-mark.svg" alt="" />
           <div>
             <strong>Better Ubay</strong>
-            <p>Community unofficial local government portal</p>
+            <p>Community information portal · Ubay, Bohol</p>
           </div>
         </div>
 
@@ -34,8 +42,18 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-base">
-        <span>Independent community information site</span>
-        <span>Ubay · Bohol · Philippines</span>
+        <p className="footer-disclaimer">
+          Community-run, unofficial site. Not a government website.
+        </p>
+        <div className="footer-meta">
+          <span>Cost to the people of Ubay: ₱0</span>
+          {trimmedRepoUrl ? (
+            <a href={trimmedRepoUrl} target="_blank" rel="noreferrer">
+              Open source (CC0) on GitHub
+              <ExternalLink aria-hidden />
+            </a>
+          ) : null}
+        </div>
       </div>
     </footer>
   );

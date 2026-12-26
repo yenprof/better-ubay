@@ -43,6 +43,19 @@ const sharedBarangay = {
   municipality: 'Fake Municipality',
 };
 
+const sharedDocument = {
+  ...sharedRecord,
+  documentType: 'Fake report',
+  publisher: 'Fake Publisher',
+  fiscalYear: 2025,
+  officeId: null,
+  fileFormat: 'PDF',
+  fileSizeBytes: 1234,
+  fileUrl: 'https://example.test/fake-document.pdf',
+  filePath: null,
+  documentDate: '2025-01-01',
+};
+
 async function writeRecords(
   root: string,
   collection: string,
@@ -114,6 +127,14 @@ describe('prerender paths', () => {
           name: 'Fake Barangay',
         })
       );
+      await writeRecords(
+        root,
+        'documents',
+        recordVersions('document', {
+          ...sharedDocument,
+          title: 'Fake Document',
+        })
+      );
 
       const paths = await getPrerenderPaths(root);
 
@@ -123,6 +144,7 @@ describe('prerender paths', () => {
       expect(paths).toContain('/services/fake-published-service');
       expect(paths).toContain('/government/offices/fake-published-office');
       expect(paths).toContain('/barangays/fake-published-barangay');
+      expect(paths).toContain('/transparency/fake-published-document');
 
       for (const excluded of [
         '/services/fake-draft-service',
@@ -134,6 +156,9 @@ describe('prerender paths', () => {
         '/barangays/fake-draft-barangay',
         '/barangays/fake-archived-barangay',
         '/barangays/fake-superseded-barangay',
+        '/transparency/fake-draft-document',
+        '/transparency/fake-archived-document',
+        '/transparency/fake-superseded-document',
       ]) {
         expect(paths).not.toContain(excluded);
       }

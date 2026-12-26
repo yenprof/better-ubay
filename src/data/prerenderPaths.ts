@@ -1,4 +1,9 @@
-import { loadBarangays, loadOffices, loadServices } from './loaders';
+import {
+  loadBarangays,
+  loadOffices,
+  loadPublishedDocuments,
+  loadServices,
+} from './loaders';
 import { isPublishedRecord } from './publishFilter';
 
 export const staticSitePaths = [
@@ -18,10 +23,11 @@ export const staticSitePaths = [
 ] as const;
 
 export async function getPrerenderPaths(root = process.cwd()) {
-  const [services, offices, barangays] = await Promise.all([
+  const [services, offices, barangays, documents] = await Promise.all([
     loadServices(root),
     loadOffices(root),
     loadBarangays(root),
+    loadPublishedDocuments(root),
   ]);
 
   return [
@@ -35,5 +41,6 @@ export async function getPrerenderPaths(root = process.cwd()) {
     ...barangays
       .filter(isPublishedRecord)
       .map(barangay => `/barangays/${barangay.id}`),
+    ...documents.map(document => `/transparency/${document.id}`),
   ];
 }

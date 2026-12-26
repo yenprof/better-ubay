@@ -63,6 +63,44 @@ test('unknown barangay detail fails safely', async ({ page }) => {
   ).toHaveAttribute('href', '/barangays');
 });
 
+test('transparency route exposes a safe empty state', async ({ page }) => {
+  await page.goto('/transparency');
+  await expect(
+    page.getByRole('heading', { name: 'No verified public documents yet' })
+  ).toBeVisible();
+});
+
+test('unknown document detail fails safely', async ({ page }) => {
+  await page.goto('/transparency/fake-not-published');
+  await expect(
+    page.getByRole('heading', { name: 'Verified document unavailable' })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Return to transparency' })
+  ).toHaveAttribute('href', '/transparency');
+});
+
+test('footer shows unofficial status, cost, and source link', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+
+  await expect(footer).toContainText(
+    'Community-run, unofficial site. Not a government website.'
+  );
+  await expect(footer).toContainText('Cost to the people of Ubay: ₱0');
+
+  const githubLink = footer.getByRole('link', {
+    name: 'Open source (CC0) on GitHub',
+  });
+  await expect(githubLink).toHaveAttribute(
+    'href',
+    'https://github.com/yenprof/better-ubay'
+  );
+  await expect(githubLink).toHaveAttribute('target', '_blank');
+});
+
 test('emergency route exposes only safe national numbers', async ({ page }) => {
   await page.goto('/emergency');
   await expect(page.getByRole('link', { name: 'Call 911' })).toHaveAttribute(
@@ -121,6 +159,7 @@ test('public routes have no serious axe violations', async ({ page }) => {
     '/services',
     '/government',
     '/barangays',
+    '/transparency',
     '/about',
     '/sources',
     '/search',
