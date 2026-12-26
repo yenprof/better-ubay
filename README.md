@@ -1,5 +1,4 @@
 # Better Ubay
--status:unplanned
 
 Better Ubay is an open-source, community-run, **unofficial** local government information portal for Ubay, Bohol, Philippines.
 
@@ -68,7 +67,7 @@ npm run build
 - `docs/` - architecture, editorial policy, quality gates, and implementation phases
 - `tests/` - unit, content, and browser tests
 
-## Status
+## Status - unplanned
 
 Better Ubay is under active development. Several information directories and service records remain intentionally empty until verified civic sources are available.
 
