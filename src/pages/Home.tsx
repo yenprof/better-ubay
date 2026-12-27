@@ -1,18 +1,16 @@
 import { lazy, Suspense, useId, useSyncExternalStore } from 'react';
 import {
   ArrowRight,
-  BriefcaseBusiness,
   Building2,
-  HeartPulse,
   Landmark,
   Search,
   Scale,
   ShieldAlert,
-  Trash2,
-  Users,
 } from 'lucide-react';
-import { Link } from 'react-router';
+import { Form, Link } from '../components/RouteTransition';
 import EmergencyStrip from '../components/EmergencyStrip';
+import UbayMark from '../components/UbayMark';
+import { loadPublishedServices } from '../data/browserLoaders';
 import { useI18n } from '../i18n/useI18n';
 
 const CivicMap = lazy(() => import('../components/CivicMap'));
@@ -30,12 +28,9 @@ export default function Home() {
     getServerSnapshot
   );
 
-  const popularServices = [
-    { title: messages.home.services.health, icon: HeartPulse },
-    { title: messages.home.services.permits, icon: BriefcaseBusiness },
-    { title: messages.home.services.assistance, icon: Users },
-    { title: messages.home.services.sanitation, icon: Trash2 },
-  ];
+  const popularServices = loadPublishedServices()
+    .sort((first, second) => first.title.localeCompare(second.title))
+    .slice(0, 4);
 
   const publicAreas = [
     {
@@ -61,6 +56,24 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <figure className="hero-photo">
+          <picture>
+            <source
+              media="(max-width: 700px)"
+              srcSet="/images/municipal-hall-phone.webp"
+              type="image/webp"
+            />
+            <img
+              src="/images/municipal-hall-desktop.webp"
+              alt=""
+              width="1600"
+              height="400"
+              fetchPriority="high"
+            />
+          </picture>
+          <figcaption>Photo: Municipality of Ubay</figcaption>
+        </figure>
+
         <div className="hero-inner">
           <div className="hero-main">
             <div className="hero-heading-row">
@@ -69,13 +82,13 @@ export default function Home() {
                 <h1>{messages.home.hero.title}</h1>
               </div>
               <div className="hero-mark" aria-hidden="true">
-                <img src="/better-ubay-mark.svg" alt="" />
+                <UbayMark />
               </div>
             </div>
             <p className="hero-description">
               {messages.home.hero.description}
             </p>
-            <form
+            <Form
               className="home-search"
               action={to('/search')}
               method="get"
@@ -95,61 +108,55 @@ export default function Home() {
                   <span>{messages.searchPage.kicker}</span>
                 </button>
               </div>
-            </form>
-          </div>
+            </Form>
 
-          <section className="hero-tasks" aria-labelledby={taskHeadingId}>
-            <div className="hero-task-heading">
-              <div>
+            <section
+              className="hero-services"
+              aria-labelledby={taskHeadingId}
+            >
+              <div className="hero-services-heading">
                 <p className="section-kicker">
                   {messages.home.services.kicker}
                 </p>
                 <h2 id={taskHeadingId}>{messages.home.services.title}</h2>
               </div>
-              <Link className="text-link" to={to('/services')}>
-                {messages.home.services.viewAll}
-                <ArrowRight aria-hidden />
-              </Link>
-            </div>
-
-            <div className="hero-task-list">
-              {popularServices.map(service => {
-                const Icon = service.icon;
-                return (
-                  <Link
-                    key={service.title}
-                    className="hero-task"
-                    to={to('/services')}
-                  >
-                    <Icon aria-hidden />
-                    <span>{service.title}</span>
+              {popularServices.length > 0 ? (
+                <div className="hero-popular-links">
+                  {popularServices.map(service => (
+                    <Link
+                      key={service.id}
+                      className="hero-popular-link"
+                      to={to(`/services/${service.id}`)}
+                    >
+                      <span>{service.title}</span>
+                      <ArrowRight aria-hidden />
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <div className="hero-services-empty">
+                  <span>{messages.servicesPage.emptyTitle}</span>
+                  <Link to={to('/services')}>
+                    {messages.home.services.viewAll}
                     <ArrowRight aria-hidden />
                   </Link>
-                );
-              })}
-            </div>
-          </section>
+                </div>
+              )}
+            </section>
+          </div>
         </div>
+      </section>
 
-        <EmergencyStrip />
+      <EmergencyStrip />
 
-        <figure className="hero-photo">
-          <picture>
-            <source
-              media="(max-width: 700px)"
-              srcSet="/images/municipal-hall-phone.webp"
-              type="image/webp"
-            />
-            <img
-              src="/images/municipal-hall-desktop.webp"
-              alt=""
-              width="1600"
-              height="400"
-              fetchPriority="high"
-            />
-          </picture>
-          <figcaption>Photo: Municipality of Ubay</figcaption>
-        </figure>
+      <section
+        className="home-fact-strip"
+        aria-label={messages.home.publicInformation.kicker}
+      >
+        <div className="home-fact-strip-inner">
+          <span>{messages.home.publicInformation.kicker}</span>
+          <strong>{messages.common.notYetVerified}</strong>
+        </div>
       </section>
 
       <div className="home-more-actions page-section">

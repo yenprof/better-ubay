@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Menu, Search, X } from 'lucide-react';
-import { NavLink, Link } from 'react-router';
+import { Link, NavLink } from './RouteTransition';
 import { useI18n } from '../i18n/useI18n';
 import LanguageSwitcher from './LanguageSwitcher';
 

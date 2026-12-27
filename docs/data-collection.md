@@ -2,6 +2,10 @@
 
 Missing or unverified civic facts. Add a source, then have a human review before publishing.
 
+## Homepage fact strip
+
+- No source-backed municipal facts have been selected for the homepage yet. Keep the strip at "Not yet verified" until the maintainer supplies values and source links and a human review is complete.
+
 ## Barangays
 
 - Complete list of barangays in Ubay, Bohol with verified names, PSGC codes, and sources. No records are published in `content/barangays/` yet.

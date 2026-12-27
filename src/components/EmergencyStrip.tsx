@@ -21,14 +21,6 @@ export default function EmergencyStrip() {
             <strong>{contact.phone}</strong>
           </a>
         ))}
-        <div className="emergency-clone" aria-hidden="true">
-          {contacts.map(contact => (
-            <span key={`clone-${contact.id}`} className="emergency-item">
-              <span>{contact.name}</span>
-              <strong>{contact.phone}</strong>
-            </span>
-          ))}
-        </div>
       </div>
     </aside>
   );

@@ -1,6 +1,6 @@
 # Progress
 Current phase: docs/phases/2d-design.md
-Current task: 3 complete
+Current task: 3 complete (existing map logo used in header/footer; 360/1280 px reviewed)
 Done: Phase 0 complete; Phase 1 complete; Phase 2a complete; Phase 2b complete; Phase 3a complete (offices, officials, barangays); Phase 3b tasks 1-3 complete; Phase 2c tasks 1-4 complete, with Cebuano review; Phase 4 task 1 complete; Phase 2d task 1 Direction A selected; task 2 palette/type complete; task 3 homepage, header, search, photo, and responsive layout complete.
 Blocked or waiting: Independent human review of national and Ubay emergency contacts pending
 Notes for next session:

@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from '../components/RouteTransition';
 import { useI18n } from '../i18n/useI18n';
 
 type PageKind = 'government' | 'news' | 'transparency' | 'about';

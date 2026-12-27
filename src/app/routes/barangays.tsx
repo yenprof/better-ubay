@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from '../../components/RouteTransition';
 import { loadPublishedBarangays } from '../../data/browserLoaders';
 import { formatMessage } from '../../i18n/locale';
 import { buildPageMeta } from '../../i18n/seo';

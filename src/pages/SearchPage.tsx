@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
+import { Link } from '../components/RouteTransition';
 import { formatMessage, type Locale } from '../i18n/locale';
 import { useI18n } from '../i18n/useI18n';
 
