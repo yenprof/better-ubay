@@ -27,6 +27,20 @@ const routes = englishRoutes.flatMap(route => [
   cebuanoRoute(route),
 ]);
 
+test('site favicon uses the Better Ubay map mark', async ({ page }) => {
+  await page.goto('/');
+
+  const favicon = page.locator('link[rel="icon"]');
+  await expect(favicon).toHaveAttribute('type', 'image/svg+xml');
+  await expect(favicon).toHaveAttribute('href', '/better-ubay-mark.svg');
+
+  const response = await page.request.get(
+    new URL('/better-ubay-mark.svg', page.url()).toString()
+  );
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toContain('image/svg+xml');
+});
+
 test('all public routes respond and preserve mobile width', async ({ page }) => {
   for (const route of routes) {
     await page.goto(route);
