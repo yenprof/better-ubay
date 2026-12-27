@@ -10,7 +10,8 @@
     "vite.config.ts",
     "react-router.config.ts",
     "src/data/**/*.ts",
-    "src/domain/**/*.ts"
+    "src/domain/**/*.ts",
+    "src/i18n/locale.ts"
   ],
   "exclude": ["src/data/browserLoaders.ts"]
 }

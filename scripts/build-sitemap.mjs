@@ -1,6 +1,12 @@
 import { readdir, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { getSiteUrl } from '../src/data/siteUrl.ts';
+import {
+  defaultLocale,
+  localizePath,
+  locales,
+  stripLocalePrefix,
+} from '../src/i18n/locale.ts';
 
 const siteRoot = join(process.cwd(), 'build/client');
 
@@ -35,6 +41,24 @@ function escapeXml(value) {
     .replaceAll("'", '&apos;');
 }
 
+function alternateLinks(url, siteUrl) {
+  const basePath = stripLocalePrefix(url);
+  const links = locales.map(locale => ({
+    hreflang: locale,
+    href: `${siteUrl}${localizePath(basePath, locale)}`,
+  }));
+  links.push({
+    hreflang: 'x-default',
+    href: `${siteUrl}${localizePath(basePath, defaultLocale)}`,
+  });
+  return links
+    .map(
+      link =>
+        `    <xhtml:link rel="alternate" hreflang="${link.hreflang}" href="${escapeXml(link.href)}"/>`
+    )
+    .join('\n');
+}
+
 async function main() {
   const siteUrl = getSiteUrl();
   const htmlFiles = await collectHtmlFiles(siteRoot);
@@ -52,9 +76,12 @@ async function main() {
     });
 
   const entries = urls
-    .map(url => `  <url><loc>${escapeXml(`${siteUrl}${url}`)}</loc></url>`)
+    .map(
+      url =>
+        `  <url>\n    <loc>${escapeXml(`${siteUrl}${url}`)}</loc>\n${alternateLinks(url, siteUrl)}\n  </url>`
+    )
     .join('\n');
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries}\n</urlset>\n`;
 
   await writeFile(join(siteRoot, 'sitemap.xml'), xml, 'utf8');
   console.log(`Sitemap built: ${urls.length} URLs.`);

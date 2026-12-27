@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   emergencyContactSchema,
+  noticeSchema,
   publicDocumentSchema,
   publishedRecordSchema,
   serviceSchema,
@@ -82,6 +83,37 @@ describe('civic schemas', () => {
         available24Hours: true,
         secondaryReviewRequired: false,
       }).success
+    ).toBe(false);
+  });
+});
+
+describe('notice schema', () => {
+  const notice = {
+    ...shared,
+    noticeType: 'Fake notice type',
+    publisherType: 'community',
+    title: 'Fake community notice',
+    summary: 'Fake summary for schema testing.',
+    publishedAt: '2026-01-01T00:00:00.000Z',
+    expiresAt: null,
+    severity: 'routine',
+    officeId: null,
+  };
+
+  it('accepts official and community publisher labels', () => {
+    for (const publisherType of ['official', 'community']) {
+      expect(
+        noticeSchema.safeParse({ ...notice, publisherType }).success
+      ).toBe(true);
+    }
+  });
+
+  it('requires a notice type and a supported publisher label', () => {
+    expect(
+      noticeSchema.safeParse({ ...notice, noticeType: '' }).success
+    ).toBe(false);
+    expect(
+      noticeSchema.safeParse({ ...notice, publisherType: 'unverified' }).success
     ).toBe(false);
   });
 });

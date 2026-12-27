@@ -22,5 +22,42 @@ export default [
   route('accessibility', './routes/accessibility.tsx'),
   route('emergency', './routes/emergency.tsx'),
   route('search', './routes/search.tsx'),
+  route('ceb', './routes/home.tsx', { id: 'ceb-home' }),
+  route('ceb/services', './routes/services.tsx', { id: 'ceb-services' }),
+  route('ceb/services/:slug', './routes/service-detail.tsx', {
+    id: 'ceb-service-detail',
+  }),
+  route('ceb/government', './routes/government.tsx', {
+    id: 'ceb-government',
+  }),
+  route('ceb/government/offices/:slug', './routes/office-detail.tsx', {
+    id: 'ceb-office-detail',
+  }),
+  route('ceb/barangays', './routes/barangays.tsx', {
+    id: 'ceb-barangays',
+  }),
+  route('ceb/barangays/:slug', './routes/barangay-detail.tsx', {
+    id: 'ceb-barangay-detail',
+  }),
+  route('ceb/news', './routes/news.tsx', { id: 'ceb-news' }),
+  route('ceb/transparency', './routes/transparency.tsx', {
+    id: 'ceb-transparency',
+  }),
+  route('ceb/transparency/:slug', './routes/document-detail.tsx', {
+    id: 'ceb-document-detail',
+  }),
+  route('ceb/about', './routes/about.tsx', { id: 'ceb-about' }),
+  route('ceb/sources', './routes/sources.tsx', { id: 'ceb-sources' }),
+  route('ceb/corrections', './routes/corrections.tsx', {
+    id: 'ceb-corrections',
+  }),
+  route('ceb/privacy', './routes/privacy.tsx', { id: 'ceb-privacy' }),
+  route('ceb/accessibility', './routes/accessibility.tsx', {
+    id: 'ceb-accessibility',
+  }),
+  route('ceb/emergency', './routes/emergency.tsx', {
+    id: 'ceb-emergency',
+  }),
+  route('ceb/search', './routes/search.tsx', { id: 'ceb-search' }),
   route('*', './routes/not-found.tsx'),
 ] satisfies RouteConfig;

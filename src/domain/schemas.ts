@@ -92,6 +92,8 @@ export const barangaySchema = publishedRecordSchema.extend({
 });
 
 export const noticeSchema = publishedRecordSchema.extend({
+  noticeType: z.string().min(1),
+  publisherType: z.enum(['official', 'community']),
   title: z.string().min(1),
   summary: z.string().min(1),
   publishedAt: z.string().datetime(),

@@ -1,0 +1,3 @@
+Map boundary: NAMRIA and Philippine Statistics Authority (PSA), CC BY-IGO 3.0,
+via https://github.com/faeldon/philippines-json-maps (MIT). Simplified and
+restyled for Better Ubay.

@@ -34,12 +34,21 @@ describe('emergency contacts', () => {
       '911',
       '8888',
     ]);
+    expect(nationalEmergencyContacts[1]?.name).toBe(
+      "Citizens' Complaint Hotline"
+    );
+    expect(nationalEmergencyContacts.map(contact => contact.humanReviewPending))
+      .toEqual([true, true]);
+    expect(
+      nationalEmergencyContacts.every(contact => contact.sources.length > 0)
+    ).toBe(true);
     expect(entries.map(entry => entry.phone)).toEqual([
       '911',
       '8888',
       '0000-0000',
     ]);
     expect(entries.slice(0, 2).every(entry => entry.national)).toBe(true);
+    expect(entries[2]?.humanReviewPending).toBe(false);
   });
 
   it('excludes draft, archived, unverified, superseded, and unreviewed contacts', () => {

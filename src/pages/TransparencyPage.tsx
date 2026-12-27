@@ -8,11 +8,15 @@ import {
   allDocumentFilters,
   filterDocuments,
 } from '../domain/documentFilters';
+import { formatMessage } from '../i18n/locale';
+import { useI18n } from '../i18n/useI18n';
 
 const ALL = 'all';
 
 export default function TransparencyPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { messages, to } = useI18n();
+  const page = messages.transparencyPage;
   const documents = loadPublishedDocuments();
   const offices = loadPublishedOffices();
 
@@ -78,23 +82,17 @@ export default function TransparencyPage() {
   return (
     <section className="directory-page">
       <div className="directory-heading">
-        <p className="section-kicker">Transparency</p>
-        <h1>Public documents and records</h1>
-        <p>
-          Browse verified budgets, procurement notices, reports, ordinances,
-          and other public records with their sources.
-        </p>
+        <p className="section-kicker">{page.kicker}</p>
+        <h1>{page.title}</h1>
+        <p>{page.description}</p>
       </div>
 
       {documents.length === 0 ? (
         <div className="directory-empty" role="status">
-          <h2>No verified public documents yet</h2>
-          <p>
-            Better Ubay has not published a verified public document. Check
-            official municipal channels or report a source-backed record.
-          </p>
-          <Link className="text-link" to="/corrections">
-            Report missing or outdated information <ArrowRight aria-hidden />
+          <h2>{page.emptyTitle}</h2>
+          <p>{page.emptyDescription}</p>
+          <Link className="text-link" to={to('/corrections')}>
+            {page.action} <ArrowRight aria-hidden />
           </Link>
         </div>
       ) : (
@@ -102,16 +100,16 @@ export default function TransparencyPage() {
           <div
             className="transparency-filters"
             role="group"
-            aria-label="Filter public documents"
+            aria-label={page.filtersAriaLabel}
           >
             <div className="transparency-filter">
-              <label htmlFor="document-type-filter">Document type</label>
+              <label htmlFor="document-type-filter">{page.documentType}</label>
               <select
                 id="document-type-filter"
                 value={selectedType}
                 onChange={event => updateFilter('type', event.target.value)}
               >
-                <option value={ALL}>All document types</option>
+                <option value={ALL}>{page.allDocumentTypes}</option>
                 {documentTypes.map(documentType => (
                   <option key={documentType} value={documentType}>
                     {documentType}
@@ -121,13 +119,13 @@ export default function TransparencyPage() {
             </div>
 
             <div className="transparency-filter">
-              <label htmlFor="document-year-filter">Fiscal year</label>
+              <label htmlFor="document-year-filter">{page.fiscalYear}</label>
               <select
                 id="document-year-filter"
                 value={selectedYear}
                 onChange={event => updateFilter('year', event.target.value)}
               >
-                <option value={ALL}>All fiscal years</option>
+                <option value={ALL}>{page.allFiscalYears}</option>
                 {fiscalYears.map(year => (
                   <option key={year} value={year}>
                     {year}
@@ -137,13 +135,13 @@ export default function TransparencyPage() {
             </div>
 
             <div className="transparency-filter">
-              <label htmlFor="document-office-filter">Office</label>
+              <label htmlFor="document-office-filter">{page.office}</label>
               <select
                 id="document-office-filter"
                 value={selectedOffice}
                 onChange={event => updateFilter('office', event.target.value)}
               >
-                <option value={ALL}>All offices</option>
+                <option value={ALL}>{page.allOffices}</option>
                 {officeOptions.map(office => (
                   <option key={office.id} value={office.id}>
                     {office.name}
@@ -158,20 +156,24 @@ export default function TransparencyPage() {
                 className="transparency-clear"
                 onClick={() => setSearchParams({})}
               >
-                <RotateCcw aria-hidden /> Clear filters
+                <RotateCcw aria-hidden /> {page.clearFilters}
               </button>
             )}
           </div>
 
           <p className="transparency-count" role="status">
-            {visibleDocuments.length}{' '}
-            {visibleDocuments.length === 1 ? 'document' : 'documents'} shown
+            {formatMessage(
+              visibleDocuments.length === 1
+                ? page.shownSingular
+                : page.shownPlural,
+              { count: visibleDocuments.length }
+            )}
           </p>
 
           {visibleDocuments.length === 0 ? (
             <div className="directory-empty" role="status">
-              <h2>No documents match these filters</h2>
-              <p>Try another document type, fiscal year, or office.</p>
+              <h2>{page.emptyFilteredTitle}</h2>
+              <p>{page.emptyFilteredDescription}</p>
             </div>
           ) : (
             <div className="directory-grid transparency-results">
@@ -179,7 +181,7 @@ export default function TransparencyPage() {
                 <Link
                   key={document.id}
                   className="directory-card"
-                  to={`/transparency/${document.id}`}
+                  to={to(`/transparency/${document.id}`)}
                 >
                   <div>
                     <h2>{document.title}</h2>

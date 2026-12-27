@@ -1,14 +1,15 @@
 import { Info } from 'lucide-react';
+import { useI18n } from '../i18n/useI18n';
 
 export default function UnofficialNotice() {
+  const { messages } = useI18n();
+
   return (
-    <aside className="unofficial-notice" aria-label="Portal status">
+    <aside className="unofficial-notice" aria-label={messages.notice.ariaLabel}>
       <div className="unofficial-notice-inner">
         <Info aria-hidden />
         <p>
-          <strong>Community-run, unofficial portal.</strong>{' '}
-          Better Ubay is not a government website. Confirm transactions,
-          requirements, and emergency information with the responsible office.
+          <strong>{messages.notice.lead}</strong> {messages.notice.body}
         </p>
       </div>
     </aside>

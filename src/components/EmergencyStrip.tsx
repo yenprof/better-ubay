@@ -1,10 +1,15 @@
 import { loadEmergencyContactEntries } from '../data/browserLoaders';
+import { useI18n } from '../i18n/useI18n';
 
 export default function EmergencyStrip() {
   const contacts = loadEmergencyContactEntries();
+  const { messages } = useI18n();
 
   return (
-    <aside className="emergency-strip" aria-label="Emergency information">
+    <aside
+      className="emergency-strip"
+      aria-label={messages.emergencyStrip.ariaLabel}
+    >
       <div className="emergency-track">
         {contacts.map(contact => (
           <a

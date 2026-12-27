@@ -6,6 +6,7 @@ import {
   getPrerenderPaths,
   staticSitePaths,
 } from '../src/data/prerenderPaths';
+import { localizePath, locales } from '../src/i18n/locale';
 
 const sharedRecord = {
   verification: 'community-verified',
@@ -139,14 +140,22 @@ describe('prerender paths', () => {
       const paths = await getPrerenderPaths(root);
 
       for (const staticPath of staticSitePaths) {
-        expect(paths).toContain(staticPath);
+        for (const locale of locales) {
+          expect(paths).toContain(localizePath(staticPath, locale));
+        }
       }
-      expect(paths).toContain('/services/fake-published-service');
-      expect(paths).toContain('/government/offices/fake-published-office');
-      expect(paths).toContain('/barangays/fake-published-barangay');
-      expect(paths).toContain('/transparency/fake-published-document');
+      for (const detailPath of [
+        '/services/fake-published-service',
+        '/government/offices/fake-published-office',
+        '/barangays/fake-published-barangay',
+        '/transparency/fake-published-document',
+      ]) {
+        for (const locale of locales) {
+          expect(paths).toContain(localizePath(detailPath, locale));
+        }
+      }
 
-      for (const excluded of [
+      for (const excludedBase of [
         '/services/fake-draft-service',
         '/services/fake-archived-service',
         '/services/fake-superseded-service',
@@ -160,7 +169,9 @@ describe('prerender paths', () => {
         '/transparency/fake-archived-document',
         '/transparency/fake-superseded-document',
       ]) {
-        expect(paths).not.toContain(excluded);
+        for (const locale of locales) {
+          expect(paths).not.toContain(localizePath(excludedBase, locale));
+        }
       }
     } finally {
       await rm(root, { recursive: true, force: true });

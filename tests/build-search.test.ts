@@ -11,6 +11,10 @@ const scriptPath = fileURLToPath(
   new URL('../scripts/build-search.mjs', import.meta.url)
 );
 
+interface PagefindEntry {
+  languages: Record<string, { page_count: number }>;
+}
+
 async function writeFileAt(root: string, relativePath: string, content: string) {
   const fullPath = join(root, relativePath);
   await mkdir(join(fullPath, '..'), { recursive: true });
@@ -18,13 +22,13 @@ async function writeFileAt(root: string, relativePath: string, content: string) 
 }
 
 describe('search index builder', () => {
-  it('indexes prerendered HTML files without adding custom service records', async () => {
+  it('builds isolated English and Cebuano indexes from prerendered HTML', async () => {
     const root = await mkdtemp(join(tmpdir(), 'better-ubay-search-'));
     try {
       await writeFileAt(
         root,
         'build/client/index.html',
-        '<!doctype html><html lang="en"><body><main><h1>Fake Home</h1></main></body></html>'
+        '<!doctype html><html lang="en"><body><main><h1>Fake Home English</h1></main></body></html>'
       );
       await writeFileAt(
         root,
@@ -35,6 +39,21 @@ describe('search index builder', () => {
         root,
         'build/client/search/index.html',
         '<!doctype html><html lang="en"><body><main><h1>Fake Search</h1></main></body></html>'
+      );
+      await writeFileAt(
+        root,
+        'build/client/ceb/index.html',
+        '<!doctype html><html lang="ceb"><body><main><h1>Fake Home Cebuano</h1></main></body></html>'
+      );
+      await writeFileAt(
+        root,
+        'build/client/ceb/services/fake-published/index.html',
+        '<!doctype html><html lang="ceb"><body><main><h1>Fake Published Serbisyo Cebuano</h1></main></body></html>'
+      );
+      await writeFileAt(
+        root,
+        'build/client/ceb/search/index.html',
+        '<!doctype html><html lang="ceb"><body><main><h1>Fake Search Cebuano</h1></main></body></html>'
       );
       await writeFileAt(
         root,
@@ -61,15 +80,35 @@ describe('search index builder', () => {
         cwd: root,
       });
 
-      expect(stdout).toContain('Search index built: 2 pages.');
+      expect(stdout).toContain(
+        'Search index built: 4 pages (en: 2, ceb: 2).'
+      );
       expect(stdout).not.toContain('service guides');
-      const entry = JSON.parse(
+
+      const enEntry = JSON.parse(
         await readFile(
+          join(root, 'build/client/pagefind/en/pagefind-entry.json'),
+          'utf8'
+        )
+      ) as PagefindEntry;
+      expect(Object.keys(enEntry.languages)).toEqual(['en']);
+      expect(enEntry.languages.en.page_count).toBe(2);
+
+      const cebEntry = JSON.parse(
+        await readFile(
+          join(root, 'build/client/pagefind/ceb/pagefind-entry.json'),
+          'utf8'
+        )
+      ) as PagefindEntry;
+      expect(Object.keys(cebEntry.languages)).toEqual(['ceb']);
+      expect(cebEntry.languages.ceb.page_count).toBe(2);
+
+      await expect(
+        readFile(
           join(root, 'build/client/pagefind/pagefind-entry.json'),
           'utf8'
         )
-      ) as { languages: { en: { page_count: number } } };
-      expect(entry.languages.en.page_count).toBe(2);
+      ).rejects.toThrow();
     } finally {
       await rm(root, { recursive: true, force: true });
     }

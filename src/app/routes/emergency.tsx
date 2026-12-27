@@ -1,35 +1,34 @@
 import { Phone } from 'lucide-react';
 import { Link } from 'react-router';
 import { loadEmergencyContactEntries } from '../../data/browserLoaders';
+import EmergencyContactReviewPreview from '../../components/EmergencyContactReviewPreview';
+import { dateLocale, formatMessage } from '../../i18n/locale';
+import { buildPageMeta } from '../../i18n/seo';
+import { useI18n } from '../../i18n/useI18n';
 
-function formatReviewDate(value: string) {
-  return new Date(value).toLocaleDateString('en-PH');
-}
-
-export function meta() {
-  return [
-    { title: 'Emergency Contacts | Better Ubay' },
-    {
-      name: 'description',
-      content:
-        'National emergency hotline information and verified local emergency-contact status for Ubay, Bohol.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'emergency');
 }
 
 export default function EmergencyRoute() {
+  const { locale, messages, to } = useI18n();
+  const page = messages.emergencyPage;
   const contacts = loadEmergencyContactEntries();
   const hasLocalContacts = contacts.some(contact => !contact.national);
+
+  const formatReviewDate = (value: string) =>
+    new Date(value).toLocaleDateString(dateLocale(locale));
 
   return (
     <article className="directory-page emergency-page">
       <div className="directory-heading">
-        <p className="section-kicker">Emergency information</p>
-        <h1>Get help quickly</h1>
-        <p>
-          Tap a phone number to call. Better Ubay does not publish an unverified
-          local emergency number.
-        </p>
+        <p className="section-kicker">{page.kicker}</p>
+        <h1>{page.title}</h1>
+        <p>{page.description}</p>
       </div>
 
       <div className="emergency-contact-grid">
@@ -39,14 +38,37 @@ export default function EmergencyRoute() {
             <h2>{contact.name}</h2>
             <p>{contact.scope}</p>
             <a href={`tel:${contact.phone}`} className="emergency-call-link">
-              Call {contact.phone}
+              {formatMessage(page.call, { phone: contact.phone })}
             </a>
+            {contact.sources.length > 0 && (
+              <ul className="emergency-sources" aria-label={page.sourcesLabel}>
+                {contact.sources.map(source => (
+                  <li key={source.url}>
+                    <a
+                      className="text-link"
+                      href={source.url}
+                      lang="en"
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
             <small>
-              {contact.national ? 'National hotline' : 'Verified local contact'}
-              {' · Verification status: '}
+              {contact.national
+                ? page.nationalHotline
+                : page.verifiedLocalContact}
+              {' · '}
+              {page.verificationLabel}{' '}
               {contact.verification.replaceAll('-', ' ')}
               {contact.lastReviewed &&
-                ` · Last reviewed: ${formatReviewDate(contact.lastReviewed)}`}
+                ` · ${page.lastReviewedLabel} ${formatReviewDate(
+                  contact.lastReviewed
+                )}`}
+              {contact.humanReviewPending && ` · ${page.reviewPending}`}
             </small>
           </section>
         ))}
@@ -54,17 +76,18 @@ export default function EmergencyRoute() {
 
       {!hasLocalContacts && (
         <section className="emergency-unverified" role="status">
-          <h2>Local verified numbers</h2>
-          <p>
-            Not yet verified. Better Ubay has no source-backed Ubay MDRRMO,
-            municipal police, fire, hospital, or rescue number in the current
-            content.
+          <p className="emergency-verification-status">
+            {page.localVerificationStatus}
           </p>
-          <Link className="text-link" to="/corrections">
-            Report a source-backed emergency contact
+          <h2>{page.localUnverifiedTitle}</h2>
+          <p>{page.localUnverifiedDescription}</p>
+          <Link className="text-link" to={to('/corrections')}>
+            {page.localUnverifiedAction}
           </Link>
         </section>
       )}
+
+      {import.meta.env.DEV && <EmergencyContactReviewPreview />}
     </article>
   );
 }

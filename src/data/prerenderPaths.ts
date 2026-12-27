@@ -1,3 +1,4 @@
+import { localizePath, locales } from '../i18n/locale';
 import {
   loadBarangays,
   loadOffices,
@@ -30,7 +31,7 @@ export async function getPrerenderPaths(root = process.cwd()) {
     loadPublishedDocuments(root),
   ]);
 
-  return [
+  const basePaths = [
     ...staticSitePaths,
     ...services
       .filter(isPublishedRecord)
@@ -43,4 +44,8 @@ export async function getPrerenderPaths(root = process.cwd()) {
       .map(barangay => `/barangays/${barangay.id}`),
     ...documents.map(document => `/transparency/${document.id}`),
   ];
+
+  return locales.flatMap(locale =>
+    basePaths.map(path => localizePath(path, locale))
+  );
 }

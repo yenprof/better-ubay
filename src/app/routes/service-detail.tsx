@@ -5,6 +5,9 @@ import {
   loadSources,
 } from '../../data/browserLoaders';
 import type { Office, Service, Source } from '../../domain/schemas';
+import { dateLocale } from '../../i18n/locale';
+import { buildPageMeta } from '../../i18n/seo';
+import { useI18n } from '../../i18n/useI18n';
 
 interface ServiceDetailData {
   service: Service | null;
@@ -12,27 +15,33 @@ interface ServiceDetailData {
   sources: Source[];
 }
 
-export function meta() {
-  return [
-    { title: 'Service Guide | Better Ubay' },
-    {
-      name: 'description',
-      content: 'Review requirements, cost, steps, office contact, and sources for a verified service guide.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'serviceDetail');
 }
 
-function UnknownValue({ value }: { value: string | null }) {
-  return <>{value ?? 'Not yet verified'}</>;
+function UnknownValue({
+  value,
+  fallback,
+}: {
+  value: string | null;
+  fallback: string;
+}) {
+  return <>{value ?? fallback}</>;
 }
 
 function StringList({
   values,
+  fallback,
 }: {
   values: string[] | null;
+  fallback: string;
 }) {
   if (!values || values.length === 0) {
-    return <span>Not yet verified</span>;
+    return <span>{fallback}</span>;
   }
 
   return (
@@ -46,6 +55,9 @@ function StringList({
 
 export default function ServiceDetailRoute() {
   const { slug } = useParams();
+  const { locale, messages, to } = useI18n();
+  const page = messages.serviceDetail;
+  const notYetVerified = messages.common.notYetVerified;
   const resolvedService = loadPublishedServiceById(slug ?? '');
   const data: ServiceDetailData = resolvedService
     ? {
@@ -62,21 +74,18 @@ export default function ServiceDetailRoute() {
   if (!service) {
     return (
       <section className="directory-page not-found-page">
-        <p className="section-kicker">Service not found</p>
-        <h1>Verified guide unavailable</h1>
-        <p>
-          This service has not been published or does not exist in Better
-          Ubay&apos;s verified content.
-        </p>
-        <Link className="button button-primary not-found-link" to="/services">
-          Return to services
+        <p className="section-kicker">{page.notFoundKicker}</p>
+        <h1>{page.notFoundTitle}</h1>
+        <p>{page.notFoundDescription}</p>
+        <Link className="button button-primary not-found-link" to={to('/services')}>
+          {page.back}
         </Link>
       </section>
     );
   }
 
   const reviewDate = service.lastReviewed
-    ? new Date(service.lastReviewed).toLocaleDateString('en-PH')
+    ? new Date(service.lastReviewed).toLocaleDateString(dateLocale(locale))
     : null;
 
   return (
@@ -85,69 +94,87 @@ export default function ServiceDetailRoute() {
         <p className="section-kicker">{service.category}</p>
         <h1>{service.title}</h1>
         <p>
-          Verification status:{' '}
+          {page.verificationLabel}{' '}
           <strong>{service.verification.replaceAll('-', ' ')}</strong>
         </p>
       </div>
 
+      {locale === 'ceb' && (
+        <p className="translation-notice" role="note">
+          {page.unreviewedGuideNotice}
+        </p>
+      )}
+
       <div className="service-detail-grid">
         <div className="service-detail-main">
           <section className="service-detail-section">
-            <h2>Requirements</h2>
-            <StringList values={service.requirements} />
+            <h2>{page.requirements}</h2>
+            <StringList
+              values={service.requirements}
+              fallback={notYetVerified}
+            />
           </section>
 
           <section className="service-detail-section">
-            <h2>Who can apply</h2>
-            <UnknownValue value={service.whoCanApply} />
+            <h2>{page.whoCanApply}</h2>
+            <UnknownValue
+              value={service.whoCanApply}
+              fallback={notYetVerified}
+            />
           </section>
 
           <section className="service-detail-section">
-            <h2>Cost</h2>
+            <h2>{page.cost}</h2>
             {service.fees === null ? (
-              <span>Not yet verified</span>
+              <span>{notYetVerified}</span>
             ) : service.fees.length === 0 ? (
-              <span>Confirmed free</span>
+              <span>{page.confirmedFree}</span>
             ) : (
-              <StringList values={service.fees} />
+              <StringList values={service.fees} fallback={notYetVerified} />
             )}
           </section>
 
           <section className="service-detail-section">
-            <h2>Steps</h2>
-            <StringList values={service.steps} />
+            <h2>{page.steps}</h2>
+            <StringList values={service.steps} fallback={notYetVerified} />
           </section>
 
           <section className="service-detail-section">
-            <h2>Processing time</h2>
-            <UnknownValue value={service.processingTime} />
+            <h2>{page.processingTime}</h2>
+            <UnknownValue
+              value={service.processingTime}
+              fallback={notYetVerified}
+            />
           </section>
         </div>
 
         <aside className="service-detail-aside">
           <section>
-            <h2>Place</h2>
+            <h2>{page.place}</h2>
             {office ? (
               <>
-                <Link to={`/government/offices/${office.id}`}>
+                <Link to={to(`/government/offices/${office.id}`)}>
                   <strong>{office.name}</strong>
                 </Link>
-                <UnknownValue value={office.address} />
+                <UnknownValue
+                  value={office.address}
+                  fallback={notYetVerified}
+                />
                 {office.phone && <a href={`tel:${office.phone}`}>{office.phone}</a>}
                 {office.email && <a href={`mailto:${office.email}`}>{office.email}</a>}
                 {office.website && (
                   <a href={office.website} target="_blank" rel="noreferrer">
-                    Official website
+                    {messages.common.officialWebsite}
                   </a>
                 )}
               </>
             ) : (
-              <span>Not yet verified</span>
+              <span>{notYetVerified}</span>
             )}
           </section>
 
           <section>
-            <h2>Sources</h2>
+            <h2>{page.sources}</h2>
             {sources.length > 0 ? (
               <ul>
                 {sources.map(source => (
@@ -168,20 +195,20 @@ export default function ServiceDetailRoute() {
                 ))}
               </ul>
             ) : (
-              <span>Not yet verified</span>
+              <span>{notYetVerified}</span>
             )}
           </section>
 
           <section>
-            <h2>Review</h2>
+            <h2>{page.review}</h2>
             <dl>
-              <dt>Last reviewed</dt>
-              <dd>{reviewDate ?? 'Not yet verified'}</dd>
-              <dt>Reviewed by</dt>
-              <dd>{service.reviewedBy ?? 'Not yet verified'}</dd>
+              <dt>{page.lastReviewed}</dt>
+              <dd>{reviewDate ?? notYetVerified}</dd>
+              <dt>{page.reviewedBy}</dt>
+              <dd>{service.reviewedBy ?? notYetVerified}</dd>
             </dl>
-            <Link className="text-link" to="/corrections">
-              Suggest a correction
+            <Link className="text-link" to={to('/corrections')}>
+              {page.suggestCorrection}
             </Link>
           </section>
         </aside>

@@ -5,11 +5,11 @@ import { describe, expect, it } from 'vitest';
 import Footer from '../src/components/Footer';
 import { siteConfig } from '../src/data/siteConfig';
 
-function renderFooter(repoUrl?: string | null) {
+function renderFooter(repoUrl?: string | null, pathname = '/') {
   return renderToStaticMarkup(
     createElement(
       MemoryRouter,
-      null,
+      { initialEntries: [pathname] },
       createElement(Footer, repoUrl === undefined ? {} : { repoUrl })
     )
   );
@@ -43,5 +43,20 @@ describe('Footer', () => {
 
     expect(html).not.toContain('Open source (CC0) on GitHub');
     expect(html).toContain('Cost to the people of Ubay: ₱0');
+  });
+
+  it('prefixes internal links under /ceb and translates footer copy', () => {
+    const html = renderFooter(undefined, '/ceb');
+
+    expect(html).toContain('href="/ceb/services"');
+    expect(html).toContain('href="/ceb/government"');
+    expect(html).toContain('href="/ceb/transparency"');
+    expect(html).toContain('href="/ceb/corrections"');
+    expect(html).not.toContain('href="/services"');
+    expect(html).toContain(
+      'Gipadagan sa komunidad, dili opisyal nga site. Dili kini website sa gobyerno.'
+    );
+    expect(html).toContain('Gasto sa katawhan sa Ubay: ₱0');
+    expect(html).not.toContain('language-switcher');
   });
 });

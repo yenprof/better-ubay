@@ -1,50 +1,48 @@
 import TrustPage from '../../components/TrustPage';
+import { buildPageMeta } from '../../i18n/seo';
+import { useI18n } from '../../i18n/useI18n';
 
-export function meta() {
-  return [
-    { title: 'Sources | Better Ubay' },
-    {
-      name: 'description',
-      content:
-        'Read how Better Ubay identifies and presents public information sources.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'sources');
 }
 
 export default function SourcesRoute() {
+  const { messages } = useI18n();
+  const page = messages.sourcesPage;
+
   return (
     <TrustPage
-      kicker="Source and provenance"
-      title="How published information is sourced"
-      description="No civic record should be published without a traceable source."
+      kicker={page.kicker}
+      title={page.title}
+      description={page.description}
       sections={[
         {
-          title: 'Published sources',
+          title: page.publishedSourcesTitle,
+          content: <p>{page.publishedSourcesBody}</p>,
+        },
+        {
+          title: page.sourceRequirementsTitle,
+          content: <p>{page.sourceRequirementsBody}</p>,
+        },
+        {
+          title: page.logoMapTitle,
           content: (
             <p>
-              No official source records are published yet. Verify civic facts
-              through the responsible municipal or national public office.
+              {page.logoMapLead}
+              <a href="https://github.com/faeldon/philippines-json-maps">
+                philippines-json-maps
+              </a>
+              {page.logoMapTail}
             </p>
           ),
         },
         {
-          title: 'Source requirements',
-          content: (
-            <p>
-              Published records should identify the source publisher, original
-              document or page, document date, retrieval date, reviewer,
-              review date, and review cycle.
-            </p>
-          ),
-        },
-        {
-          title: 'External services',
-          content: (
-            <p>
-              Map imagery is provided by OpenStreetMap. Weather information is
-              provided by Open-Meteo and is not an official disaster warning.
-            </p>
-          ),
+          title: page.externalServicesTitle,
+          content: <p>{page.externalServicesBody}</p>,
         },
       ]}
     />

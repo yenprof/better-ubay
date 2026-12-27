@@ -4,36 +4,36 @@ import {
   loadSources,
 } from '../../data/browserLoaders';
 import type { Source } from '../../domain/schemas';
+import { dateLocale, formatMessage } from '../../i18n/locale';
+import { buildPageMeta } from '../../i18n/seo';
+import { useI18n } from '../../i18n/useI18n';
 
-export function meta() {
-  return [
-    { title: 'Barangay Details | Better Ubay' },
-    {
-      name: 'description',
-      content:
-        'Review verified barangay names, PSGC codes, review dates, and sources for Ubay, Bohol.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'barangayDetail');
 }
 
 export default function BarangayDetailRoute() {
   const { slug } = useParams();
+  const { locale, messages, to } = useI18n();
+  const page = messages.barangayDetail;
+  const notYetVerified = messages.common.notYetVerified;
   const barangay = loadPublishedBarangayById(slug ?? '');
 
   if (!barangay) {
     return (
       <section className="directory-page not-found-page">
-        <p className="section-kicker">Barangay not found</p>
-        <h1>Verified barangay unavailable</h1>
-        <p>
-          This barangay has not been published or does not exist in Better
-          Ubay&apos;s verified content.
-        </p>
+        <p className="section-kicker">{page.notFoundKicker}</p>
+        <h1>{page.notFoundTitle}</h1>
+        <p>{page.notFoundDescription}</p>
         <Link
           className="button button-primary not-found-link"
-          to="/barangays"
+          to={to('/barangays')}
         >
-          Return to barangays
+          {page.back}
         </Link>
       </section>
     );
@@ -43,16 +43,16 @@ export default function BarangayDetailRoute() {
     barangay.sourceIds.includes(source.id)
   );
   const reviewDate = barangay.lastReviewed
-    ? new Date(barangay.lastReviewed).toLocaleDateString('en-PH')
+    ? new Date(barangay.lastReviewed).toLocaleDateString(dateLocale(locale))
     : null;
 
   return (
     <article className="directory-page service-detail">
       <div className="directory-heading">
-        <p className="section-kicker">Barangay</p>
+        <p className="section-kicker">{page.kicker}</p>
         <h1>{barangay.name}</h1>
         <p>
-          Verification status:{' '}
+          {page.verificationLabel}{' '}
           <strong>{barangay.verification.replaceAll('-', ' ')}</strong>
         </p>
       </div>
@@ -60,11 +60,11 @@ export default function BarangayDetailRoute() {
       <div className="service-detail-grid">
         <div className="service-detail-main">
           <section className="service-detail-section">
-            <h2>Barangay details</h2>
+            <h2>{page.detailsHeading}</h2>
             <dl className="barangay-details">
-              <dt>PSGC code</dt>
+              <dt>{page.psgcCode}</dt>
               <dd>{barangay.psgcCode}</dd>
-              <dt>Municipality</dt>
+              <dt>{page.municipality}</dt>
               <dd>{barangay.municipality}</dd>
             </dl>
           </section>
@@ -72,7 +72,7 @@ export default function BarangayDetailRoute() {
 
         <aside className="service-detail-aside">
           <section>
-            <h2>Sources</h2>
+            <h2>{page.sources}</h2>
             {sources.length > 0 ? (
               <ul>
                 {sources.map(source => (
@@ -92,22 +92,26 @@ export default function BarangayDetailRoute() {
                 ))}
               </ul>
             ) : (
-              <span>Not yet verified</span>
+              <span>{notYetVerified}</span>
             )}
           </section>
 
           <section>
-            <h2>Review</h2>
+            <h2>{page.review}</h2>
             <dl>
-              <dt>Last reviewed</dt>
-              <dd>{reviewDate ?? 'Not yet verified'}</dd>
-              <dt>Reviewed by</dt>
-              <dd>{barangay.reviewedBy ?? 'Not yet verified'}</dd>
-              <dt>Review cycle</dt>
-              <dd>{barangay.reviewEveryDays} days</dd>
+              <dt>{page.lastReviewed}</dt>
+              <dd>{reviewDate ?? notYetVerified}</dd>
+              <dt>{page.reviewedBy}</dt>
+              <dd>{barangay.reviewedBy ?? notYetVerified}</dd>
+              <dt>{page.reviewCycle}</dt>
+              <dd>
+                {formatMessage(messages.common.days, {
+                  count: barangay.reviewEveryDays,
+                })}
+              </dd>
             </dl>
-            <Link className="text-link" to="/corrections">
-              Suggest a correction
+            <Link className="text-link" to={to('/corrections')}>
+              {page.suggestCorrection}
             </Link>
           </section>
         </aside>

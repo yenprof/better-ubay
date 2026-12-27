@@ -1,50 +1,36 @@
 import TrustPage from '../../components/TrustPage';
+import { buildPageMeta } from '../../i18n/seo';
+import { useI18n } from '../../i18n/useI18n';
 
-export function meta() {
-  return [
-    { title: 'Privacy | Better Ubay' },
-    {
-      name: 'description',
-      content: 'Review privacy and external-service behavior for Better Ubay.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'privacy');
 }
 
 export default function PrivacyRoute() {
+  const { messages } = useI18n();
+  const page = messages.privacyPage;
+
   return (
     <TrustPage
-      kicker="Privacy"
-      title="Privacy and external connections"
-      description="This page describes the current privacy behavior of the public website."
+      kicker={page.kicker}
+      title={page.title}
+      description={page.description}
       sections={[
         {
-          title: 'Analytics',
-          content: (
-            <p>
-              Better Ubay does not operate a visitor analytics service in the
-              current implementation.
-            </p>
-          ),
+          title: page.analyticsTitle,
+          content: <p>{page.analyticsBody}</p>,
         },
         {
-          title: 'Map and weather',
-          content: (
-            <p>
-              Map tiles may be requested from OpenStreetMap. Weather coordinates
-              and a supporting request may be sent to Open-Meteo. Your browser
-              may also send normal network and privacy information to those
-              providers.
-            </p>
-          ),
+          title: page.mapWeatherTitle,
+          content: <p>{page.mapWeatherBody}</p>,
         },
         {
-          title: 'Personal information',
-          content: (
-            <p>
-              Do not submit private personal information through this website
-              until a reviewed submission channel is implemented.
-            </p>
-          ),
+          title: page.personalInformationTitle,
+          content: <p>{page.personalInformationBody}</p>,
         },
       ]}
     />

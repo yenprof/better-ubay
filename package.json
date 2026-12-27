@@ -6,10 +6,11 @@
   "type": "module",
   "scripts": {
     "dev": "react-router dev",
-    "build": "react-router build && node scripts/build-sitemap.mjs && node scripts/build-robots.mjs && node scripts/build-search.mjs",
+    "build": "vitest run tests/messages.test.ts && react-router build && node scripts/build-sitemap.mjs && node scripts/build-robots.mjs && node scripts/build-search.mjs",
     "lint": "eslint src vite.config.ts",
     "typecheck": "tsc -b --pretty false",
     "validate:content": "vitest run tests/validate-content.test.ts",
+    "check:links": "node scripts/check-document-links.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "preview": "node scripts/serve-static.mjs"

@@ -1,49 +1,36 @@
 import TrustPage from '../../components/TrustPage';
+import { buildPageMeta } from '../../i18n/seo';
+import { useI18n } from '../../i18n/useI18n';
 
-export function meta() {
-  return [
-    { title: 'Accessibility | Better Ubay' },
-    {
-      name: 'description',
-      content: 'Read Better Ubay accessibility commitments and support details.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'accessibility');
 }
 
 export default function AccessibilityRoute() {
+  const { messages } = useI18n();
+  const page = messages.accessibilityPage;
+
   return (
     <TrustPage
-      kicker="Accessibility"
-      title="Accessibility commitment"
-      description="Better Ubay aims to provide a usable civic information experience for a wide range of residents."
+      kicker={page.kicker}
+      title={page.title}
+      description={page.description}
       sections={[
         {
-          title: 'Standards',
-          content: (
-            <p>
-              The interface should follow WCAG 2.2 AA practices, including
-              keyboard access, visible focus, semantic structure, readable
-              contrast, and mobile usability from 360 pixels wide.
-            </p>
-          ),
+          title: page.standardsTitle,
+          content: <p>{page.standardsBody}</p>,
         },
         {
-          title: 'Current keyboard features',
-          content: (
-            <p>
-              The site includes a skip link, semantic navigation, route
-              restoration support, and visible keyboard focus styles.
-            </p>
-          ),
+          title: page.keyboardTitle,
+          content: <p>{page.keyboardBody}</p>,
         },
         {
-          title: 'Report a barrier',
-          content: (
-            <p>
-              Accessibility feedback can be prepared for a future corrections
-              and accessibility channel. Do not include private personal details.
-            </p>
-          ),
+          title: page.reportBarrierTitle,
+          content: <p>{page.reportBarrierBody}</p>,
         },
       ]}
     />

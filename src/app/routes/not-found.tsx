@@ -1,26 +1,28 @@
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router';
+import { buildNotFoundMeta } from '../../i18n/seo';
+import { useI18n } from '../../i18n/useI18n';
 
-export function meta() {
-  return [
-    { title: 'Page Not Found | Better Ubay' },
-    { name: 'description', content: 'The requested Better Ubay page was not found.' },
-    { name: 'robots', content: 'noindex' },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildNotFoundMeta(location.pathname);
 }
 
 export default function NotFoundRoute() {
+  const { messages, to } = useI18n();
+  const page = messages.notFoundPage;
+
   return (
     <section className="directory-page not-found-page">
-      <p className="section-kicker">Error 404</p>
-      <h1>Page not found</h1>
-      <p>
-        The page may have moved or the address may be incorrect. You can return
-        to the Better Ubay homepage.
-      </p>
-      <Link className="button button-primary not-found-link" to="/">
+      <p className="section-kicker">{page.kicker}</p>
+      <h1>{page.title}</h1>
+      <p>{page.description}</p>
+      <Link className="button button-primary not-found-link" to={to('/')}>
         <ArrowLeft aria-hidden />
-        Return to homepage
+        {page.back}
       </Link>
     </section>
   );

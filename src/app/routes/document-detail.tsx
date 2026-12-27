@@ -6,16 +6,16 @@ import {
   loadSources,
 } from '../../data/browserLoaders';
 import type { Source } from '../../domain/schemas';
+import { dateLocale, formatMessage } from '../../i18n/locale';
+import { buildPageMeta } from '../../i18n/seo';
+import { useI18n } from '../../i18n/useI18n';
 
-export function meta() {
-  return [
-    { title: 'Document Details | Better Ubay' },
-    {
-      name: 'description',
-      content:
-        'Review verified public document details, file access, sources, and review dates for Ubay, Bohol.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'documentDetail');
 }
 
 function formatFileSize(bytes: number | null) {
@@ -28,22 +28,22 @@ function formatFileSize(bytes: number | null) {
 
 export default function DocumentDetailRoute() {
   const { slug } = useParams();
+  const { locale, messages, to } = useI18n();
+  const page = messages.documentDetail;
+  const notYetVerified = messages.common.notYetVerified;
   const document = loadPublishedDocumentById(slug ?? '');
 
   if (!document) {
     return (
       <section className="directory-page not-found-page">
-        <p className="section-kicker">Document not found</p>
-        <h1>Verified document unavailable</h1>
-        <p>
-          This document has not been published or does not exist in Better
-          Ubay&apos;s verified content.
-        </p>
+        <p className="section-kicker">{page.notFoundKicker}</p>
+        <h1>{page.notFoundTitle}</h1>
+        <p>{page.notFoundDescription}</p>
         <Link
           className="button button-primary not-found-link"
-          to="/transparency"
+          to={to('/transparency')}
         >
-          Return to transparency
+          {page.back}
         </Link>
       </section>
     );
@@ -56,7 +56,7 @@ export default function DocumentDetailRoute() {
     document.sourceIds.includes(source.id)
   );
   const reviewDate = document.lastReviewed
-    ? new Date(document.lastReviewed).toLocaleDateString('en-PH')
+    ? new Date(document.lastReviewed).toLocaleDateString(dateLocale(locale))
     : null;
   const fileSize = formatFileSize(document.fileSizeBytes);
 
@@ -66,7 +66,7 @@ export default function DocumentDetailRoute() {
         <p className="section-kicker">{document.documentType}</p>
         <h1>{document.title}</h1>
         <p>
-          Verification status:{' '}
+          {page.verificationLabel}{' '}
           <strong>{document.verification.replaceAll('-', ' ')}</strong>
         </p>
       </div>
@@ -74,41 +74,41 @@ export default function DocumentDetailRoute() {
       <div className="service-detail-grid">
         <div className="service-detail-main">
           <section className="service-detail-section">
-            <h2>Document details</h2>
+            <h2>{page.detailsHeading}</h2>
             <dl className="document-details">
-              <dt>Document type</dt>
+              <dt>{page.documentType}</dt>
               <dd>{document.documentType}</dd>
-              <dt>Publisher</dt>
+              <dt>{page.publisher}</dt>
               <dd>{document.publisher}</dd>
-              <dt>Fiscal year</dt>
-              <dd>{document.fiscalYear ?? 'Not yet verified'}</dd>
-              <dt>Document date</dt>
+              <dt>{page.fiscalYear}</dt>
+              <dd>{document.fiscalYear ?? notYetVerified}</dd>
+              <dt>{page.documentDate}</dt>
               <dd>
                 {document.documentDate ? (
                   <time dateTime={document.documentDate}>
                     {document.documentDate}
                   </time>
                 ) : (
-                  'Not yet verified'
+                  notYetVerified
                 )}
               </dd>
-              <dt>Office</dt>
+              <dt>{page.office}</dt>
               <dd>
                 {document.officeId === null ? (
-                  'Not yet verified'
+                  notYetVerified
                 ) : office ? (
-                  <Link to={`/government/offices/${office.id}`}>
+                  <Link to={to(`/government/offices/${office.id}`)}>
                     {office.name}
                   </Link>
                 ) : (
-                  'Not yet verified'
+                  notYetVerified
                 )}
               </dd>
-              <dt>File format</dt>
-              <dd>{document.fileFormat ?? 'Not yet verified'}</dd>
-              <dt>File size</dt>
-              <dd>{fileSize ?? 'Not yet verified'}</dd>
-              <dt>Document file</dt>
+              <dt>{page.fileFormat}</dt>
+              <dd>{document.fileFormat ?? notYetVerified}</dd>
+              <dt>{page.fileSize}</dt>
+              <dd>{fileSize ?? notYetVerified}</dd>
+              <dt>{page.documentFile}</dt>
               <dd>
                 {document.fileUrl ? (
                   <a
@@ -117,7 +117,7 @@ export default function DocumentDetailRoute() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Open document
+                    {page.openDocument}
                     {document.fileFormat ? ` (${document.fileFormat})` : ''}{' '}
                     <ExternalLink aria-hidden />
                   </a>
@@ -126,7 +126,7 @@ export default function DocumentDetailRoute() {
                     {document.filePath}
                   </span>
                 ) : (
-                  'Not yet verified'
+                  notYetVerified
                 )}
               </dd>
             </dl>
@@ -135,7 +135,7 @@ export default function DocumentDetailRoute() {
 
         <aside className="service-detail-aside">
           <section>
-            <h2>Sources</h2>
+            <h2>{page.sources}</h2>
             {sources.length > 0 ? (
               <ul>
                 {sources.map(source => (
@@ -155,22 +155,26 @@ export default function DocumentDetailRoute() {
                 ))}
               </ul>
             ) : (
-              <span>Not yet verified</span>
+              <span>{notYetVerified}</span>
             )}
           </section>
 
           <section>
-            <h2>Review</h2>
+            <h2>{page.review}</h2>
             <dl>
-              <dt>Last reviewed</dt>
-              <dd>{reviewDate ?? 'Not yet verified'}</dd>
-              <dt>Reviewed by</dt>
-              <dd>{document.reviewedBy ?? 'Not yet verified'}</dd>
-              <dt>Review cycle</dt>
-              <dd>{document.reviewEveryDays} days</dd>
+              <dt>{page.lastReviewed}</dt>
+              <dd>{reviewDate ?? notYetVerified}</dd>
+              <dt>{page.reviewedBy}</dt>
+              <dd>{document.reviewedBy ?? notYetVerified}</dd>
+              <dt>{page.reviewCycle}</dt>
+              <dd>
+                {formatMessage(messages.common.days, {
+                  count: document.reviewEveryDays,
+                })}
+              </dd>
             </dl>
-            <Link className="text-link" to="/corrections">
-              Suggest a correction
+            <Link className="text-link" to={to('/corrections')}>
+              {page.suggestCorrection}
             </Link>
           </section>
         </aside>

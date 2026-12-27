@@ -6,50 +6,46 @@ import {
   loadSources,
 } from '../../data/browserLoaders';
 import type { Source } from '../../domain/schemas';
+import { dateLocale } from '../../i18n/locale';
+import { buildPageMeta } from '../../i18n/seo';
+import { useI18n } from '../../i18n/useI18n';
 
-function formatReviewDate(value: string) {
-  return new Date(value).toLocaleDateString('en-PH');
-}
-
-export function meta() {
-  return [
-    { title: 'Government | Better Ubay' },
-    {
-      name: 'description',
-      content:
-        'Browse verified municipal office records, public officials, terms, and source-backed information for Ubay, Bohol.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'government');
 }
 
 export default function GovernmentRoute() {
+  const { locale, messages, to } = useI18n();
+  const page = messages.governmentPage;
+  const notYetVerified = messages.common.notYetVerified;
   const offices = loadPublishedOffices();
   const officeById = new Map(offices.map(office => [office.id, office]));
   const officials = loadPublishedOfficials();
   const sourceById = new Map(loadSources().map(source => [source.id, source]));
 
+  const formatReviewDate = (value: string) =>
+    new Date(value).toLocaleDateString(dateLocale(locale));
+
   return (
     <section className="directory-page">
       <div className="directory-heading">
-        <p className="section-kicker">Government</p>
-        <h1>Municipal offices and public officials</h1>
-        <p>
-          Verified public office records, official terms, and source-backed
-          contact information for Ubay, Bohol.
-        </p>
+        <p className="section-kicker">{page.kicker}</p>
+        <h1>{page.title}</h1>
+        <p>{page.description}</p>
       </div>
 
       <section className="government-section" aria-labelledby="offices-heading">
-        <h2 id="offices-heading">Offices</h2>
+        <h2 id="offices-heading">{page.officesHeading}</h2>
         {offices.length === 0 ? (
           <div className="directory-empty" role="status">
-            <h3>No verified offices yet</h3>
-            <p>
-              Better Ubay has not published a verified office record. Check
-              official municipal channels or report a source-backed office.
-            </p>
-            <Link className="text-link" to="/corrections">
-              Report missing or outdated information <ArrowRight aria-hidden />
+            <h3>{page.officesEmptyTitle}</h3>
+            <p>{page.officesEmptyDescription}</p>
+            <Link className="text-link" to={to('/corrections')}>
+              {page.action} <ArrowRight aria-hidden />
             </Link>
           </div>
         ) : (
@@ -58,11 +54,11 @@ export default function GovernmentRoute() {
               <Link
                 key={office.id}
                 className="directory-card"
-                to={`/government/offices/${office.id}`}
+                to={to(`/government/offices/${office.id}`)}
               >
                 <div>
                   <h2>{office.name}</h2>
-                  <span>{office.address ?? 'Address not yet verified'}</span>
+                  <span>{office.address ?? page.addressNotVerified}</span>
                 </div>
                 <ArrowRight aria-hidden />
               </Link>
@@ -75,16 +71,13 @@ export default function GovernmentRoute() {
         className="government-section"
         aria-labelledby="officials-heading"
       >
-        <h2 id="officials-heading">Public officials</h2>
+        <h2 id="officials-heading">{page.officialsHeading}</h2>
         {officials.length === 0 ? (
           <div className="directory-empty" role="status">
-            <h3>No verified officials yet</h3>
-            <p>
-              Better Ubay has not published a verified official record. Check
-              official municipal channels or report a source-backed official.
-            </p>
-            <Link className="text-link" to="/corrections">
-              Report missing or outdated information <ArrowRight aria-hidden />
+            <h3>{page.officialsEmptyTitle}</h3>
+            <p>{page.officialsEmptyDescription}</p>
+            <Link className="text-link" to={to('/corrections')}>
+              {page.action} <ArrowRight aria-hidden />
             </Link>
           </div>
         ) : (
@@ -103,39 +96,39 @@ export default function GovernmentRoute() {
                   <h3>{official.name}</h3>
                   <p className="official-position">{official.position}</p>
                   <dl className="official-details">
-                    <dt>Office</dt>
+                    <dt>{page.officialOffice}</dt>
                     <dd>
                       {office ? (
-                        <Link to={`/government/offices/${office.id}`}>
+                        <Link to={to(`/government/offices/${office.id}`)}>
                           {office.name}
                         </Link>
                       ) : (
-                        'Not yet verified'
+                        notYetVerified
                       )}
                     </dd>
-                    <dt>Term start</dt>
+                    <dt>{page.officialTermStart}</dt>
                     <dd>
                       <time dateTime={official.termStart}>
                         {official.termStart}
                       </time>
                     </dd>
-                    <dt>Term end</dt>
+                    <dt>{page.officialTermEnd}</dt>
                     <dd>
                       {official.termEnd ? (
                         <time dateTime={official.termEnd}>
                           {official.termEnd}
                         </time>
                       ) : (
-                        'Not yet verified'
+                        notYetVerified
                       )}
                     </dd>
-                    <dt>Holdover</dt>
-                    <dd>{official.holdover ? 'Yes' : 'No'}</dd>
-                    <dt>Verification</dt>
+                    <dt>{page.officialHoldover}</dt>
+                    <dd>{official.holdover ? page.officialYes : page.officialNo}</dd>
+                    <dt>{page.officialVerification}</dt>
                     <dd>{official.verification.replaceAll('-', ' ')}</dd>
-                    <dt>Last reviewed</dt>
-                    <dd>{reviewDate ?? 'Not yet verified'}</dd>
-                    <dt>Sources</dt>
+                    <dt>{page.officialLastReviewed}</dt>
+                    <dd>{reviewDate ?? notYetVerified}</dd>
+                    <dt>{page.officialSources}</dt>
                     <dd>
                       {officialSources.length > 0 ? (
                         <ul className="official-sources">
@@ -161,7 +154,7 @@ export default function GovernmentRoute() {
                           ))}
                         </ul>
                       ) : (
-                        'Not yet verified'
+                        notYetVerified
                       )}
                     </dd>
                   </dl>

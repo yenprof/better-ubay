@@ -1,14 +1,12 @@
+import { buildPageMeta } from '../../i18n/seo';
 import Home from '../../pages/Home';
 
-export function meta() {
-  return [
-    { title: 'Better Ubay - Community Information Portal' },
-    {
-      name: 'description',
-      content:
-        'Find local services, government information, public notices, and accountability records in Ubay, Bohol.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'home');
 }
 
 export default function HomeRoute() {

@@ -7,6 +7,7 @@ import {
   TileLayer,
 } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import { useI18n } from '../i18n/useI18n';
 
 const UBAY: [number, number] = [10.0566, 124.4707];
 
@@ -17,19 +18,20 @@ interface Weather {
   code: number;
 }
 
-function weatherName(code: number) {
-  if (code === 0) return 'Clear';
-  if (code <= 3) return 'Partly cloudy';
-  if (code <= 48) return 'Fog';
-  if (code <= 67) return 'Rain';
-  if (code <= 82) return 'Rain showers';
-  if (code <= 99) return 'Thunderstorms';
-  return 'Current conditions';
-}
-
 export default function CivicMap() {
+  const { messages } = useI18n();
   const [weather, setWeather] = useState<Weather | null>(null);
   const [failed, setFailed] = useState(false);
+
+  function weatherName(code: number) {
+    if (code === 0) return messages.map.weatherClear;
+    if (code <= 3) return messages.map.weatherPartlyCloudy;
+    if (code <= 48) return messages.map.weatherFog;
+    if (code <= 67) return messages.map.weatherRain;
+    if (code <= 82) return messages.map.weatherRainShowers;
+    if (code <= 99) return messages.map.weatherThunderstorms;
+    return messages.map.weatherCurrent;
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -63,7 +65,7 @@ export default function CivicMap() {
             center={UBAY}
             zoom={12}
             scrollWheelZoom={false}
-            aria-label="Map of Ubay, Bohol"
+            aria-label={messages.map.ariaLabel}
           >
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -80,23 +82,25 @@ export default function CivicMap() {
               }}
             >
               <Popup>
-                <strong>Ubay</strong>
+                <strong>{messages.common.ubay}</strong>
                 <br />
-                Bohol, Philippines
+                {messages.map.popupPlace}
               </Popup>
             </CircleMarker>
           </MapContainer>
         </div>
 
         <div className="weather-panel">
-          <p className="section-kicker" id="ubay-live-heading">Ubay today</p>
+          <p className="section-kicker" id="ubay-live-heading">
+            {messages.map.weatherKicker}
+          </p>
           <div className="location-line">
             <MapPin aria-hidden />
-            <span>Ubay, Bohol</span>
+            <span>{messages.common.ubayBohol}</span>
           </div>
 
           {failed ? (
-            <p className="weather-state">Weather information is temporarily unavailable.</p>
+            <p className="weather-state">{messages.map.unavailable}</p>
           ) : weather ? (
             <>
               <div className="weather-primary">
@@ -107,21 +111,21 @@ export default function CivicMap() {
               <div className="weather-details">
                 <div>
                   <ThermometerSun aria-hidden />
-                  <span>Feels like</span>
+                  <span>{messages.map.feelsLike}</span>
                   <strong>{Math.round(weather.apparent)}°</strong>
                 </div>
                 <div>
                   <Wind aria-hidden />
-                  <span>Wind</span>
+                  <span>{messages.map.wind}</span>
                   <strong>{Math.round(weather.wind)} km/h</strong>
                 </div>
               </div>
             </>
           ) : (
-            <p className="weather-state">Loading live conditions…</p>
+            <p className="weather-state">{messages.map.loadingWeather}</p>
           )}
 
-          <p className="source-line">Map: OpenStreetMap · Weather: Open-Meteo</p>
+          <p className="source-line">{messages.map.source}</p>
         </div>
       </div>
     </section>

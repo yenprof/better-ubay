@@ -10,6 +10,8 @@ export interface EmergencyContactEntry {
   lastReviewed: string | null;
   available24Hours: boolean | null;
   national: boolean;
+  humanReviewPending: boolean;
+  sources: { label: string; url: string }[];
 }
 
 export type VerifiedEmergencyContact = EmergencyContact & {
@@ -28,16 +30,34 @@ export const nationalEmergencyContacts: EmergencyContactEntry[] = [
     lastReviewed: null,
     available24Hours: null,
     national: true,
+    humanReviewPending: true,
+    sources: [
+      {
+        label: 'Philippine Government eHotlines directory',
+        url: 'https://ehotlines.e.gov.ph/',
+      },
+    ],
   },
   {
     id: 'national-8888',
-    name: 'Citizens Complaint Center',
+    name: "Citizens' Complaint Hotline",
     phone: '8888',
-    scope: 'National complaint and concern hotline',
+    scope: 'Complaints about government offices and services',
     verification: 'official',
     lastReviewed: null,
     available24Hours: null,
     national: true,
+    humanReviewPending: true,
+    sources: [
+      {
+        label: 'Presidential Communications Office (2016)',
+        url: 'https://pco.gov.ph/news_releases/govt-launches-emergency-complaints-hotlines/',
+      },
+      {
+        label: 'Philippine Information Agency (2025)',
+        url: 'https://pia.gov.ph/news/arta-urges-citizens-to-assert-right-to-timely-transparent-government-services/',
+      },
+    ],
   },
 ];
 
@@ -67,6 +87,8 @@ export function selectEmergencyContactEntries(
       lastReviewed: contact.lastReviewed,
       available24Hours: contact.available24Hours,
       national: false,
+      humanReviewPending: false,
+      sources: [],
     }))
     .sort((first, second) => first.name.localeCompare(second.name));
 

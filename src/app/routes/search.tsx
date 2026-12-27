@@ -1,14 +1,12 @@
+import { buildPageMeta } from '../../i18n/seo';
 import SearchPage from '../../pages/SearchPage';
 
-export function meta() {
-  return [
-    { title: 'Search | Better Ubay' },
-    {
-      name: 'description',
-      content:
-        'Search verified Better Ubay pages and published citizen service guides.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'search');
 }
 
 export default function SearchRoute() {

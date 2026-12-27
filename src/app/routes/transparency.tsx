@@ -1,14 +1,12 @@
+import { buildPageMeta } from '../../i18n/seo';
 import TransparencyPage from '../../pages/TransparencyPage';
 
-export function meta() {
-  return [
-    { title: 'Transparency | Better Ubay' },
-    {
-      name: 'description',
-      content:
-        'Browse verified public documents, budgets, procurement notices, reports, and accountability records for Ubay, Bohol.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'transparency');
 }
 
 export default function TransparencyRoute() {

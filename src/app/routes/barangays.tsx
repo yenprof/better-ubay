@@ -1,41 +1,37 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { loadPublishedBarangays } from '../../data/browserLoaders';
+import { formatMessage } from '../../i18n/locale';
+import { buildPageMeta } from '../../i18n/seo';
+import { useI18n } from '../../i18n/useI18n';
 
-export function meta() {
-  return [
-    { title: 'Barangays | Better Ubay' },
-    {
-      name: 'description',
-      content:
-        'Browse verified barangay names, PSGC codes, review dates, and sources for Ubay, Bohol.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'barangays');
 }
 
 export default function BarangaysRoute() {
+  const { messages, to } = useI18n();
+  const page = messages.barangaysPage;
   const barangays = loadPublishedBarangays();
 
   return (
     <section className="directory-page">
       <div className="directory-heading">
-        <p className="section-kicker">Government</p>
-        <h1>Barangays of Ubay</h1>
-        <p>
-          Verified barangay records with Philippine Standard Geographic Code
-          (PSGC) references for Ubay, Bohol.
-        </p>
+        <p className="section-kicker">{page.kicker}</p>
+        <h1>{page.title}</h1>
+        <p>{page.description}</p>
       </div>
 
       {barangays.length === 0 ? (
         <div className="directory-empty" role="status">
-          <h2>No verified barangays yet</h2>
-          <p>
-            Better Ubay has not published a verified barangay record. Check
-            official municipal channels or report a source-backed barangay.
-          </p>
-          <Link className="text-link" to="/corrections">
-            Report missing or outdated information <ArrowRight aria-hidden />
+          <h2>{page.emptyTitle}</h2>
+          <p>{page.emptyDescription}</p>
+          <Link className="text-link" to={to('/corrections')}>
+            {page.action} <ArrowRight aria-hidden />
           </Link>
         </div>
       ) : (
@@ -44,12 +40,15 @@ export default function BarangaysRoute() {
             <Link
               key={barangay.id}
               className="directory-card"
-              to={`/barangays/${barangay.id}`}
+              to={to(`/barangays/${barangay.id}`)}
             >
               <div>
                 <h2>{barangay.name}</h2>
                 <span>
-                  PSGC {barangay.psgcCode} · {barangay.municipality}
+                  {formatMessage(page.cardMeta, {
+                    psgcCode: barangay.psgcCode,
+                    municipality: barangay.municipality,
+                  })}
                 </span>
               </div>
               <ArrowRight aria-hidden />

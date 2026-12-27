@@ -1,41 +1,36 @@
 import { useState } from 'react';
 import { Menu, Search, X } from 'lucide-react';
-import { Link, NavLink } from 'react-router';
-
-const navigation = [
-  { label: 'Services', to: '/services' },
-  { label: 'Government', to: '/government' },
-  { label: 'Barangays', to: '/barangays' },
-  { label: 'News', to: '/news' },
-  { label: 'Transparency', to: '/transparency' },
-  { label: 'About', to: '/about' },
-];
+import { NavLink, Link } from 'react-router';
+import { useI18n } from '../i18n/useI18n';
+import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const { messages, to } = useI18n();
+  const navigation = [
+    { label: messages.header.services, to: to('/services') },
+    { label: messages.header.government, to: to('/government') },
+    { label: messages.header.barangays, to: to('/barangays') },
+    { label: messages.header.news, to: to('/news') },
+    { label: messages.header.transparency, to: to('/transparency') },
+    { label: messages.header.about, to: to('/about') },
+  ];
 
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link className="brand" to="/" onClick={() => setOpen(false)}>
+        <Link className="brand" to={to('/')} onClick={() => setOpen(false)}>
           <img src="/better-ubay-mark.svg" alt="" />
           <span>
-            <strong>Better Ubay</strong>
-            <small>Community information portal</small>
+            <strong>{messages.common.brandName}</strong>
+            <small>{messages.common.brandTagline}</small>
           </span>
         </Link>
 
-        <button
-          className="menu-button"
-          type="button"
-          aria-expanded={open}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen(value => !value)}
+        <nav
+          className={open ? 'primary-nav open' : 'primary-nav'}
+          aria-label={messages.header.navAriaLabel}
         >
-          {open ? <X /> : <Menu />}
-        </button>
-
-        <nav className={open ? 'primary-nav open' : 'primary-nav'} aria-label="Primary">
           {navigation.map(item => (
             <NavLink
               key={item.to}
@@ -47,21 +42,35 @@ export default function Header() {
           ))}
           <NavLink
             className="mobile-nav-search"
-            to="/search"
+            to={to('/search')}
             onClick={() => setOpen(false)}
           >
-            Find help
+            {messages.header.findHelp}
           </NavLink>
         </nav>
 
-        <Link
-          className="header-search"
-          to="/search"
-          aria-label="Find help: search Better Ubay"
-        >
-          <Search aria-hidden />
-          <span>Find help</span>
-        </Link>
+        <div className="header-actions">
+          <LanguageSwitcher />
+          <Link
+            className="header-search"
+            to={to('/search')}
+            aria-label={messages.header.findHelpAriaLabel}
+          >
+            <Search aria-hidden />
+            <span>{messages.header.findHelp}</span>
+          </Link>
+          <button
+            className="menu-button"
+            type="button"
+            aria-expanded={open}
+            aria-label={
+              open ? messages.header.menuClose : messages.header.menuOpen
+            }
+            onClick={() => setOpen(value => !value)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
     </header>
   );

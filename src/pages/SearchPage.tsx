@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
+import { formatMessage, type Locale } from '../i18n/locale';
+import { useI18n } from '../i18n/useI18n';
 
 interface PagefindResultData {
   url: string;
@@ -27,9 +29,9 @@ interface SearchResult {
 type IndexState = 'loading' | 'ready' | 'unavailable';
 type SearchState = 'idle' | 'searching' | 'done';
 
-async function loadPagefind(): Promise<PagefindModule | null> {
+async function loadPagefind(locale: Locale): Promise<PagefindModule | null> {
   try {
-    const pagefindUrl = '/pagefind/pagefind.js';
+    const pagefindUrl = `/pagefind/${locale}/pagefind.js`;
     const loaded: unknown = await import(/* @vite-ignore */ pagefindUrl);
     return loaded as PagefindModule;
   } catch {
@@ -52,8 +54,11 @@ function cleanTitle(title: string): string {
 export default function SearchPage() {
   const inputId = useId();
   const hintId = useId();
+  const [searchParams] = useSearchParams();
+  const { locale, messages, to } = useI18n();
+  const page = messages.searchPage;
   const [indexState, setIndexState] = useState<IndexState>('loading');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
   const [searchState, setSearchState] = useState<SearchState>('idle');
   const [results, setResults] = useState<SearchResult[]>([]);
   const [searchedQuery, setSearchedQuery] = useState('');
@@ -61,7 +66,7 @@ export default function SearchPage() {
 
   useEffect(() => {
     let cancelled = false;
-    void loadPagefind().then(module => {
+    void loadPagefind(locale).then(module => {
       if (cancelled) return;
       if (module) {
         pagefindRef.current = module;
@@ -72,8 +77,9 @@ export default function SearchPage() {
     });
     return () => {
       cancelled = true;
+      pagefindRef.current = null;
     };
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     if (indexState !== 'ready') return;
@@ -120,32 +126,32 @@ export default function SearchPage() {
 
   let statusMessage: string;
   if (indexState === 'loading') {
-    statusMessage = 'Loading search index…';
+    statusMessage = page.loadingStatus;
   } else if (indexState === 'unavailable') {
-    statusMessage =
-      'Search is unavailable right now. Run the production build to generate the search index.';
+    statusMessage = page.unavailableStatus;
   } else if (!trimmedQuery) {
-    statusMessage =
-      'Enter a word or phrase to search verified pages and service guides.';
+    statusMessage = page.idleStatus;
   } else if (!resultsAreCurrent) {
-    statusMessage = `Searching for “${trimmedQuery}”…`;
+    statusMessage = formatMessage(page.searchingStatus, {
+      query: trimmedQuery,
+    });
   } else if (results.length === 0) {
-    statusMessage = `No results found for “${searchedQuery}”.`;
+    statusMessage = formatMessage(page.noResultsStatus, {
+      query: searchedQuery,
+    });
   } else {
-    statusMessage = `${results.length} ${
-      results.length === 1 ? 'result' : 'results'
-    } for “${searchedQuery}”.`;
+    statusMessage = formatMessage(
+      results.length === 1 ? page.resultSingular : page.resultPlural,
+      { count: results.length, query: searchedQuery }
+    );
   }
 
   return (
     <section className="directory-page search-page">
       <div className="directory-heading">
-        <p className="section-kicker">Search</p>
-        <h1>Find verified information</h1>
-        <p>
-          Search Better Ubay pages and published service guides. Results link
-          directly to source-backed content on this site.
-        </p>
+        <p className="section-kicker">{page.kicker}</p>
+        <h1>{page.title}</h1>
+        <p>{page.description}</p>
       </div>
 
       {indexState === 'ready' && (
@@ -154,7 +160,7 @@ export default function SearchPage() {
           role="search"
           onSubmit={event => event.preventDefault()}
         >
-          <label htmlFor={inputId}>Search pages and service guides</label>
+          <label htmlFor={inputId}>{page.formLabel}</label>
           <div className="search-field">
             <Search aria-hidden />
             <input
@@ -162,14 +168,13 @@ export default function SearchPage() {
               type="search"
               value={query}
               onChange={event => setQuery(event.target.value)}
-              placeholder="Try “emergency”, “services”, or “privacy”"
+              placeholder={page.placeholder}
               autoComplete="off"
               aria-describedby={hintId}
             />
           </div>
           <p className="search-hint" id={hintId}>
-            Searches verified pages and published service guides on Better
-            Ubay.
+            {page.hint}
           </p>
         </form>
       )}
@@ -183,13 +188,14 @@ export default function SearchPage() {
         resultsAreCurrent &&
         results.length === 0 && (
           <div className="directory-empty search-empty">
-            <h2>No results found</h2>
+            <h2>{page.noResultsTitle}</h2>
             <p>
-              No verified page matches “{searchedQuery}”. Try a different word
-              or browse the service directory.
+              {formatMessage(page.noResultsDescription, {
+                query: searchedQuery,
+              })}
             </p>
-            <Link className="text-link" to="/services">
-              Browse services
+            <Link className="text-link" to={to('/services')}>
+              {page.browseServices}
             </Link>
           </div>
         )}

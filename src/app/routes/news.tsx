@@ -1,14 +1,12 @@
+import { buildPageMeta } from '../../i18n/seo';
 import DirectoryPage from '../../pages/DirectoryPage';
 
-export function meta() {
-  return [
-    { title: 'News and Notices | Better Ubay' },
-    {
-      name: 'description',
-      content:
-        'Read local public notices and community information from Ubay, Bohol.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'news');
 }
 
 export default function NewsRoute() {

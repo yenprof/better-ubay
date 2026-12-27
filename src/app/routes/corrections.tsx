@@ -1,49 +1,36 @@
 import TrustPage from '../../components/TrustPage';
+import { buildPageMeta } from '../../i18n/seo';
+import { useI18n } from '../../i18n/useI18n';
 
-export function meta() {
-  return [
-    { title: 'Corrections | Better Ubay' },
-    {
-      name: 'description',
-      content: 'Learn how to report an incorrect Better Ubay public record.',
-    },
-  ];
+export function meta({
+  location,
+}: {
+  location: { pathname: string };
+}) {
+  return buildPageMeta(location.pathname, 'corrections');
 }
 
 export default function CorrectionsRoute() {
+  const { messages } = useI18n();
+  const page = messages.correctionsPage;
+
   return (
     <TrustPage
-      kicker="Corrections"
-      title="Report incorrect or outdated information"
-      description="Clear source evidence helps reviewers correct public information safely."
+      kicker={page.kicker}
+      title={page.title}
+      description={page.description}
       sections={[
         {
-          title: 'Before submitting',
-          content: (
-            <p>
-              Include the page, the incorrect statement, the proposed correction,
-              and a link or copy of the official source.
-            </p>
-          ),
+          title: page.beforeSubmittingTitle,
+          content: <p>{page.beforeSubmittingBody}</p>,
         },
         {
-          title: 'Submission status',
-          content: (
-            <p>
-              A corrections submission channel is not connected yet. Do not
-              send private personal information or sensitive identification
-              documents.
-            </p>
-          ),
+          title: page.submissionStatusTitle,
+          content: <p>{page.submissionStatusBody}</p>,
         },
         {
-          title: 'Emergency concerns',
-          content: (
-            <p>
-              Better Ubay does not process emergency requests. Use the official
-              emergency numbers and responsible local disaster office.
-            </p>
-          ),
+          title: page.emergencyConcernsTitle,
+          content: <p>{page.emergencyConcernsBody}</p>,
         },
       ]}
     />

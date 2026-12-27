@@ -21,13 +21,19 @@ function cleanEnv(overrides: Record<string, string> = {}) {
 
 async function createSiteFixture() {
   const root = await mkdtemp(join(tmpdir(), 'better-ubay-sitemap-'));
-  const files = [
+  const sitePages = [
     'index.html',
     'about/index.html',
     'services/fake-published/index.html',
     'government/offices/fake-published/index.html',
     'barangays/fake-published/index.html',
     'search/index.html',
+  ];
+  const files = [
+    ...sitePages,
+    ...sitePages.map(page =>
+      page === 'index.html' ? 'ceb/index.html' : `ceb/${page}`
+    ),
     '__spa-fallback.html',
     '404.html',
   ];
@@ -40,7 +46,7 @@ async function createSiteFixture() {
 }
 
 describe('sitemap builder', () => {
-  it('lists prerendered pages using SITE_URL', async () => {
+  it('lists prerendered pages with paired alternates using SITE_URL', async () => {
     const root = await createSiteFixture();
     try {
       const { stdout } = await execFileAsync(process.execPath, [scriptPath], {
@@ -52,19 +58,42 @@ describe('sitemap builder', () => {
         'utf8'
       );
 
-      expect(stdout).toContain('Sitemap built: 6 URLs.');
+      expect(stdout).toContain('Sitemap built: 12 URLs.');
+      expect(sitemap).toContain(
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml"'
+      );
       expect(sitemap).toContain(
         '<loc>https://betterubay.is-local.org/</loc>'
+      );
+      expect(sitemap).toContain(
+        '<loc>https://betterubay.is-local.org/ceb</loc>'
       );
       expect(sitemap).toContain(
         '<loc>https://betterubay.is-local.org/services/fake-published</loc>'
       );
       expect(sitemap).toContain(
+        '<loc>https://betterubay.is-local.org/ceb/services/fake-published</loc>'
+      );
+      expect(sitemap).toContain(
         '<loc>https://betterubay.is-local.org/government/offices/fake-published</loc>'
       );
       expect(sitemap).toContain(
-        '<loc>https://betterubay.is-local.org/barangays/fake-published</loc>'
+        '<loc>https://betterubay.is-local.org/ceb/government/offices/fake-published</loc>'
       );
+      expect(sitemap).toContain(
+        '<xhtml:link rel="alternate" hreflang="en" href="https://betterubay.is-local.org/services/fake-published"/>'
+      );
+      expect(sitemap).toContain(
+        '<xhtml:link rel="alternate" hreflang="ceb" href="https://betterubay.is-local.org/ceb/services/fake-published"/>'
+      );
+      expect(sitemap).toContain(
+        '<xhtml:link rel="alternate" hreflang="x-default" href="https://betterubay.is-local.org/services/fake-published"/>'
+      );
+      expect(sitemap).toContain(
+        '<xhtml:link rel="alternate" hreflang="ceb" href="https://betterubay.is-local.org/ceb"/>'
+      );
+      expect(sitemap.match(/<url>/g)).toHaveLength(12);
+      expect(sitemap.match(/<xhtml:link /g)).toHaveLength(36);
       expect(sitemap).not.toContain('__spa-fallback');
       expect(sitemap).not.toContain('404');
     } finally {
