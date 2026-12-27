@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
+import { Link } from './RouteTransition';
 import { switchLocalePath } from '../i18n/locale';
 import { isCebuanoCopyReviewed } from '../i18n/messages';
 import { useI18n } from '../i18n/useI18n';

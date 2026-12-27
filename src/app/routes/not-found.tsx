@@ -1,5 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from '../../components/RouteTransition';
 import { buildNotFoundMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 

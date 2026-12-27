@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
+import { Link } from '../../components/RouteTransition';
 import {
   loadPublishedDocumentById,
   loadPublishedOfficeById,

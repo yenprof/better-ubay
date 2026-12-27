@@ -1,5 +1,5 @@
 import { Phone } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from '../../components/RouteTransition';
 import { loadEmergencyContactEntries } from '../../data/browserLoaders';
 import EmergencyContactReviewPreview from '../../components/EmergencyContactReviewPreview';
 import { dateLocale, formatMessage } from '../../i18n/locale';

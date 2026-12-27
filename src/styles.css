@@ -73,34 +73,26 @@ main {
 }
 
 .emergency-strip {
-  height: 38px;
-  overflow: hidden;
+  min-height: 44px;
+  overflow: visible;
   background: var(--red);
   color: #fff;
+  view-transition-name: emergency-strip;
 }
 
 .emergency-track {
-  width: max-content;
-  height: 100%;
+  width: 100%;
+  min-height: 44px;
   display: flex;
-  animation: emergency-scroll 24s linear infinite;
-}
-
-.emergency-clone {
-  height: 100%;
-  display: flex;
-}
-
-.emergency-strip:hover .emergency-track {
-  animation-play-state: paused;
+  flex-wrap: wrap;
 }
 
 .emergency-item {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 100%;
-  padding: 0 22px;
+  min-height: 44px;
+  padding: 8px 18px;
   border-right: 1px solid rgb(255 255 255 / 20%);
   text-decoration: none;
   font-size: 13px;
@@ -113,12 +105,6 @@ main {
 
 .emergency-item strong {
   color: #fff;
-}
-
-@keyframes emergency-scroll {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 .site-header {
@@ -275,29 +261,24 @@ main {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  background: var(--canvas);
-  color: var(--ink);
+  min-height: 500px;
+  background: var(--navy-deep);
+  color: #fff;
 }
 
 .hero-inner {
   position: relative;
   z-index: 1;
   width: min(1180px, calc(100% - 40px));
+  min-height: 500px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
+  display: flex;
   align-items: center;
-  gap: 36px;
-  order: 1;
-  padding: 38px 0 34px;
+  padding: 58px 0 66px;
 }
 
-.hero-main,
-.hero-tasks {
-  padding: 0;
-  background: transparent;
+.hero-main {
+  width: min(790px, 100%);
 }
 
 .hero-heading-row {
@@ -309,7 +290,7 @@ main {
 
 .hero-location {
   margin: 0 0 12px;
-  color: var(--blue);
+  color: #ffd27b;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -319,7 +300,7 @@ main {
   max-width: 620px;
   margin: 0;
   font-family: var(--font-display);
-  color: var(--navy-deep);
+  color: #fff;
   font-size: clamp(38px, 4.5vw, 58px);
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -328,7 +309,7 @@ main {
 .hero-description {
   max-width: 62ch;
   margin: 16px 0 0;
-  color: var(--ink);
+  color: rgb(255 255 255 / 92%);
   font-size: 17px;
   line-height: 1.55;
 }
@@ -340,7 +321,7 @@ main {
 .home-search label {
   display: block;
   margin-bottom: 8px;
-  color: var(--navy-deep);
+  color: #fff;
   font-size: 14px;
   font-weight: 700;
 }
@@ -382,6 +363,17 @@ main {
   font: inherit;
   font-size: 14px;
   font-weight: 800;
+  transition: transform 150ms ease;
+}
+
+.home-search-control button:hover,
+.home-more-actions .button:hover {
+  transform: translateY(-1px);
+}
+
+.home-search-control button:active,
+.home-more-actions .button:active {
+  transform: scale(0.98);
 }
 
 .home-search-control button svg {
@@ -389,64 +381,82 @@ main {
   height: 18px;
 }
 
-.hero-task-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+.hero-services {
+  margin-top: 24px;
 }
 
-.hero-task-heading h2 {
-  margin: 4px 0 0;
-  color: var(--navy-deep);
+.hero-services-heading h2 {
+  margin: 4px 0 10px;
+  color: #fff;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1.1;
 }
 
-.hero-task-heading .text-link {
-  flex: none;
-  font-size: 12px;
+.hero-services-heading .section-kicker {
+  color: #ffd27b;
 }
 
-.hero-task-list {
-  display: grid;
-}
-
-.hero-task {
+.hero-popular-links {
   display: flex;
-  min-height: 52px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-popular-link {
+  display: inline-flex;
+  min-height: 44px;
   align-items: center;
-  gap: 10px;
-  border-bottom: 1px solid var(--rule);
-  padding: 8px 2px;
-  color: var(--navy);
+  gap: 8px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  padding: 8px 12px;
+  color: #fff;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
+  transition: transform 150ms ease;
 }
 
-.hero-task:first-child {
-  border-top: 1px solid var(--rule);
+.hero-popular-link svg,
+.hero-services-empty svg {
+  width: 15px;
+  height: 15px;
 }
 
-.hero-task > svg:first-child {
-  width: 21px;
-  height: 21px;
-  flex: none;
-  color: var(--blue);
+.hero-popular-link:hover {
+  transform: translateY(-2px);
 }
 
-.hero-task > svg:last-child {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  margin-left: auto;
+.hero-popular-link:active {
+  transform: scale(0.98);
 }
 
-.hero-task:hover {
-  background: var(--canvas);
+.hero-services-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  color: rgb(255 255 255 / 88%);
+  font-size: 13px;
+}
+
+.hero-services-empty a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+  font-weight: 800;
+  text-underline-offset: 3px;
+  transition: transform 150ms ease;
+}
+
+.hero-services-empty a:hover {
+  transform: translateY(-1px);
+}
+
+.hero-services-empty a:active {
+  transform: scale(0.98);
 }
 
 .button {
@@ -487,20 +497,22 @@ main {
   place-items: center;
 }
 
-.hero-mark img {
+.hero-mark .ubay-mark {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
 .hero-photo {
-  position: relative;
+  position: absolute;
   z-index: 0;
-  order: 3;
+  inset: 0;
   width: 100%;
-  height: clamp(180px, 22vw, 280px);
+  height: 100%;
   margin: 0;
   overflow: hidden;
-  background: var(--canvas);
+  background: var(--navy-deep);
+  pointer-events: none;
 }
 
 .hero-photo picture,
@@ -512,13 +524,19 @@ main {
 
 .hero-photo img {
   object-fit: cover;
-  object-position: center 50%;
+  object-position: center;
 }
 
 .hero-photo::after {
   position: absolute;
   inset: 0;
-  background: rgb(255 255 255 / 20%);
+  background: linear-gradient(
+    90deg,
+    rgb(5 22 45 / 96%) 0%,
+    rgb(5 22 45 / 88%) 39%,
+    rgb(5 22 45 / 60%) 72%,
+    rgb(5 22 45 / 48%) 100%
+  );
   content: '';
   pointer-events: none;
 }
@@ -527,16 +545,11 @@ main {
   position: absolute;
   z-index: 1;
   right: 16px;
-  bottom: 12px;
+  bottom: 14px;
   padding: 6px 9px;
-  background: rgb(255 255 255 / 94%);
-  color: var(--navy-deep);
-  font-size: 12px;
-}
-
-.hero .emergency-strip {
-  order: 2;
-  flex: none;
+  background: rgb(5 22 45 / 78%);
+  color: #fff;
+  font-size: 11px;
 }
 
 .home-more-actions {
@@ -545,6 +558,36 @@ main {
   gap: 12px;
   padding-top: 24px;
   padding-bottom: 24px;
+}
+
+.home-more-actions .button {
+  transition: transform 150ms ease;
+}
+
+.home-fact-strip {
+  border-bottom: 1px solid var(--rule);
+  background: #fff;
+}
+
+.home-fact-strip-inner {
+  width: min(1180px, calc(100% - 40px));
+  min-height: 58px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.home-fact-strip-inner span {
+  color: var(--navy-deep);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.home-fact-strip-inner strong {
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .home-more-actions .button-primary {
@@ -736,14 +779,17 @@ main {
   border-bottom: 1px solid var(--rule);
   background: #fff;
   text-decoration: none;
-  transition:
-    background 160ms ease,
-    color 160ms ease;
+  transition: transform 150ms ease;
 }
 
 .service-card:hover {
   background: var(--navy);
   color: #fff;
+  transform: translateY(-2px);
+}
+
+.service-card:active {
+  transform: scale(0.99);
 }
 
 .service-card > svg:first-child {
@@ -835,6 +881,122 @@ main {
   border: 1px solid var(--rule);
   background: #fff;
   text-decoration: none;
+  transition: transform 150ms ease;
+}
+
+.public-card:hover {
+  transform: translateY(-2px);
+}
+
+.public-card:active {
+  transform: scale(0.99);
+}
+
+.ubay-mark-wave {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+}
+
+@keyframes hero-enter {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes photo-settle {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes draw-wave {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes reveal-card {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes route-transition-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes route-transition-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-heading-row {
+    animation: hero-enter 180ms ease-out both;
+  }
+
+  .hero-description {
+    animation: hero-enter 180ms ease-out 120ms both;
+  }
+
+  .home-search {
+    animation: hero-enter 180ms ease-out 240ms both;
+  }
+
+  .hero-services {
+    animation: hero-enter 180ms ease-out 360ms both;
+  }
+
+  .hero-photo img {
+    animation: photo-settle 4s ease-out both;
+  }
+
+  .ubay-mark-wave {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw-wave 720ms ease-out 160ms both;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .public-card,
+  .service-card {
+    animation: reveal-card linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+::view-transition-old(root) {
+  animation: route-transition-out 160ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: route-transition-in 200ms ease-out both;
+}
+
+::view-transition-group(emergency-strip),
+::view-transition-image-pair(emergency-strip),
+::view-transition-old(emergency-strip),
+::view-transition-new(emergency-strip) {
+  animation: none;
 }
 
 .public-card > svg {
@@ -1793,11 +1955,6 @@ main {
     padding-left: 8px;
   }
 
-  .hero-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr);
-    gap: 24px;
-  }
-
   .civic-live-inner {
     grid-template-columns: minmax(0, 1.35fr) 300px;
   }
@@ -1879,25 +2036,20 @@ main {
   }
 
   .emergency-strip {
-    height: auto;
-    overflow: hidden;
+    min-height: 44px;
+    overflow: visible;
   }
 
   .emergency-track {
     width: 100%;
-    height: auto;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    animation: none;
-  }
-
-  .emergency-clone {
-    display: none;
+    min-height: 44px;
+    display: flex;
+    flex-wrap: wrap;
   }
 
   .emergency-item {
+    flex: 1 1 45%;
     min-width: 0;
-    height: auto;
     min-height: 44px;
     justify-content: center;
     gap: 6px;
@@ -1946,20 +2098,17 @@ main {
   }
 
   .hero {
-    display: flex;
-    flex-direction: column;
+    min-height: 0;
   }
 
   .hero-inner {
     width: min(100% - 28px, 1180px);
-    grid-template-columns: 1fr;
-    gap: 16px;
-    order: 1;
-    padding: 20px 0 16px;
+    min-height: 0;
+    display: block;
+    padding: 22px 0 38px;
   }
 
-  .hero-main,
-  .hero-tasks {
+  .hero-main {
     padding: 0;
     background: transparent;
   }
@@ -1996,42 +2145,34 @@ main {
     font-size: 13px;
   }
 
-  .hero-task-heading {
-    display: block;
-    margin-bottom: 10px;
+  .hero-services {
+    margin-top: 20px;
   }
 
-  .hero-task-heading .text-link {
-    margin-top: 8px;
+  .hero-services-heading h2 {
+    font-size: 19px;
   }
 
-  .hero-task-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 14px;
+  .hero-popular-links {
+    gap: 7px;
   }
 
-  .hero-task {
-    min-height: 62px;
-    align-items: center;
-    font-size: 13px;
+  .hero-popular-link {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .hero-services-empty {
+    gap: 4px 12px;
   }
 
   .hero-mark {
     display: none;
   }
 
-  .hero .emergency-strip {
-    order: 2;
-  }
-
   .hero-photo {
-    position: relative;
-    z-index: 0;
-    inset: auto;
-    order: 3;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 5;
+    inset: 0;
+    height: 100%;
   }
 
   .hero-photo picture,
@@ -2040,7 +2181,8 @@ main {
   }
 
   .hero-photo img {
-    object-position: center 54%;
+    object-fit: contain;
+    object-position: center;
   }
 
   html[lang='ceb'] .hero-inner {
@@ -2062,8 +2204,13 @@ main {
     margin-top: 12px;
   }
 
-  html[lang='ceb'] .hero-task-heading h2 {
-    font-size: 21px;
+  html[lang='ceb'] .hero-services-heading h2 {
+    font-size: 19px;
+  }
+
+  .home-fact-strip-inner {
+    width: min(100% - 28px, 1180px);
+    min-height: 54px;
   }
 
   .home-more-actions {
@@ -2168,15 +2315,33 @@ main {
     scroll-behavior: auto;
   }
 
-  .emergency-strip {
-    overflow-x: auto;
-  }
-
-  .emergency-track {
+  .hero-heading-row,
+  .hero-description,
+  .home-search,
+  .hero-services,
+  .hero-photo img,
+  .hero-popular-link,
+  .hero-services-empty a,
+  .home-search-control button,
+  .home-more-actions .button,
+  .public-card,
+  .service-card {
     animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
-  .emergency-clone {
-    display: none;
+  .ubay-mark-wave {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-image-pair(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }

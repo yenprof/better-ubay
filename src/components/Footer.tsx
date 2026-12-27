@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from './RouteTransition';
 import { siteConfig } from '../data/siteConfig';
 import { useI18n } from '../i18n/useI18n';
 

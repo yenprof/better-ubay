@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
+import { Link } from '../../components/RouteTransition';
 import { loadPublishedServices } from '../../data/browserLoaders';
 import { useI18n } from '../../i18n/useI18n';
 import { buildPageMeta } from '../../i18n/seo';

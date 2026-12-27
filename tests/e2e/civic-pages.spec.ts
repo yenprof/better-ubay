@@ -232,6 +232,7 @@ test('emergency strip shares the verified numbers and stays static on mobile', a
   page,
 }) => {
   await page.goto('/');
+  await expect(page.locator('.emergency-strip')).toHaveCount(1);
   const strip = page.getByRole('complementary', {
     name: 'Emergency information',
   });
@@ -247,7 +248,11 @@ test('emergency strip shares the verified numbers and stays static on mobile', a
     .locator('.emergency-track')
     .evaluate(element => getComputedStyle(element).animationName);
   expect(animationName).toBe('none');
-  await expect(page.locator('.emergency-clone')).toBeHidden();
+  await expect(page.locator('.emergency-clone')).toHaveCount(0);
+  const viewTransitionName = await strip.evaluate(
+    element => getComputedStyle(element).viewTransitionName
+  );
+  expect(viewTransitionName).toBe('emergency-strip');
 });
 
 test('homepage search submits a query to the English and Cebuano indexes', async ({
@@ -288,26 +293,31 @@ test('homepage search submits a query to the English and Cebuano indexes', async
   }
 });
 
-test('homepage keeps tasks in the mobile viewport and shows the mark on desktop', async ({
+test('homepage shows only published services and keeps the search in the mobile viewport', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
   await expect(page.getByRole('searchbox')).toBeInViewport();
 
-  const tasks = page.locator('.hero-task');
-  await expect(tasks).toHaveCount(4);
-  for (const task of await tasks.all()) {
-    await expect(task).toBeInViewport();
-  }
+  await expect(page.locator('.hero-popular-link')).toHaveCount(0);
+  await expect(page.locator('.hero-services-empty')).toContainText(
+    'No verified service guides yet'
+  );
+  await expect(page.locator('.home-fact-strip')).toContainText(
+    'Not yet verified'
+  );
   await expect(page.locator('.hero-mark')).toBeHidden();
 
   await page.goto('/ceb');
   await expect(page.getByRole('searchbox')).toBeInViewport();
-  await expect(page.locator('.hero-task')).toHaveCount(4);
-  for (const task of await page.locator('.hero-task').all()) {
-    await expect(task).toBeInViewport();
-  }
+  await expect(page.locator('.hero-popular-link')).toHaveCount(0);
+  await expect(page.locator('.hero-services-empty')).toContainText(
+    'Wala pa napamatud-ang giya sa serbisyo'
+  );
+  await expect(page.locator('.home-fact-strip')).toContainText(
+    'Wala pa mapamatud-i'
+  );
   await expect(page.locator('.emergency-strip')).toBeInViewport();
 
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -319,6 +329,77 @@ test('homepage keeps tasks in the mobile viewport and shows the mark on desktop'
   expect(mark).not.toBeNull();
   if (!heading || !mark) throw new Error('Desktop hero elements are missing');
   expect(mark.x).toBeGreaterThan(heading.x);
+});
+
+test('homepage motion respects reduced-motion preferences', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+
+  await expect(page.getByRole('searchbox')).toBeVisible();
+  await expect(page.locator('.hero-services-empty')).toBeVisible();
+
+  const photoMotion = await page
+    .locator('.hero-photo img')
+    .evaluate(element => {
+      const style = getComputedStyle(element);
+      return { animationName: style.animationName, opacity: style.opacity };
+    });
+  expect(photoMotion).toEqual({ animationName: 'none', opacity: '1' });
+
+  const waveMotion = await page
+    .locator('.ubay-mark-wave')
+    .first()
+    .evaluate(element => {
+      const style = getComputedStyle(element);
+      return {
+        animationName: style.animationName,
+        strokeDashoffset: style.strokeDashoffset,
+      };
+    });
+  expect(waveMotion).toEqual({
+    animationName: 'none',
+    strokeDashoffset: '0px',
+  });
+});
+
+test('internal route links start React Router view transitions', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const doc = document as Document & {
+      startViewTransition?: (update: () => void) => unknown;
+    };
+    const original = doc.startViewTransition;
+    if (typeof original !== 'function') return;
+
+    Object.defineProperty(doc, 'startViewTransition', {
+      configurable: true,
+      value: (update: () => void) => {
+        const testWindow = window as Window & {
+          viewTransitionCalls?: number;
+        };
+        testWindow.viewTransitionCalls =
+          (testWindow.viewTransitionCalls ?? 0) + 1;
+        return original.call(doc, update);
+      },
+    });
+  });
+
+  await page.goto('/');
+  const supportsViewTransitions = await page.evaluate(
+    () => typeof Reflect.get(document, 'startViewTransition') === 'function'
+  );
+  test.skip(!supportsViewTransitions, 'Native view transitions are unavailable');
+
+  await page.getByRole('link', { name: 'View all services' }).click();
+  await expect(page).toHaveURL('/services');
+  const calls = await page.evaluate(
+    () =>
+      (window as Window & { viewTransitionCalls?: number })
+        .viewTransitionCalls ?? 0
+  );
+  expect(calls).toBeGreaterThan(0);
 });
 
 test('find help opens search and finds indexed pages', async ({ page }) => {

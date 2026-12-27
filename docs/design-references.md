@@ -76,3 +76,55 @@ screenshot if it should be considered as a visual reference.
 excluded. This is separate from the working `https://www.gov.uk/` homepage
 shown above. The USWDS search component is the usable mobile interaction
 reference.
+
+## DESIGN 3 revision — supplied screenshots and motion reference
+
+Reviewed 2026-12-27. The first three entries were supplied as screenshots;
+observations are limited to what those images show. Better San Fernando was
+also inspected in the browser. Principles only; no code, copy, assets, logos,
+or civic facts are reused.
+
+### Better Kabugao
+
+- URL: https://betterkabugao.org/
+- Observed: Full-width local landscape photo, a dark overlay, left-aligned
+  heading, and a prominent search field.
+- Principle: Let a locally relevant photograph frame the primary task while
+  keeping heading and search high contrast.
+- Why it suits Ubay: The municipal hall is a recognizable place, and the
+  portal's main job remains finding information.
+- Rejected: Kabugao-specific branding, wording, 21-barangay statistic, and
+  landscape image.
+
+### Better Caloocan
+
+- URL: https://bettercaloocan.org/
+- Observed: A city photo behind the hero, a service search panel, and
+  popular-service links immediately below the input.
+- Principle: Place source-backed service shortcuts directly after search.
+- Why it suits Ubay: Residents can continue into a verified guide without
+  searching again.
+- Rejected: Caloocan-specific labels, unverified service examples, and the
+  dark glass-like search panel.
+
+### Better Villasis
+
+- URL: https://bettervillasis.vercel.app/
+- Observed: Split hero copy/search, an emergency ticker, and displayed
+  weather, date, and currency figures.
+- Principle: Keep search and emergency access prominent.
+- Why it suits Ubay: Both are practical resident tasks.
+- Rejected: The looping ticker, unverified or time-sensitive figures, Villasis
+  branding, and its layout.
+
+### Better San Fernando — motion only
+
+- URL: https://bettersanfernando.pages.dev/
+- Observed: Hover color transitions, a short card lift, and a brief image
+  scale on hover; no entrance animation was active in the inspected view.
+- Principle: Use restrained, finite transform/opacity feedback rather than
+  continuous decoration.
+- Why it suits Ubay: Motion stays subordinate to the information residents
+  need, and the emergency number remains still.
+- Rejected: Its layout, colors, content, and branding. The animation brief
+  here is implemented from the user's requirements, not copied from the page.
