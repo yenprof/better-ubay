@@ -1,4 +1,4 @@
-# Better Ubay
+# Better Ubay (currently ongoing)
 
 Better Ubay is an open-source, community-run, **unofficial** local government information portal for Ubay, Bohol, Philippines.
 
