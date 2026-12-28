@@ -8,7 +8,7 @@ export interface CopyReview {
   reviewedAt: string | null;
 }
 
-/** Human review metadata controls whether the production language switcher appears. */
+/** Human review metadata controls the draft label shown by the production language switcher. */
 export const cebCopyReview: CopyReview = {
   status: 'unreviewed',
   reviewedBy: null,

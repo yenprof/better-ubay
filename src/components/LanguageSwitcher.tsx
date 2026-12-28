@@ -118,9 +118,6 @@ export function LanguageSwitcherLinks({ draft = false }: { draft?: boolean }) {
 
 export default function LanguageSwitcher() {
   const copyReviewed = isCebuanoCopyReviewed();
-  const localReviewPreview =
-    import.meta.env.VITE_CEBUANO_REVIEW_PREVIEW === 'true';
 
-  if (!copyReviewed && !localReviewPreview) return null;
   return <LanguageSwitcherLinks draft={!copyReviewed} />;
 }

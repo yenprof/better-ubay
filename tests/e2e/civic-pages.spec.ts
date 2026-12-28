@@ -713,27 +713,23 @@ test('Cebuano navigation opens and searches the Cebuano index', async ({
   );
 });
 
-test('language switcher follows human review status', async ({
+test('language switcher is exposed and labeled by review status', async ({
   page,
 }) => {
-  const localReviewPreview =
-    process.env.VITE_CEBUANO_REVIEW_PREVIEW === 'true';
-  const expectedCount =
-    isCebuanoCopyReviewed() || localReviewPreview ? 1 : 0;
+  const copyReviewed = isCebuanoCopyReviewed();
 
   for (const route of ['/', '/ceb']) {
     await page.goto(route);
     const switchers = page.locator('.language-switcher');
-    await expect(switchers).toHaveCount(expectedCount);
-    if (expectedCount > 0) {
-      await page.locator('.menu-button').click();
-    }
-    if (expectedCount > 0) await expect(switchers).toBeVisible();
-    if (localReviewPreview && !isCebuanoCopyReviewed()) {
-      await expect(switchers).toContainText('Draft - not reviewed');
-    } else if (isCebuanoCopyReviewed()) {
+    await expect(switchers).toHaveCount(1);
+    await expect(switchers).toBeVisible();
+    if (copyReviewed) {
       await expect(switchers).not.toContainText('Draft - not reviewed');
+    } else {
+      await expect(switchers).toContainText('Draft - not reviewed');
     }
+    await page.locator('.language-trigger').click();
+    await expect(page.locator('.language-menu a')).toBeVisible();
   }
 });
 
