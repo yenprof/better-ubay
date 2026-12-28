@@ -27,7 +27,8 @@ Audited 2026-12-27. The original audit excluded Phase 2d; the later task 3 updat
 - Minor UX note: the long search placeholder truncates visually at 360 px; its accessible label and search behavior remain intact. Leave copy/layout refinement for a later approved UI pass.
 - Build produced 26 prerendered route HTML files. The link checker found 0 published documents; the production-bundle scan found no local candidate numbers.
 - `src/data/siteUrl.ts` has no hardcoded `betterubay.example`; test fixtures use `https://betterubay.is-local.org`, not a placeholder production domain.
-- CC0 1.0 is declared in `LICENSE` and `package.json`, described in `README.md`, and shown by the conditional footer link in `src/components/Footer.tsx`.
+- MIT is declared in `LICENSE` and `package.json`, described in `README.md`, and shown by the conditional footer link in `src/components/Footer.tsx`.
+- Ten Ubay emergency agencies are published from the supplied official Facebook hotline directory, reviewed by `yenprof` on 2026-12-28.
 - `vercel.json` sets the build command, output directory, and SPA fallback rewrite.
 
 ## Next task

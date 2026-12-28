@@ -2,7 +2,7 @@
   "name": "better-ubay",
   "private": true,
   "version": "1.0.0",
-  "license": "CC0-1.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "react-router dev",

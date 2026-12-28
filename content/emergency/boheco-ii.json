@@ -1,0 +1,15 @@
+{
+  "id": "boheco-ii",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": ["ubay-emergency-hotline-directory-2026"],
+  "lastReviewed": "2026-12-28T12:44:07.487Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "BOHECO II",
+  "phone": "0917 305 0053",
+  "scope": "Electricity utility",
+  "available24Hours": null,
+  "secondaryReviewRequired": true
+}

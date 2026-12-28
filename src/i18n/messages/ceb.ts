@@ -77,7 +77,7 @@ export const cebMessages: Messages = {
     disclaimer:
       'Gipadagan sa komunidad, dili opisyal nga site. Dili kini website sa gobyerno.',
     cost: 'Gasto sa katawhan sa Ubay: ₱0',
-    repoLink: 'Open source (CC0) sa GitHub',
+    repoLink: 'Open source (MIT) sa GitHub',
   },
   notice: {
     ariaLabel: 'Estado sa portal',
@@ -517,7 +517,7 @@ export const cebMessages: Messages = {
     logoMapLead:
       'Utlanan sa mapa: datos sa NAMRIA ug Philippine Statistics Authority (PSA), CC BY-IGO 3.0, pinaagi sa ',
     logoMapTail:
-      ' (MIT). Gipasimple ug giusab ang estilo para sa Better Ubay. Dili sakop sa CC0 kining bahin sa mapa.',
+      ' (MIT). Gipasimple ug giusab ang estilo para sa Better Ubay. Dili sakop sa lisensya sa Better Ubay nga MIT kining bahin sa mapa.',
     externalServicesTitle: 'Mga serbisyo sa gawas',
     externalServicesBody:
       'Ang mga hulagway sa mapa gikan sa OpenStreetMap. Ang impormasyon sa panahon gikan sa Open-Meteo ug dili kini opisyal nga pasidaan sa katalagman.',

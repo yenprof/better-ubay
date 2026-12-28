@@ -5,6 +5,7 @@ export interface EmergencyContactEntry {
   id: string;
   name: string;
   phone: string;
+  phones: string[];
   scope: string;
   verification: 'official' | 'community-verified';
   lastReviewed: string | null;
@@ -25,6 +26,7 @@ export const nationalEmergencyContacts: EmergencyContactEntry[] = [
     id: 'national-911',
     name: 'National emergency',
     phone: '911',
+    phones: ['911'],
     scope: 'National emergency hotline',
     verification: 'official',
     lastReviewed: null,
@@ -42,6 +44,7 @@ export const nationalEmergencyContacts: EmergencyContactEntry[] = [
     id: 'national-8888',
     name: "Citizens' Complaint Hotline",
     phone: '8888',
+    phones: ['8888'],
     scope: 'Complaints about government offices and services',
     verification: 'official',
     lastReviewed: null,
@@ -82,13 +85,25 @@ export function selectEmergencyContactEntries(
       id: contact.id,
       name: contact.name,
       phone: contact.phone,
+      phones: contact.phones ?? [contact.phone],
       scope: contact.scope,
       verification: contact.verification,
       lastReviewed: contact.lastReviewed,
       available24Hours: contact.available24Hours,
       national: false,
       humanReviewPending: false,
-      sources: [],
+      sources: contact.sourceIds.includes('ubay-emergency-hotline-directory-2026')
+        ? [
+            {
+              label: 'Official Facebook Page',
+              url: 'https://www.facebook.com/municipalityofubay/',
+            },
+            {
+              label: 'Emergency Hotline Reference Post',
+              url: 'https://www.facebook.com/municipalityofubay/posts/pfbid02oKhUpvZD9sYGvbo3tVCjtBvg2Vgcz6LqguRKLs3SZGKxm2QuJ3UacbzJohJkGyanl?rdid=mXGdLUALJm0iBYZY#',
+            },
+          ]
+        : [],
     }))
     .sort((first, second) => first.name.localeCompare(second.name));
 

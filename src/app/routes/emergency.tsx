@@ -1,4 +1,3 @@
-import { Phone } from 'lucide-react';
 import { Link } from '../../components/RouteTransition';
 import { loadEmergencyContactEntries } from '../../data/browserLoaders';
 import EmergencyContactReviewPreview from '../../components/EmergencyContactReviewPreview';
@@ -19,6 +18,18 @@ export default function EmergencyRoute() {
   const page = messages.emergencyPage;
   const contacts = loadEmergencyContactEntries();
   const hasLocalContacts = contacts.some(contact => !contact.national);
+  const iconById: Record<string, string> = {
+    'mdrrmo-ubay': 'mdrrmo-usart.svg',
+    'tarsier-117-ubay': 'tarsier-117.svg',
+    'pnp-ubay': 'pnp-ubay.svg',
+    'coast-guard-ubay': 'coast-guard-ubay.svg',
+    'fire-station-ubay': 'fire-station-ubay.svg',
+    'boheco-ii': 'boheco-ii.svg',
+    'uwasco': 'uwasco.svg',
+    'ppa-ubay': 'ppa-ubay.svg',
+    'rhu-i-fatima': 'rhu-i-fatima.svg',
+    'rhu-ii-san-pascual': 'rhu-ii-san-pascual.svg',
+  };
 
   const formatReviewDate = (value: string) =>
     new Date(value).toLocaleDateString(dateLocale(locale));
@@ -34,12 +45,30 @@ export default function EmergencyRoute() {
       <div className="emergency-contact-grid">
         {contacts.map(contact => (
           <section className="emergency-contact-card" key={contact.id}>
-            <Phone aria-hidden />
+            {contact.national ? (
+              <span className="emergency-national-icon" aria-hidden="true">911</span>
+            ) : (
+              <img
+                className="emergency-agency-icon"
+                src={`/emergency-icons/${iconById[contact.id] ?? 'tarsier-117.svg'}`}
+                alt=""
+                width="64"
+                height="64"
+              />
+            )}
             <h2>{contact.name}</h2>
             <p>{contact.scope}</p>
-            <a href={`tel:${contact.phone}`} className="emergency-call-link">
-              {formatMessage(page.call, { phone: contact.phone })}
-            </a>
+            <div className="emergency-call-links">
+              {(contact.phones ?? [contact.phone]).map(phone => (
+                <a
+                  key={phone}
+                  href={`tel:${phone}`}
+                  className="emergency-call-link"
+                >
+                  {formatMessage(page.call, { phone })}
+                </a>
+              ))}
+            </div>
             {contact.sources.length > 0 && (
               <ul className="emergency-sources" aria-label={page.sourcesLabel}>
                 {contact.sources.map(source => (

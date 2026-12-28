@@ -74,14 +74,14 @@ Better Ubay is under active development. Several information directories and ser
 
 ## License
 
-CC0 1.0 Universal applies to Better Ubay's own code and content. The full legal text is in [LICENSE](LICENSE).
+MIT License applies to Better Ubay's own code and content. The full legal text is in [LICENSE](LICENSE).
 
 Third-party material keeps its own terms:
 
 - Third-party npm packages listed in `package.json` and `package-lock.json` (including React, React Router, Vite, TypeScript, Zod, Lucide, Leaflet, Pagefind, Playwright, and axe-core) retain their respective licenses.
 - The Manrope font loaded from Google Fonts retains its font license.
-- The map boundary in the Better Ubay logo is based on NAMRIA and Philippine Statistics Authority (PSA) data, CC BY-IGO 3.0, via [philippines-json-maps](https://github.com/faeldon/philippines-json-maps) (MIT), simplified and restyled for Better Ubay. This map portion is not covered by CC0.
-- The municipal hall hero photograph is permission pending and is not CC0; see [docs/image-credits.md](docs/image-credits.md). Do not commit or redistribute the photo until permission is confirmed.
+- The map boundary in the Better Ubay logo is based on NAMRIA and Philippine Statistics Authority (PSA) data, CC BY-IGO 3.0, via [philippines-json-maps](https://github.com/faeldon/philippines-json-maps) (MIT), simplified and restyled for Better Ubay. This map portion is not covered by the Better Ubay MIT license.
+- The municipal hall hero photograph is permission pending and is not covered by the MIT license; see [docs/image-credits.md](docs/image-credits.md). Do not commit or redistribute the photo until permission is confirmed.
 - OpenStreetMap map data and tiles remain © OpenStreetMap contributors and subject to the Open Database License and OpenStreetMap's terms.
 - Open-Meteo weather data and API remain subject to Open-Meteo's terms and attribution requirements.
 - Linked or quoted government documents, public records, and other third-party source material remain subject to their original publishers' terms.

@@ -1,0 +1,15 @@
+{
+  "id": "tarsier-117-ubay",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": ["ubay-emergency-hotline-directory-2026"],
+  "lastReviewed": "2026-12-28T12:44:07.487Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "TaRSIER 117 Ubay",
+  "phone": "0919 066 0661",
+  "scope": "Emergency response and rescue",
+  "available24Hours": null,
+  "secondaryReviewRequired": true
+}

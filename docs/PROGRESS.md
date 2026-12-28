@@ -24,6 +24,7 @@ Notes for next session:
 - Preview server falls back to `__spa-fallback.html` for extensionless routes; missing non-HTML assets return 404. `vercel.json` configures the same rewrite.
 - `src/data/siteUrl.ts` resolves `SITE_URL`, else `https://` + `VERCEL_PROJECT_PRODUCTION_URL`, else `http://localhost:5173`; production builds fail if resolved URL is localhost.
 - Emergency and search work from Phase 2b remains in place. Design skills live in `.agents/skills/` (`ubay-design`, `design-references`, `ux-review`).
-- Footer shows the unofficial notice, "Cost to the people of Ubay: ₱0", and conditional "Open source (CC0) on GitHub" link. `LICENSE` is CC0 1.0.
+- The supplied Ubay hotline directory now provides 10 published local emergency records; the priority PNP, fire, MDRRMO, TaRSIER, and Coast Guard numbers appear in the animated homepage strip.
+- Footer shows the unofficial notice, "Cost to the people of Ubay: ₱0", and conditional "Open source (MIT) on GitHub" link. `LICENSE` is MIT.
 - Next: Phase 2d task 4 (services and service detail), then remaining design tasks; after design, return to Phase 4 task 2.
 - Do not open other phase files; read only the current phase.

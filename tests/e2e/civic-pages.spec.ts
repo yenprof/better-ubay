@@ -198,7 +198,7 @@ test('footer shows unofficial status, cost, and source link', async ({
   await expect(footer).toContainText('Cost to the people of Ubay: ₱0');
 
   const githubLink = footer.getByRole('link', {
-    name: 'Open source (CC0) on GitHub',
+    name: 'Open source (MIT) on GitHub',
   });
   await expect(githubLink).toHaveAttribute(
     'href',
@@ -207,7 +207,7 @@ test('footer shows unofficial status, cost, and source link', async ({
   await expect(githubLink).toHaveAttribute('target', '_blank');
 });
 
-test('emergency route exposes only safe national numbers', async ({ page }) => {
+test('emergency route exposes national and human-reviewed local numbers', async ({ page }) => {
   await page.goto('/emergency');
   await expect(page.getByRole('link', { name: 'Call 911' })).toHaveAttribute(
     'href',
@@ -234,15 +234,23 @@ test('emergency route exposes only safe national numbers', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Candidate local and provincial contacts' })
   ).toHaveCount(0);
-  await expect(page.getByText('0998 598 6436')).toHaveCount(0);
-  await expect(page.getByText('0917 118 6347')).toHaveCount(0);
-  await expect(page.getByText('0935 454 9264')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Call 0998 598 6436' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Call 0917 118 6347' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Call 0935 454 9264' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PNP Ubay Police Station' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Fire Station Ubay' })).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Official Facebook Page' }).first()
+  ).toHaveAttribute('href', 'https://www.facebook.com/municipalityofubay/');
+  await expect(
+    page.getByRole('link', { name: 'Emergency Hotline Reference Post' }).first()
+  ).toHaveAttribute('href', 'https://www.facebook.com/municipalityofubay/posts/pfbid02oKhUpvZD9sYGvbo3tVCjtBvg2Vgcz6LqguRKLs3SZGKxm2QuJ3UacbzJohJkGyanl?rdid=mXGdLUALJm0iBYZY#');
   await expect(
     page.getByText('Local contacts under verification')
-  ).toBeVisible();
+  ).toHaveCount(0);
 });
 
-test('emergency strip shares the verified numbers and stays static on mobile', async ({
+test('emergency strip shares priority verified numbers and animates on mobile', async ({
   page,
 }) => {
   await page.goto('/');
@@ -252,17 +260,17 @@ test('emergency strip shares the verified numbers and stays static on mobile', a
   });
   const links = strip.getByRole('link');
 
-  await expect(links).toHaveCount(2);
+  await expect(links).toHaveCount(8);
   await expect(links.nth(0)).toHaveAttribute('href', 'tel:911');
-  await expect(links.nth(1)).toHaveAttribute('href', 'tel:8888');
+  await expect(links.nth(1)).toHaveAttribute('href', 'tel:0985 205 0852');
   await expect(links.nth(0)).toBeInViewport();
   await expect(links.nth(1)).toBeInViewport();
 
   const animationName = await page
     .locator('.emergency-track')
     .evaluate(element => getComputedStyle(element).animationName);
-  expect(animationName).toBe('none');
-  await expect(page.locator('.emergency-clone')).toHaveCount(0);
+  expect(animationName).toBe('emergency-ticker');
+  await expect(page.locator('.emergency-track')).toBeVisible();
   const viewTransitionName = await strip.evaluate(
     element => getComputedStyle(element).viewTransitionName
   );

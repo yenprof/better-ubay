@@ -7,6 +7,21 @@ export default function EmergencyContactReviewPreview() {
   if (!import.meta.env.DEV) return null;
 
   const page = messages.emergencyPage;
+  const publishedAgencies = new Set([
+    'MDRRMO Ubay',
+    'PNP Ubay Municipal Police Station',
+    'Ubay Fire Station (BFP)',
+    'TaRSIER 117 — Ubay',
+    'Philippine Coast Guard — Ubay',
+    'BOHECO II',
+    'UWASCO',
+    'PPA Ubay',
+    'RHU 1 — Fatima',
+    'RHU 2 — San Pascual',
+  ]);
+  const remainingCandidates = emergencyContactReviewCandidates.filter(
+    candidate => !publishedAgencies.has(candidate.agency)
+  );
 
   return (
     <section
@@ -19,7 +34,7 @@ export default function EmergencyContactReviewPreview() {
         {page.reviewPreviewNotice}
       </p>
       <div className="emergency-review-grid" lang="en">
-        {emergencyContactReviewCandidates.map(candidate => (
+        {remainingCandidates.map(candidate => (
           <article className="emergency-review-item" key={candidate.agency}>
             <h3>{candidate.agency}</h3>
             <p className="emergency-review-status">{page.reviewPending}</p>

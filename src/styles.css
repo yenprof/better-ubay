@@ -74,17 +74,18 @@ main {
 
 .emergency-strip {
   min-height: 44px;
-  overflow: visible;
+  overflow: hidden;
   background: var(--red);
   color: #fff;
   view-transition-name: emergency-strip;
 }
 
 .emergency-track {
-  width: 100%;
+  width: max-content;
   min-height: 44px;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  animation: emergency-ticker 24s linear infinite;
 }
 
 .emergency-item {
@@ -105,6 +106,12 @@ main {
 
 .emergency-item strong {
   color: #fff;
+}
+
+@keyframes emergency-ticker {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .site-header {
@@ -1286,6 +1293,31 @@ main {
   color: var(--red);
 }
 
+.emergency-agency-icon,
+.emergency-national-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 64px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.emergency-national-icon {
+  color: var(--red);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.emergency-call-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .emergency-contact-card h2,
 .emergency-unverified h2 {
   margin: 28px 0 8px;
@@ -2037,18 +2069,18 @@ main {
 
   .emergency-strip {
     min-height: 44px;
-    overflow: visible;
+    overflow: hidden;
   }
 
   .emergency-track {
-    width: 100%;
+    width: max-content;
     min-height: 44px;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .emergency-item {
-    flex: 1 1 45%;
+    flex: 0 0 auto;
     min-width: 0;
     min-height: 44px;
     justify-content: center;
@@ -2313,6 +2345,10 @@ main {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .emergency-track {
+    animation: none;
   }
 
   .hero-heading-row,

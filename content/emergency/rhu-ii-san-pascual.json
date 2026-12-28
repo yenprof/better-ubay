@@ -1,0 +1,16 @@
+{
+  "id": "rhu-ii-san-pascual",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": ["ubay-emergency-hotline-directory-2026"],
+  "lastReviewed": "2026-12-28T12:44:07.487Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "RHU II San Pascual",
+  "phone": "0975 911 2089",
+  "phones": ["0975 911 2089", "0919 075 6974"],
+  "scope": "Rural Health Unit II - San Pascual",
+  "available24Hours": null,
+  "secondaryReviewRequired": true
+}
