@@ -142,6 +142,7 @@ export async function loadCivicContent(root = process.cwd()) {
   }
 
   for (const official of officials) {
+    if (official.officeId === null) continue;
     if (!officeIds.has(official.officeId)) {
       throw new Error(
         `Unknown officeId "${official.officeId}" in official "${official.id}"`

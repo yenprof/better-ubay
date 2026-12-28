@@ -1,0 +1,19 @@
+{
+  "id": "mayor-constantino-henson-reyes",
+  "status": "published",
+  "verification": "community-verified",
+  "sourceIds": [
+    "dilg-bohol-lgus",
+    "ubay-2026-succession-confirmation"
+  ],
+  "lastReviewed": "2026-12-28T10:44:03.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Reyes, Constantino Henson",
+  "officeId": null,
+  "position": "Mayor",
+  "termStart": "2026-07-06",
+  "termEnd": "2028-06-30",
+  "holdover": false
+}

@@ -1,10 +1,13 @@
 # Progress
 Current phase: docs/phases/2d-design.md
-Current task: All checks including Playwright E2E verified (Phase 2d task 6 UX review next)
-Done: Phase 0 complete; Phase 1 complete; Phase 2a complete; Phase 2b complete; Phase 3a complete (offices, officials, barangays); Phase 3b tasks 1-3 complete; Phase 2c tasks 1-4 complete, with Cebuano review; Phase 4 task 1 complete; Phase 2d tasks 1-3 complete, task 4 UI implemented, task 5 complete; approved audit fixes applied (2026-12-28).
-Blocked or waiting: second reviewer handle for emergency contacts (if applicable); Phase 2d task 6 UX review
+Current task: Feature prompt P1 (municipal officials) published; Phase 2d task 6 UX review remains open
+Done: Phase 0 complete; Phase 1 complete; Phase 2a complete; Phase 2b complete; Phase 3a complete (offices, officials, barangays); Phase 3b tasks 1-3 complete; Phase 2c tasks 1-4 complete, with Cebuano review; Phase 4 task 1 complete; Phase 2d tasks 1-3 complete, task 4 UI implemented, task 5 complete; approved audit fixes applied (2026-12-28); P1 municipal officials published (2026-12-28).
+Blocked or waiting: office links on officials (waiting for P2); second reviewer handle for emergency contacts (if applicable); Phase 2d task 6 UX review
 Notes for next session:
-- Content inventory: 10 published Ubay emergency contacts (`content/emergency/*.json`) and 1 source (`content/sources/ubay-emergency-hotline-directory-2026.json`). Services, offices, officials, barangays, documents, and notices folders are empty.
+- Content inventory: 10 published Ubay emergency contacts (`content/emergency/*.json`), 12 municipal official records (`content/officials/*.json`: 9 published, 3 archived for July 2026 succession), and 3 sources (`ubay-emergency-hotline-directory-2026`, `dilg-bohol-lgus`, `ubay-2026-succession-confirmation`). Services, offices, barangays, documents, and notices folders are empty.
+- P1 schema change approved: `officialSchema.officeId` and `officialSchema.termStart` are now nullable in `src/domain/schemas.ts`; `src/data/loaders.ts` skips the `officeIds` check when `officeId` is `null`; `src/app/routes/government.tsx` shows `notYetVerified` for null `termStart`/`officeId`.
+- P1 reviewed by `yenprof` on `2026-12-28T10:44:03.000Z` (`verification: "community-verified"`): `feature-prompts.md` updated to `Tanjay, Efren Sumalinog`; ex officio members declined; `officeId` deferred to P2.
+- Note: `src/data/browserLoaders.ts` uses eager `import.meta.glob('/content/officials/*.json')`, so archived JSON strings remain in the JS chunk even though filtered out of rendered HTML/UI and Pagefind.
 - Zod schemas and typed loaders validate JSON and cross-reference IDs; `tests/validate-content.test.ts` now validates both temp fixtures and the repository `content/` directory.
 - React Router framework/SPA mode provides prerendered routes, 404, skip link, unique metadata, sitemap, and robots. `root.tsx` normalizes trailing slashes so `/ceb/` renders only one `EmergencyStrip`.
 - Detail routes (`service-detail`, `office-detail`, `barangay-detail`, `document-detail`) use `buildRecordMeta` for record-specific titles/descriptions when a published record exists.

@@ -10,6 +10,19 @@ Missing or unverified civic facts. Add a source, then have a human review before
 
 - Complete list of barangays in Ubay, Bohol with verified names, PSGC codes, and sources. No records are published in `content/barangays/` yet.
 
+## Municipal officials
+
+- **12 official records** under `content/officials/` (**9 published**, **3 archived**), human-reviewed by `yenprof` on `2026-12-28T10:44:03.000Z` with `verification: "community-verified"`, citing [DILG Bohol Province LGUs directory](https://dilgbohol.com/LGUs) (`dilg-bohol-lgus`) and `ubay-2026-succession-confirmation`.
+- Succession recorded using `status: "archived"` and `supersededBy`:
+  - `Reyes, Violeta Diangco` (`Mayor`, `2025-06-30` to `2026-06-22`, passed away June 22, 2026; original term until `2028-06-30`) — archived, superseded by `mayor-constantino-henson-reyes`.
+  - `Reyes, Constantino Henson` (`Vice Mayor`, `2025-06-30` to `2026-07-06`) — archived, superseded by `mayor-constantino-henson-reyes`; active `Mayor` (`2026-07-06` to `2028-06-30`).
+  - `Fuentes, Kim Geronimo Boyles` (`SB Member`, first-ranked councilor, `2025-06-30` to `2026-07-06`) — archived, superseded by `vice-mayor-kim-geronimo-boyles-fuentes`; active `Vice Mayor` (`2026-07-06` to `2028-06-30`).
+  - Remaining 7 `SB Member` records (`Delima, Daniel II Rodriguez`; `Entero, Vincent Maximillian Tulang`; `Gavas, Facundo Jr Dela Peña`; `Tanjay, Efren Sumalinog`; `Besas, Isidore Gaciola`; `Revilla, Glaiza Mae Atuel`; `Atup, Galicano Escolano`) — active (`2025-06-30` to `2028-06-30`).
+- Spelling resolved: `feature-prompts.md` was updated to match the maintainer's verbatim copy (`Tanjay, Efren Sumalinog`, replacing `Sumalingon`).
+- Ex officio members: not needed per maintainer decision (2026-12-28).
+- `officeId` remains `null` on all official records until municipal offices are added in P2.
+- Optional direct URL follow-up: Bohol Island News and The Bohol Tribune reported Mayor Violeta Diangco-Reyes's passing on June 22, 2026; add a direct official/news URL to `ubay-2026-succession-confirmation` if desired, especially for the exact July 6, 2026 oath/assumption date.
+
 ## National hotlines
 
 - 911 is listed as the National Emergency Hotline by the [Philippine Government eHotlines directory](https://ehotlines.e.gov.ph/). A second human review is still required before recording review metadata.

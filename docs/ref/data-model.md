@@ -10,7 +10,7 @@ processingTime. Unknown = null.
 - fees: null = unknown, [] = confirmed free.
 - Published needs a source, lastReviewed and reviewedBy.
 - Every officeId and sourceId must exist. Barangays carry PSGC codes.
-- Officials: term start, term end (nullable), holdover flag.
+- Officials: officeId (nullable), term start (nullable), term end (nullable), holdover flag.
 Notice: noticeType, publisherType (official|community), publishedAt, and
 expiresAt (nullable). Publisher type identifies the issuer; shared verification
 remains the separate official|community-verified|unverified status.

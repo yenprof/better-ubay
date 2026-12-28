@@ -89,7 +89,9 @@ export default function GovernmentRoute() {
         ) : (
           <div className="official-grid">
             {officials.map(official => {
-              const office = officeById.get(official.officeId) ?? null;
+              const office = official.officeId
+                ? (officeById.get(official.officeId) ?? null)
+                : null;
               const officialSources = official.sourceIds
                 .map(sourceId => sourceById.get(sourceId))
                 .filter((source): source is Source => source !== undefined);
@@ -114,9 +116,13 @@ export default function GovernmentRoute() {
                     </dd>
                     <dt>{page.officialTermStart}</dt>
                     <dd>
-                      <time dateTime={official.termStart}>
-                        {official.termStart}
-                      </time>
+                      {official.termStart ? (
+                        <time dateTime={official.termStart}>
+                          {official.termStart}
+                        </time>
+                      ) : (
+                        notYetVerified
+                      )}
                     </dd>
                     <dt>{page.officialTermEnd}</dt>
                     <dd>

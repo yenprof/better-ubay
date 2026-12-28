@@ -78,9 +78,9 @@ export const officeSchema = publishedRecordSchema.extend({
 
 export const officialSchema = publishedRecordSchema.extend({
   name: z.string().min(1),
-  officeId: z.string().min(1),
+  officeId: z.string().min(1).nullable(),
   position: z.string().min(1),
-  termStart: z.string().date(),
+  termStart: z.string().date().nullable(),
   termEnd: z.string().date().nullable(),
   holdover: z.boolean(),
 });

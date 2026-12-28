@@ -113,7 +113,7 @@ test('news topic labels do not lead to an unrelated government page', async ({
   ).toHaveCount(0);
 });
 
-test('government route exposes safe empty office and official states', async ({
+test('government route exposes safe empty offices and published officials', async ({
   page,
 }) => {
   await page.goto('/government');
@@ -122,7 +122,16 @@ test('government route exposes safe empty office and official states', async ({
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'No verified officials yet' })
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole('heading', { name: 'Reyes, Constantino Henson' })
   ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Fuentes, Kim Geronimo Boyles' })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Reyes, Violeta Diangco' })
+  ).toHaveCount(0);
 });
 
 test('barangays route exposes a safe empty state', async ({ page }) => {

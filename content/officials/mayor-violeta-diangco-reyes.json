@@ -1,0 +1,19 @@
+{
+  "id": "mayor-violeta-diangco-reyes",
+  "status": "archived",
+  "verification": "community-verified",
+  "sourceIds": [
+    "dilg-bohol-lgus",
+    "ubay-2026-succession-confirmation"
+  ],
+  "lastReviewed": "2026-12-28T10:44:03.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": "mayor-constantino-henson-reyes",
+  "name": "Reyes, Violeta Diangco",
+  "officeId": null,
+  "position": "Mayor",
+  "termStart": "2025-06-30",
+  "termEnd": "2026-06-22",
+  "holdover": false
+}

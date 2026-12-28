@@ -107,4 +107,32 @@ describe('published officials', () => {
       await rm(root, { recursive: true, force: true });
     }
   });
+
+  it('accepts published officials with null officeId and null termStart', async () => {
+    const root = await makeRoot();
+    try {
+      await writeFile(
+        join(root, 'content/officials/fake-unknown-term.json'),
+        JSON.stringify({
+          ...sharedOfficial,
+          id: 'fake-unknown-term',
+          name: 'Fake Unknown Term Official',
+          officeId: null,
+          termStart: null,
+          termEnd: null,
+        })
+      );
+
+      const officials = await loadPublishedOfficials(root);
+      expect(officials).toHaveLength(1);
+      expect(officials[0]).toMatchObject({
+        id: 'fake-unknown-term',
+        officeId: null,
+        termStart: null,
+        termEnd: null,
+      });
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
 });

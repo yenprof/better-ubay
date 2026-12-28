@@ -1,0 +1,19 @@
+{
+  "id": "sb-member-facundo-jr-dela-pena-gavas",
+  "status": "published",
+  "verification": "community-verified",
+  "sourceIds": [
+    "dilg-bohol-lgus",
+    "ubay-2026-succession-confirmation"
+  ],
+  "lastReviewed": "2026-12-28T10:44:03.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Gavas, Facundo Jr Dela Peña",
+  "officeId": null,
+  "position": "SB Member",
+  "termStart": "2025-06-30",
+  "termEnd": "2028-06-30",
+  "holdover": false
+}

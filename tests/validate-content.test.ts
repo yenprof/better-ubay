@@ -270,4 +270,64 @@ describe('content validation', () => {
       ],
     });
   });
+
+  it('accepts a draft official with null officeId and null termStart', async () => {
+    const root = await makeRoot();
+    await writeFakeSource(root);
+    await writeFile(
+      join(root, 'content/officials/fake-draft-official.json'),
+      JSON.stringify({
+        id: 'fake-draft-official',
+        status: 'draft',
+        verification: 'unverified',
+        sourceIds: ['fake-source'],
+        lastReviewed: null,
+        reviewedBy: null,
+        reviewEveryDays: 180,
+        supersededBy: null,
+        name: 'Fake, Draft Official',
+        officeId: null,
+        position: 'Fake Position',
+        termStart: null,
+        termEnd: null,
+        holdover: false,
+      })
+    );
+
+    await expect(loadCivicContent(root)).resolves.toMatchObject({
+      officials: [
+        {
+          id: 'fake-draft-official',
+          officeId: null,
+          termStart: null,
+        },
+      ],
+    });
+  });
+
+  it('rejects an official with an unknown non-null officeId', async () => {
+    const root = await makeRoot();
+    await writeFakeSource(root);
+    await writeFile(
+      join(root, 'content/officials/fake-bad-office-official.json'),
+      JSON.stringify({
+        id: 'fake-bad-office-official',
+        status: 'draft',
+        verification: 'unverified',
+        sourceIds: ['fake-source'],
+        lastReviewed: null,
+        reviewedBy: null,
+        reviewEveryDays: 180,
+        supersededBy: null,
+        name: 'Fake, Bad Office Official',
+        officeId: 'missing-office',
+        position: 'Fake Position',
+        termStart: null,
+        termEnd: null,
+        holdover: false,
+      })
+    );
+
+    await expect(loadCivicContent(root)).rejects.toThrow('Unknown officeId');
+  });
 });

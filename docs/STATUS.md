@@ -11,30 +11,27 @@ Updated 2026-12-28 after applying maintainer-approved audit fixes. Statuses refl
 | 2b Emergency and search | 1 PARTIAL (`911` retains `911` badge, `8888` uses phone icon; `docs/editorial-policy.md` updated to 180 days to match `content/emergency/*.json`; single `reviewedBy: "yenprof"` and `humanReviewPending: true` on `911`/`8888` retained until second reviewer handle is specified); 2 DONE (shares data; animates on desktop and mobile while respecting `prefers-reduced-motion: reduce`; duplicate `/ceb` strip fixed); 3 PARTIAL (Pagefind builds 12 pages/locale, 0 service records to verify full guide coverage) | PARTIAL — 10 Ubay agency records are published; agency Facebook URLs remain in `src/data/emergencyContacts.ts` pending record cleanup. | [`emergencyContacts.ts`](../src/data/emergencyContacts.ts), [`emergency.tsx`](../src/app/routes/emergency.tsx), [`EmergencyStrip.tsx`](../src/components/EmergencyStrip.tsx), [`build-search.mjs`](../scripts/build-search.mjs), [`2b-emergency-search.md`](phases/2b-emergency-search.md), [`editorial-policy.md`](editorial-policy.md), [`emergency.test.ts`](../tests/emergency.test.ts) |
 | 2c Footer and languages | 1 DONE; 2 PARTIAL (no saved plan/approval artifact); 3 DONE; 4 DONE (`cebCopyReview.reviewedAt` updated to `2026-12-28` after maintainer approval; `LanguageSwitcher` is now an accessible dropdown button) | PARTIAL — both locales build and prerender (26 URLs) with 1 strip each; E2E verification deferred by maintainer. | [`Header.tsx`](../src/components/Header.tsx), [`Footer.tsx`](../src/components/Footer.tsx), [`ceb.ts`](../src/i18n/messages/ceb.ts), [`LanguageSwitcher.tsx`](../src/components/LanguageSwitcher.tsx), [`language-switcher.test.ts`](../tests/language-switcher.test.ts) |
 | 2d Design | 1 DONE; 2 DONE; 3 DONE; 4 PARTIAL; 5 DONE; 6 PENDING | PARTIAL — 0 published services prevent validating real detail pages or resident task completion; `body { min-width: 320px }` removed; municipal hall photo status updated in `docs/image-credits.md` and `README.md`; E2E rerun and full UX review remain. | [`Home.tsx`](../src/pages/Home.tsx), [`ServiceDirectoryList.tsx`](../src/components/ServiceDirectoryList.tsx), [`DirectoryPage.tsx`](../src/pages/DirectoryPage.tsx), [`styles.css`](../src/styles.css), [`image-credits.md`](image-credits.md) |
-| 3a Government and barangays | 1 DONE; 2 DONE; 3 PARTIAL (routes/schemas exist; all 44 barangay, office, and official records absent) | BLOCKED — 0 office, official, and barangay records. | [`government.tsx`](../src/app/routes/government.tsx), [`office-detail.tsx`](../src/app/routes/office-detail.tsx), [`barangays.tsx`](../src/app/routes/barangays.tsx), [`schemas.ts`](../src/domain/schemas.ts) |
+| 3a Government and barangays | 1 DONE; 2 DONE; 3 PARTIAL (12 official records: 9 published, 3 archived; 0 offices or barangays) | PARTIAL — 9 municipal officials published; 0 office and barangay records yet. | [`government.tsx`](../src/app/routes/government.tsx), [`office-detail.tsx`](../src/app/routes/office-detail.tsx), [`barangays.tsx`](../src/app/routes/barangays.tsx), [`schemas.ts`](../src/domain/schemas.ts) |
 | 3b Transparency | 1 DONE; 2 DONE; 3 DONE | PARTIAL — link checker passes, but 0 published documents exist. | [`schemas.ts`](../src/domain/schemas.ts), [`TransparencyPage.tsx`](../src/pages/TransparencyPage.tsx), [`document-detail.tsx`](../src/app/routes/document-detail.tsx), [`check-document-links.mjs`](../scripts/check-document-links.mjs) |
 | 4 Notices | 1 DONE; 2 PARTIAL (`/news` lists static topic rows only; no detail pages or archive); 3 PENDING | PENDING — 0 notice records, no detail/archive or RSS feed; expiry strategy undecided. | [`schemas.ts`](../src/domain/schemas.ts), [`schemas.test.ts`](../tests/schemas.test.ts), [`news.tsx`](../src/app/routes/news.tsx), [`DirectoryPage.tsx`](../src/pages/DirectoryPage.tsx) |
 | 5 Operations | 1 PENDING; 2 BLOCKED (needs decision record); 3 BLOCKED (source-backed guides missing); 4 PENDING | BLOCKED — no scheduled freshness report, decision record, public export, or contributor guide. | [`corrections.tsx`](../src/app/routes/corrections.tsx), [`messages/en.ts`](../src/i18n/messages/en.ts) |
 
 ## Content inventory
 
-- **11 JSON records** total under `content/`:
+- **25 JSON records** total under `content/`:
   - `content/emergency/`: **10** (`status: "published"`, `verification: "official"`, `lastReviewed: "2026-12-28T12:44:07.487Z"`, `reviewedBy: "yenprof"`, `reviewEveryDays: 180`, `secondaryReviewRequired: true`).
-  - `content/sources/`: **1** (`ubay-emergency-hotline-directory-2026`).
-  - `content/services/`, `content/offices/`, `content/officials/`, `content/barangays/`, `content/documents/`, `content/notices/`: **0** each.
+  - `content/officials/`: **12** (**9** `status: "published"`, **3** `status: "archived"` with `supersededBy` for July 2026 succession; all `verification: "community-verified"`, `sourceIds: ["dilg-bohol-lgus", "ubay-2026-succession-confirmation"]`, `lastReviewed: "2026-12-28T10:44:03.000Z"`, `reviewedBy: "yenprof"`, `reviewEveryDays: 180`, `officeId: null`, `holdover: false`).
+  - `content/sources/`: **3** (`ubay-emergency-hotline-directory-2026`, `dilg-bohol-lgus`, `ubay-2026-succession-confirmation`).
+  - `content/services/`, `content/offices/`, `content/barangays/`, `content/documents/`, `content/notices/`: **0** each.
 
-## Checks run on 2026-12-28
+## Checks run on 2026-12-28 (after P1 publication)
 
 - `npm run lint`: **PASS** (0 errors, 0 warnings).
 - `npm run typecheck`: **PASS**.
-- `npm run validate:content`: **PASS** (1 file, 8 tests — includes repository `content/` directory).
-- `npm run check:links`: **PASS** (0 published documents, 0 links checked).
-- `npm test -- --maxWorkers=1 --minWorkers=1`: **PASS** (21 test files, 88 tests).
-- `npm run build`: **PASS** (26 route HTML files + `__spa-fallback.html`; sitemap: 26 URLs; `robots.txt` built; Pagefind index: 24 pages — 12 `en`, 12 `ceb`). Prerendered `<aside class="emergency-strip">` count: **1** in `build/client/index.html`, **1** in `build/client/ceb/index.html`. Non-fatal Rollup comment annotation warnings from installed `zod` v4 remain.
-- `npm run test:e2e`: **27/28 passed, 1 timing flake** on rerun (`node scripts/serve-static.mjs` started directly to avoid the `npm run preview` Windows teardown hang):
-  - Tests 1–22 and 24–28 passed (1.0m total), including test 11 (`/ceb` single `EmergencyStrip`), test 26 (dropdown `LanguageSwitcher`), and both axe scans (test 27 English, test 28 Cebuano — 0 serious/critical violations; test 28 also passed isolated in 16.4s).
-  - Test 23 (`internal route links start React Router view transitions`) failed once during the full run (`Expected > 0, Received: 0`) and passed in **1.5s** on immediate rerun.
-  - Note: Running Playwright with `webServer.command: "npm run preview"` hit a 60s teardown hang on Windows (`Timed out waiting 60s for the teardown for plugin setup to run`).
+- `npm run validate:content`: **PASS** (1 file, 10 tests — includes repository `content/` directory).
+- `npm test -- --maxWorkers=1 --minWorkers=1`: **PASS** (21 test files, 91 tests).
+- `npm run build`: **PASS** (26 route HTML files + `__spa-fallback.html`; sitemap: 26 URLs; `robots.txt` built; Pagefind index: 24 pages — 12 `en`, 12 `ceb`). Prerendered `/government` shows 9 active `official-card` elements (including `Constantino` as Mayor and `Fuentes` as Vice Mayor; 0 matches for archived `Violeta`). Non-fatal Rollup comment annotation warnings from installed `zod` v4 remain.
+- `npx playwright test` (against `node scripts/serve-static.mjs`): **PASS** (28/28 passed in 46.1s, including updated `/government` test and English/Cebuano axe scans). Note: `browserLoaders-*.js` still bundles eager `import.meta.glob` JSON including archived records (filtered out at runtime).
 
 ## Resolved in this session
 
