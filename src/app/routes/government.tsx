@@ -5,12 +5,16 @@ import {
   loadPublishedOffices,
   loadSources,
 } from '../../data/browserLoaders';
-import { isMunicipalOfficial } from '../../data/officials';
+import {
+  formatPublicOfficialName,
+  isMunicipalOfficial,
+} from '../../data/officials';
 import type { Source } from '../../domain/schemas';
 import { buildPageMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
-const officialPositionOrder = ['Mayor', 'Vice Mayor', 'SB Member'];
+const SB_MEMBER_POSITION = 'SB Member';
+const officialPositionOrder = ['Mayor', 'Vice Mayor', SB_MEMBER_POSITION];
 const internalOfficialSourceIds = new Set(['ubay-2026-succession-confirmation']);
 
 export function meta({
@@ -112,9 +116,14 @@ export default function GovernmentRoute() {
                 aria-labelledby={`official-position-${groupIndex}`}
                 key={position}
               >
-                <h3 id={`official-position-${groupIndex}`}>{position}</h3>
+                <h3 id={`official-position-${groupIndex}`}>
+                  {position === SB_MEMBER_POSITION
+                    ? page.sbMembersHeading
+                    : position}
+                </h3>
                 <ul className="official-list">
                   {positionOfficials.map(official => {
+                    const isSbMember = official.position === SB_MEMBER_POSITION;
                     const office = official.officeId
                       ? (officeById.get(official.officeId) ?? null)
                       : null;
@@ -130,11 +139,17 @@ export default function GovernmentRoute() {
                     return (
                       <li className="official-list-item" key={official.id}>
                         <article className="official-list-entry">
-                          <h4>{official.name}</h4>
+                          <h4>{formatPublicOfficialName(official.name)}</h4>
                           <dl className="official-details">
-                            <dt>{page.officialOffice}</dt>
+                            <dt>
+                              {isSbMember
+                                ? page.officialCommitteeChairmanship
+                                : page.officialOffice}
+                            </dt>
                             <dd>
-                              {office ? (
+                              {isSbMember ? (
+                                notYetVerified
+                              ) : office ? (
                                 <Link to={to(`/government/offices/${office.id}`)}>
                                   {office.name}
                                 </Link>

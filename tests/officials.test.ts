@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { loadPublishedOfficials } from '../src/data/loaders';
 import {
   findPunongBarangay,
+  formatPublicOfficialName,
   isMunicipalOfficial,
   mapPunongBarangays,
 } from '../src/data/officials';
@@ -32,6 +33,29 @@ async function makeRoot() {
   await mkdir(join(root, 'content/officials'), { recursive: true });
   return root;
 }
+
+describe('public official name formatting', () => {
+  it('formats uploaded names with honorific and middle initial', () => {
+    expect(formatPublicOfficialName('Reyes, Constantino Henson')).toBe(
+      'Hon. Constantino, H., Reyes'
+    );
+    expect(formatPublicOfficialName('Fuentes, Kim Geronimo Boyles')).toBe(
+      'Hon. Kim Geronimo, B., Fuentes'
+    );
+    expect(formatPublicOfficialName('Delima, Daniel II Rodriguez')).toBe(
+      'Hon. Daniel, R., Delima II'
+    );
+    expect(formatPublicOfficialName('Gavas, Facundo Jr Dela Peña')).toBe(
+      'Hon. Facundo, D., Gavas Jr'
+    );
+    expect(formatPublicOfficialName('Revilla, Glaiza Mae Atuel')).toBe(
+      'Hon. Glaiza Mae, A., Revilla'
+    );
+    expect(formatPublicOfficialName('Entero, Vincent Maximillian Tulang')).toBe(
+      'Hon. Vincent Maximillian, T., Entero'
+    );
+  });
+});
 
 describe('published officials', () => {
   it('returns no officials when the content directory is empty', async () => {

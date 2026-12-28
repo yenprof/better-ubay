@@ -330,7 +330,9 @@ export const cebMessages: Messages = {
     officialsEmptyDescription:
       'Wala pa magpatik ang Better Ubay og napamatud-ang rekord sa opisyal. Susiha ang opisyal nga mga channel sa munisipyo o ireport ang opisyal nga dunay tinubdan.',
     action: 'Ireport ang nawala o lipas na nga impormasyon',
+    sbMembersHeading: 'Sangguniang Bayan Members',
     officialOffice: 'Opisina',
+    officialCommitteeChairmanship: 'Pagkaulo',
     officialTermStart: 'Pagsugod sa termino',
     officialTermEnd: 'Katapusan sa termino',
     officialSources: 'Mga tinubdan',

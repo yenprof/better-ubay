@@ -311,7 +311,9 @@ export const enMessages = {
     officialsEmptyDescription:
       'Better Ubay has not published a verified official record. Check official municipal channels or report a source-backed official.',
     action: 'Report missing or outdated information',
+    sbMembersHeading: 'Sangguniang Bayan Members',
     officialOffice: 'Office',
+    officialCommitteeChairmanship: 'Chairmanship',
     officialTermStart: 'Term start',
     officialTermEnd: 'Term end',
     officialSources: 'Sources',
