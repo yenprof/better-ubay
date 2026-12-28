@@ -1,4 +1,4 @@
-import { Info } from 'lucide-react';
+import { ExternalLink, Info } from 'lucide-react';
 import { useI18n } from '../i18n/useI18n';
 
 export default function UnofficialNotice() {
@@ -9,8 +9,18 @@ export default function UnofficialNotice() {
       <div className="unofficial-notice-inner">
         <Info aria-hidden />
         <p>
-          <strong>{messages.notice.lead}</strong> {messages.notice.body}
+          <strong>{messages.notice.lead}</strong> {messages.notice.body}{' '}
+          {messages.notice.officialFacebookLead}
         </p>
+        <a
+          className="unofficial-notice-link"
+          href="https://www.facebook.com/municipalityofubay/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          {messages.notice.officialFacebookPage}
+          <ExternalLink aria-hidden />
+        </a>
       </div>
     </aside>
   );

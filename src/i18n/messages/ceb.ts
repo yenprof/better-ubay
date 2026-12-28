@@ -83,6 +83,8 @@ export const cebMessages: Messages = {
     ariaLabel: 'Estado sa portal',
     lead: 'Gipadagan sa komunidad, dili opisyal nga portal.',
     body: 'Ang Better Ubay dili usa ka website sa gobyerno. Palihog kumpirmaha ang mga transaksyon, kinahanglanon, ug impormasyon sa emerhensya sa opisina nga may katungdanan.',
+    officialFacebookLead: 'Para sa opisyal nga mga pahibalo sa munisipyo, adto sa:',
+    officialFacebookPage: 'Opisyal nga panid sa Facebook',
   },
   emergencyStrip: {
     ariaLabel: 'Impormasyon sa emerhensya',

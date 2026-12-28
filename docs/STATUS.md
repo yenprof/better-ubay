@@ -29,6 +29,7 @@ Audited 2026-12-27. The original audit excluded Phase 2d; the later task 3 updat
 - `src/data/siteUrl.ts` has no hardcoded `betterubay.example`; test fixtures use `https://betterubay.is-local.org`, not a placeholder production domain.
 - MIT is declared in `LICENSE` and `package.json`, described in `README.md`, and shown by the conditional footer link in `src/components/Footer.tsx`.
 - Ten Ubay emergency agencies are published from the supplied official Facebook hotline directory, reviewed by `yenprof` on 2026-12-28.
+- The trust notice links to the Municipality of Ubay's Official Facebook Page and keeps the community-run, unofficial status explicit.
 - `vercel.json` sets the build command, output directory, and SPA fallback rewrite.
 
 ## Next task

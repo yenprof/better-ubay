@@ -19,12 +19,13 @@ Notes for next session:
 - `src/data/prerenderPaths.ts` returns both locales for static and published detail pages; sitemap entries include paired `xhtml:link` alternates.
 - Pagefind writes isolated indexes to `build/client/pagefind/en` and `build/client/pagefind/ceb`; `/search` and `/ceb/search` load only their locale index.
 - `/transparency` lists published documents with filters and `/transparency/:slug` shows metadata, file access or stored path, office, sources, and review dates. Content folders are empty; 911 and 8888 are hard-coded with official source links but still need second human review. Missing barangay data is tracked in `docs/data-collection.md`.
-- `src/components/EmergencyContactReviewPreview.tsx` shows user-supplied local and provincial contact candidates only in development; production keeps the local emergency section unverified until reviewers resolve source conflicts and set review metadata.
+- `src/components/EmergencyContactReviewPreview.tsx` shows remaining local and provincial contact candidates only in development; the ten reviewed Ubay directory contacts are published.
 - A user-provided hotline image adds UWASCO and PPA Ubay candidates; its source URL and publication date are unknown. The public emergency page labels local contacts as under verification and continues to show no local candidate numbers.
 - Preview server falls back to `__spa-fallback.html` for extensionless routes; missing non-HTML assets return 404. `vercel.json` configures the same rewrite.
 - `src/data/siteUrl.ts` resolves `SITE_URL`, else `https://` + `VERCEL_PROJECT_PRODUCTION_URL`, else `http://localhost:5173`; production builds fail if resolved URL is localhost.
 - Emergency and search work from Phase 2b remains in place. Design skills live in `.agents/skills/` (`ubay-design`, `design-references`, `ux-review`).
 - The supplied Ubay hotline directory now provides 10 published local emergency records; the priority PNP, fire, MDRRMO, TaRSIER, and Coast Guard numbers appear in the animated homepage strip.
+- The community-run notice links to the Municipality of Ubay's Official Facebook Page and identifies it as the source for official municipal updates.
 - Footer shows the unofficial notice, "Cost to the people of Ubay: ₱0", and conditional "Open source (MIT) on GitHub" link. `LICENSE` is MIT.
 - Next: Phase 2d task 4 (services and service detail), then remaining design tasks; after design, return to Phase 4 task 2.
 - Do not open other phase files; read only the current phase.

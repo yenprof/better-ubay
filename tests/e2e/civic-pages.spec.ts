@@ -207,6 +207,22 @@ test('footer shows unofficial status, cost, and source link', async ({
   await expect(githubLink).toHaveAttribute('target', '_blank');
 });
 
+test('trust notice links to the official Ubay Facebook Page', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const facebookLink = page.getByRole('link', {
+    name: 'Official Facebook Page',
+  });
+
+  await expect(facebookLink).toHaveAttribute(
+    'href',
+    'https://www.facebook.com/municipalityofubay/'
+  );
+  await expect(facebookLink).toHaveAttribute('target', '_blank');
+  await expect(facebookLink).toHaveAttribute('rel', 'noreferrer');
+});
+
 test('emergency route exposes national and human-reviewed local numbers', async ({ page }) => {
   await page.goto('/emergency');
   await expect(page.getByRole('link', { name: 'Call 911' })).toHaveAttribute(

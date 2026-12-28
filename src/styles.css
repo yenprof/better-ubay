@@ -1055,6 +1055,7 @@ main {
   display: flex;
   align-items: center;
   gap: 10px;
+  justify-content: space-between;
 }
 
 .unofficial-notice-inner svg {
@@ -1065,9 +1066,33 @@ main {
 }
 
 .unofficial-notice-inner p {
+  flex: 1;
   margin: 8px 0;
   font-size: 12px;
   line-height: 1.5;
+}
+
+.unofficial-notice-link {
+  min-height: 44px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--navy-deep);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.unofficial-notice-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.unofficial-notice-link svg {
+  width: 14px;
+  height: 14px;
 }
 
 .trust-sections {
@@ -2053,6 +2078,22 @@ main {
 
   .unofficial-notice-inner {
     width: min(100% - 28px, 1180px);
+    flex-wrap: wrap;
+    gap: 0 10px;
+    padding: 6px 0;
+  }
+
+  .unofficial-notice-inner > svg {
+    align-self: flex-start;
+    margin-top: 10px;
+  }
+
+  .unofficial-notice-inner p {
+    flex-basis: calc(100% - 28px);
+  }
+
+  .unofficial-notice-link {
+    margin-left: 28px;
   }
 
   .trust-sections {

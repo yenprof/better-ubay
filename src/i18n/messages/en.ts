@@ -65,6 +65,8 @@ export const enMessages = {
     ariaLabel: 'Portal status',
     lead: 'Community-run, unofficial portal.',
     body: 'Better Ubay is not a government website. Confirm transactions, requirements, and emergency information with the responsible office.',
+    officialFacebookLead: 'For official municipal updates, visit:',
+    officialFacebookPage: 'Official Facebook Page',
   },
   emergencyStrip: {
     ariaLabel: 'Emergency information',
