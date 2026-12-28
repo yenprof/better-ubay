@@ -1,6 +1,21 @@
 import type { EmergencyContact } from '../domain/schemas';
 import { isPublishedRecord } from './publishFilter';
 
+const agencyFacebookPageById: Record<string, string> = {
+  'boheco-ii': 'https://www.facebook.com/boheco2/',
+  'coast-guard-ubay': 'https://www.facebook.com/coastguardsubstation.ubay/',
+  'fire-station-ubay': 'https://www.facebook.com/firefoxubay/',
+  'mdrrmo-ubay': 'https://www.facebook.com/mdrrmoubay/',
+  'pnp-ubay':
+    'https://www.facebook.com/p/PNP-Ubay-Municipal-Police-Station-100069289434677/',
+  'ppa-ubay': 'https://www.facebook.com/pmobohol/',
+  'rhu-i-fatima': 'https://www.facebook.com/UBAYRHU1/',
+  'rhu-ii-san-pascual': 'https://www.facebook.com/UBAYRURALHEALTHUNIT2/',
+  'tarsier-117-ubay': 'https://www.facebook.com/TaRSIER117/',
+  uwasco:
+    'https://www.facebook.com/people/Uwasco-Multi-Purpose-Cooperative/61573340843859/?locale=fi_FI#',
+};
+
 export interface EmergencyContactEntry {
   id: string;
   name: string;
@@ -102,6 +117,14 @@ export function selectEmergencyContactEntries(
               label: 'Emergency Hotline Reference Post',
               url: 'https://www.facebook.com/municipalityofubay/posts/pfbid02oKhUpvZD9sYGvbo3tVCjtBvg2Vgcz6LqguRKLs3SZGKxm2QuJ3UacbzJohJkGyanl?rdid=mXGdLUALJm0iBYZY#',
             },
+            ...(agencyFacebookPageById[contact.id]
+              ? [
+                  {
+                    label: 'Official Agency Facebook Page',
+                    url: agencyFacebookPageById[contact.id],
+                  },
+                ]
+              : []),
           ]
         : [],
     }))

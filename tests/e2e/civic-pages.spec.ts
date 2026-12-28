@@ -279,6 +279,18 @@ test('emergency route exposes national and human-reviewed local numbers', async 
   await expect(
     page.getByRole('link', { name: 'Official Facebook Page' }).first()
   ).toHaveAttribute('href', 'https://www.facebook.com/municipalityofubay/');
+  const mdrrmoCard = page
+    .locator('.emergency-contact-card')
+    .filter({ has: page.getByRole('heading', { name: 'MDRRMO Ubay' }) });
+  const mdrrmoFacebookPage = mdrrmoCard.getByRole('link', {
+    name: 'Official Agency Facebook Page',
+  });
+  await expect(mdrrmoFacebookPage).toHaveAttribute(
+    'href',
+    'https://www.facebook.com/mdrrmoubay/'
+  );
+  await expect(mdrrmoFacebookPage).toHaveAttribute('target', '_blank');
+  await expect(mdrrmoFacebookPage).toHaveAttribute('rel', 'noreferrer');
   await expect(
     page.getByRole('link', { name: 'Emergency Hotline Reference Post' }).first()
   ).toHaveAttribute('href', 'https://www.facebook.com/municipalityofubay/posts/pfbid02oKhUpvZD9sYGvbo3tVCjtBvg2Vgcz6LqguRKLs3SZGKxm2QuJ3UacbzJohJkGyanl?rdid=mXGdLUALJm0iBYZY#');
@@ -350,6 +362,19 @@ test('homepage search submits a query to the English and Cebuano indexes', async
       );
     }
   }
+});
+
+test('emergency search snippets omit the repeated home ticker', async ({
+  page,
+}) => {
+  await page.goto('/search?q=emergency');
+  await expect(page.locator('.search-results li').first()).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Local information for everyday Ubay.' })
+  ).toHaveCount(0);
+  await expect(page.locator('.search-results')).not.toContainText(
+    'MDRRMO Ubay0985'
+  );
 });
 
 test('homepage shows only published services and keeps the search in the mobile viewport', async ({

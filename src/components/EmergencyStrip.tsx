@@ -31,6 +31,7 @@ export default function EmergencyStrip() {
     <aside
       className="emergency-strip"
       aria-label={messages.emergencyStrip.ariaLabel}
+      data-pagefind-ignore
     >
       <div className="emergency-track" aria-label={messages.emergencyStrip.ariaLabel}>
         {[...items, ...items].map((item, index) => (

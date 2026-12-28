@@ -23,7 +23,7 @@ Notes for next session:
 - Preview server falls back to `__spa-fallback.html` for extensionless routes; missing non-HTML assets return 404. `vercel.json` configures the same rewrite.
 - `src/data/siteUrl.ts` resolves `SITE_URL`, else `https://` + `VERCEL_PROJECT_PRODUCTION_URL`, else `http://localhost:5173`; production builds fail if resolved URL is localhost.
 - Phase 2b emergency/search work remains in place; design skills are in `.agents/skills/`. The supplied hotline directory provides 10 published Ubay contacts; priority agencies appear in the homepage strip.
-- The community-run notice links to the Municipality's Official Facebook Page; the footer shows unofficial status, "Cost to the people of Ubay: ₱0", and the conditional MIT link.
-- Service and record-detail pages now have consistent return/status treatments; notice topics are non-link rows, and empty-state correction actions are visible sooner on mobile. No service records are published.
+- Emergency contact cards link to the supplied agency Facebook pages alongside the Municipality hotline references. The community-run notice links to the Municipality's Official Facebook Page; the footer shows unofficial status, "Cost to the people of Ubay: ₱0", and the conditional MIT link.
+- Service and record-detail pages have consistent return/status treatments; notice topics are non-link rows; empty-state actions are visible on mobile; the repeated emergency ticker is excluded from search snippets. No service records are published.
 - Next: Phase 2d task 6 (full UX review and approved fixes), then Phase 4 task 2.
 - Do not open other phase files; read only the current phase.

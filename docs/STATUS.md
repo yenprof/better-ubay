@@ -19,18 +19,19 @@ Audited 2026-12-28. Statuses are based on phase requirements, current code, test
 ## Checks and required configuration
 
 - Content inventory: **11 JSON records** — 10 emergency contacts and 1 source; 0 services, offices, officials, barangays, documents, and notices.
-- Passed on 2026-12-28: `npm run lint`, `npm run typecheck`, `npm run validate:content` (7 tests), `npm run check:links` (0 published documents), `npm test -- --maxWorkers=1 --minWorkers=1` (85 tests), `npm run build` (26 HTML routes; Pagefind index: 24 pages, 12 per locale), and `npm run test:e2e -- --workers=1` (27 tests).
+- Passed on 2026-12-28: `npm run lint`, `npm run typecheck`, `npm run validate:content` (7 tests), `npm run check:links` (0 published documents), `npm test -- --maxWorkers=1 --minWorkers=1` (86 tests), `npm run build` (26 HTML routes; Pagefind index: 24 pages, 12 per locale), and `npm run test:e2e -- --workers=1` (28 tests).
 - Build emits non-fatal Rollup annotation warnings from installed Zod source; build completes successfully.
 - UX review found horizontal overflow at 200% zoom because the existing page minimum width is 320px (`src/styles.css:32`); no change made in this task.
 - Phase 2d task 3 visual review at 360/1280 px found the search and task area visible on mobile, the sign/building visible beneath the hero overlay, and no serious accessibility violations. Hero entrance uses transform without fading text to preserve contrast. The homepage factual strip remains “Not yet verified”; no source-backed homepage facts have been selected.
 - Phase 2d task 4/5 screenshots at 360/1280 px show service, government, barangay, transparency, news, emergency, about, and search pages without horizontal overflow. Correction actions are visible in mobile empty states; notice topic rows do not imply false destinations. Published detail pages remain unavailable for visual review because those content collections are empty.
+- Pagefind ignores the repeated emergency ticker so phone numbers are indexed from the dedicated emergency page, not duplicated into the homepage snippet; an E2E search regression test covers this.
 - Local production-build quality spot check at 360 px: median LCP 1.93 s across three runs under 4x CPU/150 ms RTT/1.6 Mbps down; initial JS 157 KB gzipped. The map chunk is absent until its section approaches the viewport. These measurements are environment-specific, not field data.
 - Minor UX note: the long search placeholder truncates visually at 360 px; its accessible label and search behavior remain intact. Leave copy/layout refinement for a later approved UI pass.
 - Link checker found 0 published documents. Remaining unreviewed local review candidates are not published; the 10 reviewed Ubay emergency contacts are separately tracked as source-backed records.
 - `src/data/siteUrl.ts` has no hardcoded `betterubay.example`; test fixtures use `https://betterubay.is-local.org`, not a placeholder production domain.
 - MIT is declared in `LICENSE` and `package.json`, described in `README.md`, and shown by the conditional footer link in `src/components/Footer.tsx`.
 - Ten Ubay emergency agencies are published from the supplied Municipality of Ubay Facebook hotline post, reviewed by `yenprof` on 2026-12-28. National 911 and 8888 records still show human review pending.
-- The trust notice links to the Municipality of Ubay's Official Facebook Page and keeps the community-run, unofficial status explicit.
+- Each local emergency card links to its supplied agency Facebook page alongside the Municipality hotline references. The trust notice links to the Municipality of Ubay's Official Facebook Page and keeps the community-run, unofficial status explicit.
 - National 911/8888 still need secondary human review; the newer Cebuano trust-notice wording still needs human approval and updated review metadata.
 - `vercel.json` sets the build command, output directory, and SPA fallback rewrite.
 
