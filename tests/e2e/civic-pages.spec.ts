@@ -148,6 +148,25 @@ test('government route exposes safe empty offices and published officials', asyn
     .first()
     .boundingBox();
   expect(firstOfficialSource?.height).toBeGreaterThanOrEqual(44);
+  await expect(page.locator('.official-roster')).not.toContainText('Holdover');
+  await expect(page.locator('.official-roster')).not.toContainText(
+    'Verification'
+  );
+  await expect(page.locator('.official-roster')).not.toContainText(
+    'Last reviewed'
+  );
+  await expect(page.locator('.official-roster')).not.toContainText(
+    'maintainer review'
+  );
+  await expect(page.locator('.official-roster')).not.toContainText(
+    'Better Ubay maintainer confirmation'
+  );
+  await expect(page.locator('.official-roster')).not.toContainText(
+    'Ubay 2025-2028 term dates'
+  );
+  await expect(page.locator('.official-roster')).toContainText(
+    'DILG Bohol Province Local Government Units Directory'
+  );
 });
 
 test('barangays route lists 44 pressable disclosures with captain details', async ({

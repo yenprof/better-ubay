@@ -333,11 +333,6 @@ export const cebMessages: Messages = {
     officialOffice: 'Opisina',
     officialTermStart: 'Pagsugod sa termino',
     officialTermEnd: 'Katapusan sa termino',
-    officialHoldover: 'Nagpabilin sa katungdanan',
-    officialYes: 'Oo',
-    officialNo: 'Dili',
-    officialVerification: 'Pagpamatuod',
-    officialLastReviewed: 'Kataposang gisusi',
     officialSources: 'Mga tinubdan',
   },
   officeDetail: {

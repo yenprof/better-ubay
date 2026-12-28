@@ -314,11 +314,6 @@ export const enMessages = {
     officialOffice: 'Office',
     officialTermStart: 'Term start',
     officialTermEnd: 'Term end',
-    officialHoldover: 'Holdover',
-    officialYes: 'Yes',
-    officialNo: 'No',
-    officialVerification: 'Verification',
-    officialLastReviewed: 'Last reviewed',
     officialSources: 'Sources',
   },
   officeDetail: {

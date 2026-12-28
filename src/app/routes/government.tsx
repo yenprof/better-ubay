@@ -7,11 +7,11 @@ import {
 } from '../../data/browserLoaders';
 import { isMunicipalOfficial } from '../../data/officials';
 import type { Source } from '../../domain/schemas';
-import { dateLocale } from '../../i18n/locale';
 import { buildPageMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
 const officialPositionOrder = ['Mayor', 'Vice Mayor', 'SB Member'];
+const internalOfficialSourceIds = new Set(['ubay-2026-succession-confirmation']);
 
 export function meta({
   location,
@@ -22,7 +22,7 @@ export function meta({
 }
 
 export default function GovernmentRoute() {
-  const { locale, messages, to } = useI18n();
+  const { messages, to } = useI18n();
   const page = messages.governmentPage;
   const notYetVerified = messages.common.notYetVerified;
   const offices = loadPublishedOffices();
@@ -47,9 +47,6 @@ export default function GovernmentRoute() {
     }
   );
   const sourceById = new Map(loadSources().map(source => [source.id, source]));
-
-  const formatReviewDate = (value: string) =>
-    new Date(value).toLocaleDateString(dateLocale(locale));
 
   return (
     <section className="directory-page">
@@ -122,13 +119,13 @@ export default function GovernmentRoute() {
                       ? (officeById.get(official.officeId) ?? null)
                       : null;
                     const officialSources = official.sourceIds
+                      .filter(
+                        sourceId => !internalOfficialSourceIds.has(sourceId)
+                      )
                       .map(sourceId => sourceById.get(sourceId))
                       .filter(
                         (source): source is Source => source !== undefined
                       );
-                    const reviewDate = official.lastReviewed
-                      ? formatReviewDate(official.lastReviewed)
-                      : null;
 
                     return (
                       <li className="official-list-item" key={official.id}>
@@ -165,16 +162,6 @@ export default function GovernmentRoute() {
                                 notYetVerified
                               )}
                             </dd>
-                            <dt>{page.officialHoldover}</dt>
-                            <dd>
-                              {official.holdover
-                                ? page.officialYes
-                                : page.officialNo}
-                            </dd>
-                            <dt>{page.officialVerification}</dt>
-                            <dd>{official.verification.replaceAll('-', ' ')}</dd>
-                            <dt>{page.officialLastReviewed}</dt>
-                            <dd>{reviewDate ?? notYetVerified}</dd>
                             <dt>{page.officialSources}</dt>
                             <dd>
                               {officialSources.length > 0 ? (
