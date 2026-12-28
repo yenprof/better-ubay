@@ -1,0 +1,21 @@
+{
+  "id": "punong-barangay-alvin-araiz-pobar",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": [
+    "dilg-barangay-officials-directory"
+  ],
+  "lastReviewed": "2026-12-27T12:00:00.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Pobar, Alvin Araiz",
+  "officeId": null,
+  "barangayId": "biabas",
+  "position": "Punong Barangay",
+  "phone": "0961 205 3514",
+  "termStart": null,
+  "termEnd": null,
+  "termText": "2023 - 2028",
+  "holdover": true
+}

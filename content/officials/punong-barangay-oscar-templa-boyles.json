@@ -1,0 +1,21 @@
+{
+  "id": "punong-barangay-oscar-templa-boyles",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": [
+    "dilg-barangay-officials-directory"
+  ],
+  "lastReviewed": "2026-12-27T12:00:00.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Boyles, Oscar Templa",
+  "officeId": null,
+  "barangayId": "bood",
+  "position": "Punong Barangay",
+  "phone": "0936 026 3224",
+  "termStart": null,
+  "termEnd": null,
+  "termText": "2023 - 2028",
+  "holdover": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "punong-barangay-nasario-cutanda-avenido",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": [
+    "dilg-barangay-officials-directory"
+  ],
+  "lastReviewed": "2026-12-27T12:00:00.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Avenido, Nasario Cutanda",
+  "officeId": null,
+  "barangayId": "humayhumay",
+  "position": "Punong Barangay",
+  "phone": "0928 586 1520",
+  "termStart": null,
+  "termEnd": null,
+  "termText": "2023 - 2028",
+  "holdover": true
+}

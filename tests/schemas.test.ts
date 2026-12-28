@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   emergencyContactSchema,
   noticeSchema,
+  officialSchema,
   publicDocumentSchema,
   publishedRecordSchema,
   serviceSchema,
@@ -84,6 +85,40 @@ describe('civic schemas', () => {
         secondaryReviewRequired: false,
       }).success
     ).toBe(false);
+  });
+
+  it('accepts official barangayId, phone, and termText when known or null', () => {
+    const official = {
+      ...shared,
+      name: 'Fake Official',
+      officeId: null,
+      barangayId: 'fake-barangay',
+      position: 'Punong Barangay',
+      phone: '0900 000 0001',
+      termStart: null,
+      termEnd: null,
+      termText: '2023 - 2028',
+      holdover: true,
+    };
+
+    expect(officialSchema.safeParse(official).success).toBe(true);
+    expect(
+      officialSchema.safeParse({
+        ...official,
+        barangayId: null,
+        phone: null,
+        termText: null,
+      }).success
+    ).toBe(true);
+    expect(
+      officialSchema.safeParse({ ...official, barangayId: '' }).success
+    ).toBe(false);
+    expect(officialSchema.safeParse({ ...official, termText: '' }).success).toBe(
+      false
+    );
+    expect(officialSchema.safeParse({ ...official, phone: '' }).success).toBe(
+      false
+    );
   });
 });
 

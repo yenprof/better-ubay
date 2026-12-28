@@ -5,6 +5,7 @@ import {
   loadPublishedOffices,
   loadSources,
 } from '../../data/browserLoaders';
+import { isMunicipalOfficial } from '../../data/officials';
 import type { Source } from '../../domain/schemas';
 import { dateLocale } from '../../i18n/locale';
 import { buildPageMeta } from '../../i18n/seo';
@@ -26,7 +27,7 @@ export default function GovernmentRoute() {
   const notYetVerified = messages.common.notYetVerified;
   const offices = loadPublishedOffices();
   const officeById = new Map(offices.map(office => [office.id, office]));
-  const officials = loadPublishedOfficials();
+  const officials = loadPublishedOfficials().filter(isMunicipalOfficial);
   const officialsByPosition = new Map<string, typeof officials>();
   for (const official of officials) {
     const positionGroup = officialsByPosition.get(official.position) ?? [];

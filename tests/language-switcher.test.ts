@@ -17,8 +17,14 @@ function render(element: React.ReactElement, pathname = '/about') {
 }
 
 describe('LanguageSwitcher', () => {
-  it('shows the language dropdown after human review', () => {
+  it('hides the production language switcher while Cebuano copy is unreviewed', () => {
     const html = render(createElement(LanguageSwitcher));
+
+    expect(html).toBe('');
+  });
+
+  it('renders the language dropdown with reviewed Cebuano copy', () => {
+    const html = render(createElement(LanguageSwitcherLinks));
 
     expect(html).toContain('class="language-switcher"');
     expect(html).toContain('class="language-trigger"');

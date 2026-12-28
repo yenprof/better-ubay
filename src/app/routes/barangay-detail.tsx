@@ -2,8 +2,10 @@ import { useParams } from 'react-router';
 import { Link } from '../../components/RouteTransition';
 import {
   loadPublishedBarangayById,
+  loadPublishedOfficials,
   loadSources,
 } from '../../data/browserLoaders';
+import { findPunongBarangay } from '../../data/officials';
 import type { Source } from '../../domain/schemas';
 import { dateLocale, formatMessage } from '../../i18n/locale';
 import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';
@@ -52,8 +54,17 @@ export default function BarangayDetailRoute() {
     );
   }
 
+  const captain = findPunongBarangay(
+    loadPublishedOfficials(),
+    barangay.id
+  );
+  const phone = captain?.phone ?? null;
+  const sourceIds = new Set([
+    ...barangay.sourceIds,
+    ...(captain?.sourceIds ?? []),
+  ]);
   const sources: Source[] = loadSources().filter(source =>
-    barangay.sourceIds.includes(source.id)
+    sourceIds.has(source.id)
   );
   const reviewDate = barangay.lastReviewed
     ? new Date(barangay.lastReviewed).toLocaleDateString(dateLocale(locale))
@@ -82,6 +93,26 @@ export default function BarangayDetailRoute() {
               <dd>{barangay.psgcCode}</dd>
               <dt>{page.municipality}</dt>
               <dd>{barangay.municipality}</dd>
+              <dt>{page.captainLabel}</dt>
+              <dd>
+                <span className="barangay-official-name">
+                  {captain ? captain.name : notYetVerified}
+                </span>
+                {phone ? (
+                  <a
+                    className="barangay-phone"
+                    href={`tel:${phone.replaceAll(' ', '')}`}
+                  >
+                    {page.phoneLabel}: {phone}
+                  </a>
+                ) : (
+                  <span className="barangay-phone barangay-phone-missing">
+                    {page.phoneLabel}: {notYetVerified}
+                  </span>
+                )}
+              </dd>
+              <dt>{page.termLabel}</dt>
+              <dd>{captain?.termText ?? notYetVerified}</dd>
             </dl>
           </section>
         </div>

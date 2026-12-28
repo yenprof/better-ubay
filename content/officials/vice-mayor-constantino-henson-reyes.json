@@ -12,8 +12,11 @@
   "supersededBy": "mayor-constantino-henson-reyes",
   "name": "Reyes, Constantino Henson",
   "officeId": null,
+  "barangayId": null,
   "position": "Vice Mayor",
+  "phone": null,
   "termStart": "2025-06-30",
   "termEnd": "2026-07-06",
+  "termText": null,
   "holdover": false
 }

@@ -1,6 +1,10 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Link } from '../../components/RouteTransition';
-import { loadPublishedBarangays } from '../../data/browserLoaders';
+import {
+  loadPublishedBarangays,
+  loadPublishedOfficials,
+} from '../../data/browserLoaders';
+import { mapPunongBarangays } from '../../data/officials';
 import { formatMessage } from '../../i18n/locale';
 import { buildPageMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
@@ -16,7 +20,9 @@ export function meta({
 export default function BarangaysRoute() {
   const { messages, to } = useI18n();
   const page = messages.barangaysPage;
+  const notYetVerified = messages.common.notYetVerified;
   const barangays = loadPublishedBarangays();
+  const captainsByBarangayId = mapPunongBarangays(loadPublishedOfficials());
 
   return (
     <section className="directory-page">
@@ -38,25 +44,57 @@ export default function BarangaysRoute() {
           <p>{page.emptyDescription}</p>
         </div>
       ) : (
-        <div className="directory-grid">
-          {barangays.map(barangay => (
-            <Link
-              key={barangay.id}
-              className="directory-card"
-              to={to(`/barangays/${barangay.id}`)}
-            >
-              <div>
-                <h2>{barangay.name}</h2>
-                <span>
-                  {formatMessage(page.cardMeta, {
-                    psgcCode: barangay.psgcCode,
-                    municipality: barangay.municipality,
-                  })}
-                </span>
-              </div>
-              <ArrowRight aria-hidden />
-            </Link>
-          ))}
+        <div className="barangay-directory">
+          {barangays.map(barangay => {
+            const captain = captainsByBarangayId.get(barangay.id) ?? null;
+            const phone = captain?.phone ?? null;
+
+            return (
+              <details className="barangay-card" key={barangay.id}>
+                <summary className="barangay-summary">
+                  <h2>{barangay.name}</h2>
+                  <span className="barangay-summary-meta">
+                    {formatMessage(page.cardMeta, {
+                      psgcCode: barangay.psgcCode,
+                      municipality: barangay.municipality,
+                    })}
+                  </span>
+                  <ChevronDown aria-hidden />
+                </summary>
+                <div className="barangay-panel">
+                  <dl>
+                    <dt>{page.captainLabel}</dt>
+                    <dd>
+                      <span className="barangay-official-name">
+                        {captain ? captain.name : notYetVerified}
+                      </span>
+                      {phone ? (
+                        <a
+                          className="barangay-phone"
+                          href={`tel:${phone.replaceAll(' ', '')}`}
+                        >
+                          {page.phoneLabel}: {phone}
+                        </a>
+                      ) : (
+                        <span className="barangay-phone barangay-phone-missing">
+                          {page.phoneLabel}: {notYetVerified}
+                        </span>
+                      )}
+                    </dd>
+                    <dt>{page.termLabel}</dt>
+                    <dd>{captain?.termText ?? notYetVerified}</dd>
+                  </dl>
+                  <Link
+                    className="text-link"
+                    to={to(`/barangays/${barangay.id}`)}
+                    aria-label={`${page.viewDetails}: ${barangay.name}`}
+                  >
+                    {page.viewDetails} <ArrowRight aria-hidden />
+                  </Link>
+                </div>
+              </details>
+            );
+          })}
         </div>
       )}
     </section>

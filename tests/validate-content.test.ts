@@ -287,9 +287,12 @@ describe('content validation', () => {
         supersededBy: null,
         name: 'Fake, Draft Official',
         officeId: null,
+        barangayId: null,
         position: 'Fake Position',
+        phone: null,
         termStart: null,
         termEnd: null,
+        termText: null,
         holdover: false,
       })
     );
@@ -299,7 +302,9 @@ describe('content validation', () => {
         {
           id: 'fake-draft-official',
           officeId: null,
+          barangayId: null,
           termStart: null,
+          termText: null,
         },
       ],
     });
@@ -321,13 +326,146 @@ describe('content validation', () => {
         supersededBy: null,
         name: 'Fake, Bad Office Official',
         officeId: 'missing-office',
+        barangayId: null,
         position: 'Fake Position',
+        phone: null,
         termStart: null,
         termEnd: null,
+        termText: null,
         holdover: false,
       })
     );
 
     await expect(loadCivicContent(root)).rejects.toThrow('Unknown officeId');
+  });
+
+  it('accepts a published official linked to a published barangay', async () => {
+    const root = await makeRoot();
+    await writeFakeSource(root);
+    await writeFile(
+      join(root, 'content/barangays/fake-published-barangay.json'),
+      JSON.stringify({
+        id: 'fake-published-barangay',
+        status: 'published',
+        verification: 'official',
+        sourceIds: ['fake-source'],
+        lastReviewed: '2026-01-01T00:00:00.000Z',
+        reviewedBy: 'Fake Human Reviewer',
+        reviewEveryDays: 180,
+        supersededBy: null,
+        name: 'Published Fake Barangay',
+        psgcCode: '000000001',
+        municipality: 'Fake Municipality',
+      })
+    );
+    await writeFile(
+      join(root, 'content/officials/fake-captain.json'),
+      JSON.stringify({
+        id: 'fake-captain',
+        status: 'published',
+        verification: 'official',
+        sourceIds: ['fake-source'],
+        lastReviewed: '2026-01-01T00:00:00.000Z',
+        reviewedBy: 'Fake Human Reviewer',
+        reviewEveryDays: 180,
+        supersededBy: null,
+        name: 'Fake Captain',
+        officeId: null,
+        barangayId: 'fake-published-barangay',
+        position: 'Punong Barangay',
+        phone: '0900 000 0001',
+        termStart: null,
+        termEnd: null,
+        termText: '2023 - 2028',
+        holdover: true,
+      })
+    );
+
+    await expect(loadCivicContent(root)).resolves.toMatchObject({
+      officials: [
+        {
+          id: 'fake-captain',
+          barangayId: 'fake-published-barangay',
+          termText: '2023 - 2028',
+          phone: '0900 000 0001',
+        },
+      ],
+    });
+  });
+
+  it('rejects an official with an unknown barangayId', async () => {
+    const root = await makeRoot();
+    await writeFakeSource(root);
+    await writeFile(
+      join(root, 'content/officials/fake-bad-barangay-official.json'),
+      JSON.stringify({
+        id: 'fake-bad-barangay-official',
+        status: 'draft',
+        verification: 'unverified',
+        sourceIds: ['fake-source'],
+        lastReviewed: null,
+        reviewedBy: null,
+        reviewEveryDays: 180,
+        supersededBy: null,
+        name: 'Fake, Bad Barangay Official',
+        officeId: null,
+        barangayId: 'missing-barangay',
+        position: 'Punong Barangay',
+        phone: null,
+        termStart: null,
+        termEnd: null,
+        termText: '2023 - 2028',
+        holdover: true,
+      })
+    );
+
+    await expect(loadCivicContent(root)).rejects.toThrow('Unknown barangayId');
+  });
+
+  it('rejects a published official linked to an unpublished barangay', async () => {
+    const root = await makeRoot();
+    await writeFakeSource(root);
+    await writeFile(
+      join(root, 'content/barangays/fake-draft-barangay.json'),
+      JSON.stringify({
+        id: 'fake-draft-barangay',
+        status: 'draft',
+        verification: 'unverified',
+        sourceIds: [],
+        lastReviewed: null,
+        reviewedBy: null,
+        reviewEveryDays: 180,
+        supersededBy: null,
+        name: 'Draft Fake Barangay',
+        psgcCode: '000000002',
+        municipality: 'Fake Municipality',
+      })
+    );
+    await writeFile(
+      join(root, 'content/officials/fake-captain.json'),
+      JSON.stringify({
+        id: 'fake-captain',
+        status: 'published',
+        verification: 'official',
+        sourceIds: ['fake-source'],
+        lastReviewed: '2026-01-01T00:00:00.000Z',
+        reviewedBy: 'Fake Human Reviewer',
+        reviewEveryDays: 180,
+        supersededBy: null,
+        name: 'Fake Captain',
+        officeId: null,
+        barangayId: 'fake-draft-barangay',
+        position: 'Punong Barangay',
+        phone: null,
+        termStart: null,
+        termEnd: null,
+        termText: '2023 - 2028',
+        holdover: true,
+      })
+    );
+
+    await expect(loadCivicContent(root)).rejects.toThrow(
+      'Unpublished barangayId'
+    );
   });
 });

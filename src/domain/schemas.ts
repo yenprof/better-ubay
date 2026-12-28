@@ -79,9 +79,12 @@ export const officeSchema = publishedRecordSchema.extend({
 export const officialSchema = publishedRecordSchema.extend({
   name: z.string().min(1),
   officeId: z.string().min(1).nullable(),
+  barangayId: z.string().min(1).nullable(),
   position: z.string().min(1),
+  phone: z.string().min(1).nullable(),
   termStart: z.string().date().nullable(),
   termEnd: z.string().date().nullable(),
+  termText: z.string().min(1).nullable(),
   holdover: z.boolean(),
 });
 

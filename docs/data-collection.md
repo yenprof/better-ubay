@@ -8,11 +8,15 @@ Missing or unverified civic facts. Add a source, then have a human review before
 
 ## Barangays
 
-- Complete list of barangays in Ubay, Bohol with verified names, PSGC codes, and sources. No records are published in `content/barangays/` yet.
+- **44 published barangay records** under `content/barangays/` and **44 published Punong Barangay records** under `content/officials/`, human-reviewed by `yenprof` on `2026-12-27T12:00:00.000Z` with `verification: "official"`.
+- Barangay names and PSGC codes cite `psa-psgc-ubay-barangays` ([PSA PSGC barangays of Ubay](https://psa.gov.ph/classification/psgc/barangays/0701246000), retrieved 2026-12-28). The official PSA page returned HTTP 403 during collection; all 44 codes were cross-checked through a PSA-derived API mirror (`https://psgc.billyjamesramos.com/api/v1/barangays?cityMunicipality=0701246000&limit=100`). Confirm against the official PSA publication before the next review.
+- Punong Barangay names, term labels, and known phone numbers cite `dilg-barangay-officials-directory` ([DILG Barangay Officials Directory](https://dilg.gov.ph/barangay-officials-directory), retrieved 2026-12-28) using the maintainer-supplied export `official-list_07_2026-12-28.xlsx` (44 Ubay Punong Barangay rows; not committed to the repository). Only Punong Barangay rows are recorded; term-in-position data (`1ST`/`2ND`/`3RD`) and all non-captain rows were excluded. The export's `BARANGAY TEL NO.` column contains distinct per-official contact values despite its header: 11 captain rows have valid 11-digit numbers (formatted `09XX XXX XXXX`) and 33 are blank, `0`, or `N/A` and stored as `phone: null` (shown as "Not yet verified"). Non-captain phone numbers were excluded.
+- Names keep source spellings (`Amora, Franciso Boybanting`; `Sarabosing, Benjamen Jr. Boybanting`) and terms show only the first-to-last year text (`2023 - 2028`). Captains set `officeId: null`, `barangayId`, `phone` (11 known, 33 null), `termStart: null`, `termEnd: null`, `termText: "2023 - 2028"`, and `holdover: true`.
+- New Cebuano interface labels for the captain, phone, and term fields are drafted but not human-reviewed; `cebCopyReview` is reset to `unreviewed` until a speaker approves them.
 
 ## Municipal officials
 
-- **12 official records** under `content/officials/` (**9 published**, **3 archived**), human-reviewed by `yenprof` on `2026-12-28T10:44:03.000Z` with `verification: "community-verified"`, citing [DILG Bohol Province LGUs directory](https://dilgbohol.com/LGUs) (`dilg-bohol-lgus`) and `ubay-2026-succession-confirmation`.
+- **12 municipal records** under `content/officials/` (**9 published**, **3 archived**), human-reviewed by `yenprof` on `2026-12-28T10:44:03.000Z` with `verification: "community-verified"`, citing [DILG Bohol Province LGUs directory](https://dilgbohol.com/LGUs) (`dilg-bohol-lgus`) and `ubay-2026-succession-confirmation`; all use `barangayId: null`, `phone: null`, and `termText: null`.
 - Succession recorded using `status: "archived"` and `supersededBy`:
   - `Reyes, Violeta Diangco` (`Mayor`, `2025-06-30` to `2026-06-22`, passed away June 22, 2026; original term until `2028-06-30`) — archived, superseded by `mayor-constantino-henson-reyes`.
   - `Reyes, Constantino Henson` (`Vice Mayor`, `2025-06-30` to `2026-07-06`) — archived, superseded by `mayor-constantino-henson-reyes`; active `Mayor` (`2026-07-06` to `2028-06-30`).

@@ -1,0 +1,15 @@
+{
+  "id": "san-pascual",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": [
+    "psa-psgc-ubay-barangays"
+  ],
+  "lastReviewed": "2026-12-27T12:00:00.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "San Pascual",
+  "psgcCode": "0701246040",
+  "municipality": "Ubay"
+}

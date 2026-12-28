@@ -12,8 +12,11 @@
   "supersededBy": "vice-mayor-kim-geronimo-boyles-fuentes",
   "name": "Fuentes, Kim Geronimo Boyles",
   "officeId": null,
+  "barangayId": null,
   "position": "SB Member",
+  "phone": null,
   "termStart": "2025-06-30",
   "termEnd": "2026-07-06",
+  "termText": null,
   "holdover": false
 }

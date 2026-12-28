@@ -1,0 +1,21 @@
+{
+  "id": "punong-barangay-freddie-ranollo-lawas",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": [
+    "dilg-barangay-officials-directory"
+  ],
+  "lastReviewed": "2026-12-27T12:00:00.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Lawas, Freddie Ranollo",
+  "officeId": null,
+  "barangayId": "imelda",
+  "position": "Punong Barangay",
+  "phone": "0931 920 1977",
+  "termStart": null,
+  "termEnd": null,
+  "termText": "2023 - 2028",
+  "holdover": true
+}

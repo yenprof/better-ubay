@@ -10,9 +10,9 @@ export interface CopyReview {
 
 /** Human review metadata controls whether the production language switcher appears. */
 export const cebCopyReview: CopyReview = {
-  status: 'reviewed',
-  reviewedBy: '@yenprof',
-  reviewedAt: '2026-12-28',
+  status: 'unreviewed',
+  reviewedBy: null,
+  reviewedAt: null,
 };
 
 export const cebMessages: Messages = {
@@ -150,14 +150,14 @@ export const cebMessages: Messages = {
       meta: {
         title: 'Mga Barangay | Better Ubay',
         description:
-          'Susiha ang mga napamatud-ang ngalan sa barangay, kodigo sa PSGC, petsa sa pagsusi, ug mga tinubdan para sa Ubay, Bohol.',
+          'Susiha ang mga napamatud-ang ngalan sa barangay, kapitan sa Punong Barangay, kodigo sa PSGC, ug mga tinubdan para sa Ubay, Bohol.',
       },
     },
     barangayDetail: {
       meta: {
         title: 'Detalye sa Barangay | Better Ubay',
         description:
-          'Susiha ang mga napamatud-ang ngalan sa barangay, kodigo sa PSGC, petsa sa pagsusi, ug mga tinubdan para sa Ubay, Bohol.',
+          'Susiha ang mga napamatud-ang detalye sa barangay, kapitan sa Punong Barangay, kodigo sa PSGC, ug mga tinubdan para sa Ubay, Bohol.',
       },
     },
     news: {
@@ -365,12 +365,16 @@ export const cebMessages: Messages = {
     kicker: 'Gobyerno',
     title: 'Mga barangay sa Ubay',
     description:
-      'Napamatud-ang rekord sa barangay nga dunay reperensiya sa Philippine Standard Geographic Code (PSGC) para sa Ubay, Bohol.',
+      'Napamatud-ang rekord sa barangay nga dunay reperensiya sa Philippine Standard Geographic Code (PSGC) ug impormasyon sa Punong Barangay para sa Ubay, Bohol.',
     emptyTitle: 'Wala pa napamatud-ang barangay',
     emptyDescription:
       'Wala pa magpatik ang Better Ubay og napamatud-ang rekord sa barangay. Susiha ang opisyal nga mga channel sa munisipyo o ireport ang barangay nga dunay tinubdan.',
     action: 'Ireport ang nawala o lipas na nga impormasyon',
     cardMeta: 'PSGC {psgcCode} · {municipality}',
+    captainLabel: 'Punong Barangay',
+    phoneLabel: 'Telepono',
+    termLabel: 'Termino',
+    viewDetails: 'Tan-awa ang detalye sa barangay',
   },
   barangayDetail: {
     notFoundKicker: 'Wala makita ang barangay',
@@ -383,6 +387,9 @@ export const cebMessages: Messages = {
     detailsHeading: 'Detalye sa barangay',
     psgcCode: 'Kodigo sa PSGC',
     municipality: 'Munisipyo',
+    captainLabel: 'Punong Barangay',
+    phoneLabel: 'Telepono',
+    termLabel: 'Termino',
     sources: 'Mga tinubdan',
     review: 'Pagsusi',
     lastReviewed: 'Kataposang gisusi',

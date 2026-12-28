@@ -2038,6 +2038,149 @@ main {
   color: var(--navy);
 }
 
+.barangay-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 30px;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.barangay-card {
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.barangay-summary {
+  min-height: 92px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 16px;
+  padding: 18px 20px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.barangay-summary::-webkit-details-marker {
+  display: none;
+}
+
+.barangay-summary:hover {
+  background: var(--canvas);
+}
+
+.barangay-summary:focus-visible {
+  outline-offset: -3px;
+}
+
+.barangay-summary h2 {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  color: var(--navy-deep);
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.barangay-summary-meta {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.barangay-summary svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 19px;
+  height: 19px;
+  flex: none;
+  color: var(--navy);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .barangay-summary svg {
+    transition: transform 160ms ease;
+  }
+}
+
+.barangay-card[open] .barangay-summary {
+  background: var(--canvas);
+}
+
+.barangay-card[open] .barangay-summary svg {
+  transform: rotate(180deg);
+}
+
+.barangay-panel {
+  display: grid;
+  gap: 14px;
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--rule);
+  background: var(--canvas);
+}
+
+.barangay-panel dl {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.barangay-panel dt {
+  color: var(--muted);
+}
+
+.barangay-panel dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.barangay-official-name {
+  display: block;
+}
+
+.barangay-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 2px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.barangay-phone:hover {
+  color: var(--blue);
+}
+
+.barangay-phone-missing {
+  display: block;
+  min-height: 0;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.barangay-panel .text-link {
+  justify-self: start;
+  min-height: 44px;
+}
+
 .site-footer {
   background: var(--navy-deep);
   color: #fff;
@@ -2588,8 +2731,18 @@ main {
   }
 
   .public-grid,
-  .directory-grid {
+  .directory-grid,
+  .barangay-directory {
     grid-template-columns: 1fr;
+  }
+
+  .barangay-panel dl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .barangay-panel dd {
+    margin-bottom: 8px;
   }
 
   .footer-inner {

@@ -131,14 +131,14 @@ export const enMessages = {
       meta: {
         title: 'Barangays | Better Ubay',
         description:
-          'Browse verified barangay names, PSGC codes, review dates, and sources for Ubay, Bohol.',
+          'Browse verified barangay names, Punong Barangay captains, PSGC codes, and sources for Ubay, Bohol.',
       },
     },
     barangayDetail: {
       meta: {
         title: 'Barangay Details | Better Ubay',
         description:
-          'Review verified barangay names, PSGC codes, review dates, and sources for Ubay, Bohol.',
+          'Review verified barangay details, Punong Barangay captain, PSGC code, and sources for Ubay, Bohol.',
       },
     },
     news: {
@@ -346,12 +346,16 @@ export const enMessages = {
     kicker: 'Government',
     title: 'Barangays of Ubay',
     description:
-      'Verified barangay records with Philippine Standard Geographic Code (PSGC) references for Ubay, Bohol.',
+      'Verified barangay records with Philippine Standard Geographic Code (PSGC) references and Punong Barangay information for Ubay, Bohol.',
     emptyTitle: 'No verified barangays yet',
     emptyDescription:
       'Better Ubay has not published a verified barangay record. Check official municipal channels or report a source-backed barangay.',
     action: 'Report missing or outdated information',
     cardMeta: 'PSGC {psgcCode} · {municipality}',
+    captainLabel: 'Punong Barangay',
+    phoneLabel: 'Phone',
+    termLabel: 'Term',
+    viewDetails: 'View barangay details',
   },
   barangayDetail: {
     notFoundKicker: 'Barangay not found',
@@ -364,6 +368,9 @@ export const enMessages = {
     detailsHeading: 'Barangay details',
     psgcCode: 'PSGC code',
     municipality: 'Municipality',
+    captainLabel: 'Punong Barangay',
+    phoneLabel: 'Phone',
+    termLabel: 'Term',
     sources: 'Sources',
     review: 'Review',
     lastReviewed: 'Last reviewed',

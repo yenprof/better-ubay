@@ -1,0 +1,15 @@
+{
+  "id": "camali-an",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": [
+    "psa-psgc-ubay-barangays"
+  ],
+  "lastReviewed": "2026-12-27T12:00:00.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Camali-an",
+  "psgcCode": "0701246012",
+  "municipality": "Ubay"
+}

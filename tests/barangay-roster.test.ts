@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+import { loadCivicContent } from '../src/data/loaders';
+
+describe('published Ubay barangay roster', () => {
+  it('publishes all 44 barangays with PSGC codes and one Punong Barangay each', async () => {
+    const content = await loadCivicContent();
+    const barangays = content.barangays.filter(
+      barangay => barangay.status === 'published'
+    );
+    const captains = content.officials.filter(
+      official => official.barangayId !== null
+    );
+    const barangayIds = new Set(barangays.map(barangay => barangay.id));
+
+    expect(barangays).toHaveLength(44);
+    expect(captains).toHaveLength(44);
+    expect(new Set(captains.map(captain => captain.barangayId)).size).toBe(44);
+
+    for (const barangay of barangays) {
+      expect(barangay).toMatchObject({
+        status: 'published',
+        verification: 'official',
+        sourceIds: ['psa-psgc-ubay-barangays'],
+        reviewedBy: 'yenprof',
+        reviewEveryDays: 180,
+        municipality: 'Ubay',
+      });
+      expect(barangay.psgcCode).toMatch(/^0701246\d{3}$/);
+      expect(barangay.lastReviewed).toMatch(/^2026-12-27T/);
+    }
+
+    for (const captain of captains) {
+      expect(barangayIds.has(captain.barangayId ?? '')).toBe(true);
+      expect(captain).toMatchObject({
+        status: 'published',
+        verification: 'official',
+        sourceIds: ['dilg-barangay-officials-directory'],
+        reviewedBy: 'yenprof',
+        reviewEveryDays: 180,
+        officeId: null,
+        position: 'Punong Barangay',
+        termStart: null,
+        termEnd: null,
+        termText: '2023 - 2028',
+        holdover: true,
+      });
+      expect(captain.lastReviewed).toMatch(/^2026-12-27T/);
+    }
+
+    expect(
+      captains.find(captain => captain.barangayId === 'bongbong')?.name
+    ).toBe('Amora, Franciso Boybanting');
+    expect(
+      captains.find(captain => captain.barangayId === 'juagdan')?.name
+    ).toBe('Sarabosing, Benjamen Jr. Boybanting');
+    expect(
+      captains.find(captain => captain.barangayId === 'casate')?.name
+    ).toBe('Bayotlang, Laureto Jr. Valmoria');
+
+    expect(captains.filter(captain => captain.phone !== null)).toHaveLength(11);
+    expect(
+      captains.find(captain => captain.barangayId === 'benliw')?.phone
+    ).toBe('0950 021 5433');
+    expect(
+      captains.find(captain => captain.barangayId === 'governor-boyles')?.phone
+    ).toBe('0946 369 8411');
+    expect(
+      captains.find(captain => captain.barangayId === 'achila')?.phone
+    ).toBeNull();
+    expect(
+      captains.some(
+        captain => captain.phone === '0' || captain.phone === 'N/A'
+      )
+    ).toBe(false);
+
+    const municipalOfficials = content.officials.filter(
+      official => official.barangayId === null
+    );
+    expect(municipalOfficials).toHaveLength(12);
+    expect(municipalOfficials.every(official => official.termText === null)).toBe(
+      true
+    );
+    expect(municipalOfficials.every(official => official.phone === null)).toBe(
+      true
+    );
+  });
+});

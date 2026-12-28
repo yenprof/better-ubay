@@ -1,0 +1,15 @@
+{
+  "id": "bood",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": [
+    "psa-psgc-ubay-barangays"
+  ],
+  "lastReviewed": "2026-12-27T12:00:00.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Bood",
+  "psgcCode": "0701246008",
+  "municipality": "Ubay"
+}

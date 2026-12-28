@@ -3,6 +3,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadPublishedOfficials } from '../src/data/loaders';
+import {
+  findPunongBarangay,
+  isMunicipalOfficial,
+  mapPunongBarangays,
+} from '../src/data/officials';
 
 const sharedOfficial = {
   status: 'published',
@@ -13,9 +18,12 @@ const sharedOfficial = {
   reviewEveryDays: 180,
   supersededBy: null,
   officeId: 'fake-office',
+  barangayId: null,
   position: 'Fake Position',
+  phone: null,
   termStart: '2025-07-01',
   termEnd: null,
+  termText: null,
   holdover: false,
 } as const;
 
@@ -131,6 +139,49 @@ describe('published officials', () => {
         termStart: null,
         termEnd: null,
       });
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it('loads barangay captains with barangayId and termText', async () => {
+    const root = await makeRoot();
+    try {
+      await writeFile(
+        join(root, 'content/officials/fake-captain.json'),
+        JSON.stringify({
+          ...sharedOfficial,
+          id: 'fake-captain',
+          name: 'Captain, Fake',
+          officeId: null,
+          barangayId: 'fake-barangay',
+          position: 'Punong Barangay',
+          phone: '0900 000 0001',
+          termStart: null,
+          termEnd: null,
+          termText: '2023 - 2028',
+          holdover: true,
+        })
+      );
+
+      const officials = await loadPublishedOfficials(root);
+      expect(officials).toHaveLength(1);
+      expect(officials[0]).toMatchObject({
+        id: 'fake-captain',
+        barangayId: 'fake-barangay',
+        termText: '2023 - 2028',
+        position: 'Punong Barangay',
+        phone: '0900 000 0001',
+        holdover: true,
+      });
+      expect(findPunongBarangay(officials, 'fake-barangay')?.id).toBe(
+        'fake-captain'
+      );
+      expect(findPunongBarangay(officials, 'other-barangay')).toBeNull();
+      expect(mapPunongBarangays(officials).get('fake-barangay')?.id).toBe(
+        'fake-captain'
+      );
+      expect(isMunicipalOfficial(officials[0])).toBe(false);
     } finally {
       await rm(root, { recursive: true, force: true });
     }

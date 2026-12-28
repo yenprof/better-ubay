@@ -1,0 +1,21 @@
+{
+  "id": "punong-barangay-celes-pilongo-pondavilla",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": [
+    "dilg-barangay-officials-directory"
+  ],
+  "lastReviewed": "2026-12-27T12:00:00.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Pondavilla, Celes Pilongo",
+  "officeId": null,
+  "barangayId": "governor-boyles",
+  "position": "Punong Barangay",
+  "phone": "0946 369 8411",
+  "termStart": null,
+  "termEnd": null,
+  "termText": "2023 - 2028",
+  "holdover": true
+}

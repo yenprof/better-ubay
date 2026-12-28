@@ -114,6 +114,10 @@ export async function loadCivicContent(root = process.cwd()) {
 
   const sourceIds = new Set(sources.map(source => source.id));
   const officeIds = new Set(offices.map(office => office.id));
+  const barangayIds = new Set(barangays.map(barangay => barangay.id));
+  const publishedBarangayIds = new Set(
+    barangays.filter(isPublishedRecord).map(barangay => barangay.id)
+  );
 
   for (const record of [
     ...services,
@@ -146,6 +150,23 @@ export async function loadCivicContent(root = process.cwd()) {
     if (!officeIds.has(official.officeId)) {
       throw new Error(
         `Unknown officeId "${official.officeId}" in official "${official.id}"`
+      );
+    }
+  }
+
+  for (const official of officials) {
+    if (official.barangayId === null) continue;
+    if (!barangayIds.has(official.barangayId)) {
+      throw new Error(
+        `Unknown barangayId "${official.barangayId}" in official "${official.id}"`
+      );
+    }
+    if (
+      isPublishedRecord(official) &&
+      !publishedBarangayIds.has(official.barangayId)
+    ) {
+      throw new Error(
+        `Unpublished barangayId "${official.barangayId}" in published official "${official.id}"`
       );
     }
   }

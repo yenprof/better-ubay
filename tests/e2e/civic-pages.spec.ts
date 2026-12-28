@@ -140,6 +140,9 @@ test('government route exposes safe empty offices and published officials', asyn
   await expect(page.locator('.official-list-item')).toHaveCount(9);
   await expect(page.locator('.official-list img')).toHaveCount(0);
   await expect(page.locator('.official-card')).toHaveCount(0);
+  await expect(
+    page.getByRole('heading', { name: 'Ruyeras, Gerald Bulabos' })
+  ).toHaveCount(0);
   const firstOfficialSource = await page
     .locator('.official-sources a')
     .first()
@@ -147,11 +150,80 @@ test('government route exposes safe empty offices and published officials', asyn
   expect(firstOfficialSource?.height).toBeGreaterThanOrEqual(44);
 });
 
-test('barangays route exposes a safe empty state', async ({ page }) => {
+test('barangays route lists 44 pressable disclosures with captain details', async ({
+  page,
+}) => {
   await page.goto('/barangays');
   await expect(
-    page.getByRole('heading', { name: 'No verified barangays yet' })
+    page.getByRole('heading', { name: 'Barangays of Ubay' })
   ).toBeVisible();
+  const cards = page.locator('details.barangay-card');
+  await expect(cards).toHaveCount(44);
+
+  const achila = cards.filter({
+    has: page.getByRole('heading', { name: 'Achila', exact: true }),
+  });
+  const summary = achila.locator('summary');
+  await expect(summary).toBeVisible();
+  await expect(summary).toContainText('PSGC 0701246001');
+  await expect(achila).not.toHaveAttribute('open');
+
+  await summary.click();
+  await expect(achila).toHaveAttribute('open');
+  await expect(achila.locator('.barangay-panel')).toBeVisible();
+  await expect(achila.locator('.barangay-panel')).toContainText(
+    'Ruyeras, Gerald Bulabos'
+  );
+  await expect(achila.locator('.barangay-panel')).toContainText('2023 - 2028');
+  await expect(achila.locator('.barangay-panel')).toContainText(
+    'Phone: Not yet verified'
+  );
+  await expect(
+    achila.getByRole('link', { name: 'View barangay details: Achila' })
+  ).toHaveAttribute('href', '/barangays/achila');
+  await expect(page.locator('.barangay-directory a[href^="tel:"]')).toHaveCount(
+    11
+  );
+
+  const benliw = cards.filter({
+    has: page.getByRole('heading', { name: 'Benliw', exact: true }),
+  });
+  await benliw.locator('summary').click();
+  await expect(
+    benliw.getByRole('link', { name: 'Phone: 0950 021 5433' })
+  ).toHaveAttribute('href', 'tel:09500215433');
+
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(achila).not.toHaveAttribute('open');
+
+  const directoryText = await page.locator('.barangay-directory').textContent();
+  expect(directoryText).not.toMatch(/\b(1ST|2ND|3RD)\b/);
+});
+
+test('barangay detail displays Punong Barangay, term, and sources', async ({
+  page,
+}) => {
+  await page.goto('/barangays/achila');
+  await expect(
+    page.getByRole('heading', { name: 'Achila', exact: true })
+  ).toBeVisible();
+  const details = page.locator('.barangay-details');
+  await expect(details).toContainText('0701246001');
+  await expect(details).toContainText('Ruyeras, Gerald Bulabos');
+  await expect(details).toContainText('2023 - 2028');
+  await expect(details).toContainText('Phone: Not yet verified');
+  const sources = page.locator('.service-detail-aside');
+  await expect(sources).toContainText('DILG Barangay Officials Directory');
+  await expect(sources).toContainText('PSGC');
+
+  await page.goto('/barangays/benliw');
+  const benliwDetails = page.locator('.barangay-details');
+  await expect(benliwDetails).toContainText('Vallecera, Jaylord Laguerta');
+  await expect(benliwDetails).toContainText('Phone: 0950 021 5433');
+  await expect(
+    benliwDetails.getByRole('link', { name: 'Phone: 0950 021 5433' })
+  ).toHaveAttribute('href', 'tel:09500215433');
 });
 
 test('unknown barangay detail fails safely', async ({ page }) => {

@@ -1,0 +1,21 @@
+{
+  "id": "punong-barangay-gemelina-golosina-carnice",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": [
+    "dilg-barangay-officials-directory"
+  ],
+  "lastReviewed": "2026-12-27T12:00:00.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Carnice, Gemelina Golosina",
+  "officeId": null,
+  "barangayId": "tuboran",
+  "position": "Punong Barangay",
+  "phone": "0965 160 0217",
+  "termStart": null,
+  "termEnd": null,
+  "termText": "2023 - 2028",
+  "holdover": true
+}

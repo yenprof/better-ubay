@@ -12,8 +12,11 @@
   "supersededBy": null,
   "name": "Revilla, Glaiza Mae Atuel",
   "officeId": null,
+  "barangayId": null,
   "position": "SB Member",
+  "phone": null,
   "termStart": "2025-06-30",
   "termEnd": "2028-06-30",
+  "termText": null,
   "holdover": false
 }

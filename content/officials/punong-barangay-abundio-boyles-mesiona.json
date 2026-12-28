@@ -1,0 +1,21 @@
+{
+  "id": "punong-barangay-abundio-boyles-mesiona",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": [
+    "dilg-barangay-officials-directory"
+  ],
+  "lastReviewed": "2026-12-27T12:00:00.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Mesiona, Abundio Boyles",
+  "officeId": null,
+  "barangayId": "katarungan",
+  "position": "Punong Barangay",
+  "phone": "0965 566 3992",
+  "termStart": null,
+  "termEnd": null,
+  "termText": "2023 - 2028",
+  "holdover": true
+}
