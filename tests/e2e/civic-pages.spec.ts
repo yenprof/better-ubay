@@ -124,10 +124,10 @@ test('government route exposes safe empty offices and published officials', asyn
     page.getByRole('heading', { name: 'No verified officials yet' })
   ).toHaveCount(0);
   await expect(
-    page.getByRole('heading', { name: 'Hon. Constantino, H., Reyes' })
+    page.getByRole('heading', { name: 'Hon. Constantino H. Reyes' })
   ).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'Hon. Kim Geronimo, B., Fuentes' })
+    page.getByRole('heading', { name: 'Hon. Kim Geronimo B. Fuentes' })
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Reyes, Violeta Diangco' })
@@ -138,15 +138,15 @@ test('government route exposes safe empty offices and published officials', asyn
     'Sangguniang Bayan Members',
   ]);
   await expect(page.locator('.official-list-entry h4')).toHaveText([
-    'Hon. Constantino, H., Reyes',
-    'Hon. Kim Geronimo, B., Fuentes',
-    'Hon. Galicano, E., Atup',
-    'Hon. Isidore, G., Besas',
-    'Hon. Daniel, R., Delima II',
-    'Hon. Vincent Maximillian, T., Entero',
-    'Hon. Facundo, D., Gavas Jr',
-    'Hon. Glaiza Mae, A., Revilla',
-    'Hon. Efren, S., Tanjay',
+    'Hon. Constantino H. Reyes',
+    'Hon. Kim Geronimo B. Fuentes',
+    'Hon. Galicano E. Atup',
+    'Hon. Isidore G. Besas',
+    'Hon. Daniel R. Delima II',
+    'Hon. Vincent Maximillian T. Entero',
+    'Hon. Facundo D. Gavas Jr',
+    'Hon. Glaiza Mae A. Revilla',
+    'Hon. Efren S. Tanjay',
   ]);
   await expect(
     page

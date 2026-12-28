@@ -34,7 +34,7 @@ export function formatPublicOfficialName(name: string): string {
   const suffixes = givenParts.filter(part => NAME_SUFFIXES.has(part));
   const nameParts = givenParts.filter(part => !NAME_SUFFIXES.has(part));
   if (nameParts.length < 2) {
-    return `Hon. ${givenParts.join(' ')}, ${surname}`;
+    return `Hon. ${givenParts.join(' ')} ${surname}`;
   }
 
   let middleStart = nameParts.length - 1;
@@ -48,10 +48,10 @@ export function formatPublicOfficialName(name: string): string {
   const middleInitial = (nameParts[middleStart] ?? '').charAt(0).toUpperCase();
   const suffix = suffixes.length > 0 ? ` ${suffixes.join(' ')}` : '';
   if (firstNames.length === 0 || !middleInitial) {
-    return `Hon. ${givenParts.join(' ')}, ${surname}`;
+    return `Hon. ${givenParts.join(' ')} ${surname}`;
   }
 
-  return `Hon. ${firstNames.join(' ')}, ${middleInitial}., ${surname}${suffix}`;
+  return `Hon. ${firstNames.join(' ')} ${middleInitial}. ${surname}${suffix}`;
 }
 
 export function isMunicipalOfficial(
