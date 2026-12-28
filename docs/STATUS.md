@@ -31,7 +31,7 @@ Audited 2026-12-28. Statuses are based on phase requirements, current code, test
 - `src/data/siteUrl.ts` has no hardcoded `betterubay.example`; test fixtures use `https://betterubay.is-local.org`, not a placeholder production domain.
 - MIT is declared in `LICENSE` and `package.json`, described in `README.md`, and shown by the conditional footer link in `src/components/Footer.tsx`.
 - Ten Ubay emergency agencies are published from the supplied Municipality of Ubay Facebook hotline post, reviewed by `yenprof` on 2026-12-28. National 911 and 8888 records still show human review pending.
-- Each local emergency card links to its supplied agency Facebook page alongside the Municipality hotline references. The trust notice links to the Municipality of Ubay's Official Facebook Page and keeps the community-run, unofficial status explicit.
+- Each local emergency card links only to its supplied agency Facebook page. The trust notice links to the Municipality of Ubay's Official Facebook Page and keeps the community-run, unofficial status explicit.
 - National 911/8888 still need secondary human review; the newer Cebuano trust-notice wording still needs human approval and updated review metadata.
 - `vercel.json` sets the build command, output directory, and SPA fallback rewrite.
 

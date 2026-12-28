@@ -125,10 +125,12 @@ describe('emergency contacts', () => {
     expect(Object.keys(expectedPages)).toHaveLength(10);
     for (const [id, url] of Object.entries(expectedPages)) {
       const contact = localEntries.find(entry => entry.id === id);
-      expect(contact?.sources).toContainEqual({
-        label: 'Official Agency Facebook Page',
-        url,
-      });
+      expect(contact?.sources).toEqual([
+        {
+          label: 'Official Facebook page',
+          url,
+        },
+      ]);
     }
   });
 

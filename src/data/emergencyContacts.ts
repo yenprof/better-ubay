@@ -107,24 +107,14 @@ export function selectEmergencyContactEntries(
       available24Hours: contact.available24Hours,
       national: false,
       humanReviewPending: false,
-      sources: contact.sourceIds.includes('ubay-emergency-hotline-directory-2026')
+      sources:
+        contact.sourceIds.includes('ubay-emergency-hotline-directory-2026') &&
+        agencyFacebookPageById[contact.id]
         ? [
             {
-              label: 'Official Facebook Page',
-              url: 'https://www.facebook.com/municipalityofubay/',
+              label: 'Official Facebook page',
+              url: agencyFacebookPageById[contact.id],
             },
-            {
-              label: 'Emergency Hotline Reference Post',
-              url: 'https://www.facebook.com/municipalityofubay/posts/pfbid02oKhUpvZD9sYGvbo3tVCjtBvg2Vgcz6LqguRKLs3SZGKxm2QuJ3UacbzJohJkGyanl?rdid=mXGdLUALJm0iBYZY#',
-            },
-            ...(agencyFacebookPageById[contact.id]
-              ? [
-                  {
-                    label: 'Official Agency Facebook Page',
-                    url: agencyFacebookPageById[contact.id],
-                  },
-                ]
-              : []),
           ]
         : [],
     }))

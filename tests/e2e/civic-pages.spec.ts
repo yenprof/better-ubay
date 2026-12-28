@@ -276,14 +276,27 @@ test('emergency route exposes national and human-reviewed local numbers', async 
   await expect(page.getByRole('link', { name: 'Call 0935 454 9264' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'PNP Ubay Police Station' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Fire Station Ubay' })).toBeVisible();
+  const emergencyCards = page.locator('.emergency-contact-card');
   await expect(
-    page.getByRole('link', { name: 'Official Facebook Page' }).first()
-  ).toHaveAttribute('href', 'https://www.facebook.com/municipalityofubay/');
+    emergencyCards.getByRole('link', { name: 'Official Facebook page' })
+  ).toHaveCount(10);
+  await expect(
+    emergencyCards.getByRole('link', { name: 'Official Agency Facebook Page' })
+  ).toHaveCount(0);
+  await expect(
+    emergencyCards.getByRole('link', { name: 'Emergency Hotline Reference Post' })
+  ).toHaveCount(0);
+  await expect(
+    emergencyCards.getByRole('link', {
+      name: 'Official Facebook Page',
+      exact: true,
+    })
+  ).toHaveCount(0);
   const mdrrmoCard = page
     .locator('.emergency-contact-card')
     .filter({ has: page.getByRole('heading', { name: 'MDRRMO Ubay' }) });
   const mdrrmoFacebookPage = mdrrmoCard.getByRole('link', {
-    name: 'Official Agency Facebook Page',
+    name: 'Official Facebook page',
   });
   await expect(mdrrmoFacebookPage).toHaveAttribute(
     'href',
@@ -291,9 +304,6 @@ test('emergency route exposes national and human-reviewed local numbers', async 
   );
   await expect(mdrrmoFacebookPage).toHaveAttribute('target', '_blank');
   await expect(mdrrmoFacebookPage).toHaveAttribute('rel', 'noreferrer');
-  await expect(
-    page.getByRole('link', { name: 'Emergency Hotline Reference Post' }).first()
-  ).toHaveAttribute('href', 'https://www.facebook.com/municipalityofubay/posts/pfbid02oKhUpvZD9sYGvbo3tVCjtBvg2Vgcz6LqguRKLs3SZGKxm2QuJ3UacbzJohJkGyanl?rdid=mXGdLUALJm0iBYZY#');
   await expect(
     page.getByText('Local contacts under verification')
   ).toHaveCount(0);
