@@ -132,6 +132,19 @@ test('government route exposes safe empty offices and published officials', asyn
   await expect(
     page.getByRole('heading', { name: 'Reyes, Violeta Diangco' })
   ).toHaveCount(0);
+  await expect(page.locator('.official-position-group > h3')).toHaveText([
+    'Mayor',
+    'Vice Mayor',
+    'SB Member',
+  ]);
+  await expect(page.locator('.official-list-item')).toHaveCount(9);
+  await expect(page.locator('.official-list img')).toHaveCount(0);
+  await expect(page.locator('.official-card')).toHaveCount(0);
+  const firstOfficialSource = await page
+    .locator('.official-sources a')
+    .first()
+    .boundingBox();
+  expect(firstOfficialSource?.height).toBeGreaterThanOrEqual(44);
 });
 
 test('barangays route exposes a safe empty state', async ({ page }) => {

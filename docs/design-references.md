@@ -256,3 +256,90 @@ code, images, or branding were copied.
   it quickly, especially on a small screen.
 - Rejected: Booking flows, government transactions, and India-specific
   content.
+
+## Officials roster layout — 2026-12-28
+
+The two municipal examples were inspected in the browser; the notes below
+record information hierarchy only. No names, images, wording, code, or styles
+were reused.
+
+### Better San Fernando — officials
+
+- URL: https://bettersanfernando.pages.dev/government/officials
+- Observed: The page separates city leadership from councilors; official cards
+  show a role, name, portrait, and outbound profile link. Its separate
+  election-history table is organized by year, mayor, and vice mayor, with
+  source links.
+- Principle: Make current roles easy to scan and keep sourced history in a
+  separate year-based table.
+- Why it suits Ubay: Published Ubay records include Mayor, Vice Mayor, and SB
+  Member positions that can be grouped without inventing role data. The
+  separate history pattern may suit Ubay after its historical list is supplied
+  and verified.
+- Rejected: Profile cards, portraits, and profile links for now. Do not copy
+  San Fernando's names or party labels; no Ubay historical entries are added
+  until the user supplies a source-backed list.
+
+### Better Las Piñas — government
+
+- URL: https://betterlaspinas.org/government
+- Observed: Content is grouped under Executive Branch and Legislative Branch,
+  with role and name visible for each person. The legislative section uses a
+  compact grid and lists committees when available.
+- Principle: Separate executive and legislative roles while keeping the
+  person’s name and role together.
+- Why it suits Ubay: The existing positions distinguish Mayor, Vice Mayor,
+  and SB Member, allowing a text-only roster grouped by verified position.
+- Rejected: Profile cards, images, committee claims, office contacts, and
+  Las Piñas-specific facts; none are part of the Ubay official records.
+
+### GOV.UK — departments and public bodies
+
+- URL: https://www.gov.uk/government/organisations
+- Observed: Departments organize related bodies beneath clear text headings.
+- Principle: Use headings to make a long directory navigable instead of
+  repeating a single undifferentiated grid.
+- Why it suits Ubay: Position groups help residents scan nine published
+  officials without adding decorative imagery.
+- Rejected: UK-specific department taxonomy, wording, and ordering.
+
+### USA.gov — agency index (considered, not selected)
+
+- URL: https://www.usa.gov/agency-index
+- Observed: The index organizes federal agencies alphabetically and points to
+  contact details.
+- Principle: Alphabetical navigation works when users know an agency name.
+- Why it does not suit this roster: Ubay's officials are a small set with
+  verified positions, so position grouping is more useful than A–Z navigation.
+- Rejected: Federal agencies, A–Z navigation, and U.S.-specific content.
+
+### National Museum of the Philippines — editorial reference
+
+- URL: https://www.nationalmuseum.gov.ph/
+- Observed: Collections/exhibitions and News & Events have distinct sections.
+- Principle: Keep editorial or historical material separate from current
+  directory entries.
+- Why it suits Ubay: Any future historical officials content should not be
+  mixed into the current roster.
+- Rejected: Exhibition banners, image-led editorial treatments, and museum
+  content.
+
+### U.S. Web Design System — responsive layout grid
+
+- URL: https://designsystem.digital.gov/utilities/layout-grid/
+- Observed: The guidance describes mobile-first columns that stack at narrow
+  widths and divide into columns at larger breakpoints.
+- Principle: Keep roster rows readable on a phone, then use available width
+  for aligned details on desktop.
+- Why it suits Ubay: The official list must remain readable at 360 px and
+  should not become a dense grid of miniature cards.
+- Rejected: USWDS classes, Sass, grid-specific code, and visual styling.
+
+### Combined direction
+
+Group the published roster by its existing position values, put names and
+verification/term/source details in text-only list rows, and keep mobile rows
+stacked. Preserve the current `/government` route, office links, empty-state
+behavior, source links, and review metadata. Do not add portraits, profile
+links, or committee assignments. Keep a historical mayor/vice-mayor lineup
+separate and defer its content until the user supplies source-backed records.

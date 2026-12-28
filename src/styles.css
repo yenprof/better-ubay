@@ -1314,31 +1314,46 @@ main {
   margin-top: 0;
 }
 
-.official-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+.official-roster {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
 }
 
-.official-card {
-  padding: 24px;
-  border: 1px solid var(--rule);
-  background: #fff;
-}
-
-.official-card h3 {
+.official-position-group > h3 {
   margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--rule);
   color: var(--navy-deep);
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 24px;
   line-height: 1.1;
 }
 
-.official-position {
-  margin: 6px 0 18px;
-  color: var(--blue);
-  font-size: 13px;
-  font-weight: 800;
+.official-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.official-list-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.official-list-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 12px 32px;
+}
+
+.official-list-entry h4 {
+  margin: 0;
+  color: var(--navy-deep);
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.35;
 }
 
 .official-details {
@@ -1375,6 +1390,13 @@ main {
   display: block;
   color: var(--muted);
   font-weight: 400;
+}
+
+.official-sources a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  overflow-wrap: anywhere;
 }
 
 .directory-empty p {
@@ -2234,7 +2256,7 @@ main {
     gap: 4px;
   }
 
-  .official-grid {
+  .official-list-entry {
     grid-template-columns: 1fr;
   }
 
