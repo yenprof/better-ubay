@@ -1,0 +1,16 @@
+{
+  "id": "mdrrmo-ubay",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": ["ubay-emergency-hotline-directory-2026"],
+  "lastReviewed": "2026-12-28T12:44:07.487Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "MDRRMO Ubay",
+  "phone": "0985 205 0852",
+  "phones": ["0985 205 0852", "0919 075 6981"],
+  "scope": "Ubay Search and Rescue Team (USART)",
+  "available24Hours": null,
+  "secondaryReviewRequired": true
+}

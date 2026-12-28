@@ -1,0 +1,16 @@
+{
+  "id": "fire-station-ubay",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": ["ubay-emergency-hotline-directory-2026"],
+  "lastReviewed": "2026-12-28T12:44:07.487Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Fire Station Ubay",
+  "phone": "0907 290 2929",
+  "phones": ["0907 290 2929", "0938 949 3441"],
+  "scope": "Fire and rescue assistance",
+  "available24Hours": null,
+  "secondaryReviewRequired": true
+}

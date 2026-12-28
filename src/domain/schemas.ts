@@ -129,8 +129,9 @@ export const publicDocumentSchema = publishedRecordSchema
 export const emergencyContactSchema = publishedRecordSchema.extend({
   name: z.string().min(1),
   phone: z.string().min(1),
+  phones: z.array(z.string().min(1)).optional(),
   scope: z.string().min(1),
-  available24Hours: z.boolean(),
+  available24Hours: z.boolean().nullable(),
   secondaryReviewRequired: z.literal(true),
 });
 

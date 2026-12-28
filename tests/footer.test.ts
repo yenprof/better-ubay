@@ -27,13 +27,13 @@ describe('Footer', () => {
     expect(html).toContain(`href="${siteConfig.repoUrl}"`);
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noreferrer"');
-    expect(html).toContain('Open source (CC0) on GitHub');
+    expect(html).toContain('Open source (MIT) on GitHub');
   });
 
   it('hides the repository link when the repo URL is unset', () => {
     const html = renderFooter(null);
 
-    expect(html).not.toContain('Open source (CC0) on GitHub');
+    expect(html).not.toContain('Open source (MIT) on GitHub');
     expect(html).not.toContain('github.com');
     expect(html).toContain('Cost to the people of Ubay: ₱0');
   });
@@ -41,7 +41,7 @@ describe('Footer', () => {
   it('hides the repository link when the repo URL is blank', () => {
     const html = renderFooter('   ');
 
-    expect(html).not.toContain('Open source (CC0) on GitHub');
+    expect(html).not.toContain('Open source (MIT) on GitHub');
     expect(html).toContain('Cost to the people of Ubay: ₱0');
   });
 

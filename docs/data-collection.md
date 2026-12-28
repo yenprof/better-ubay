@@ -18,7 +18,7 @@ Missing or unverified civic facts. Add a source, then have a human review before
 
 ## Ubay emergency contacts
 
-- The user supplied candidate numbers for local offices. Keep local contacts as "Not yet verified" on the site until each number has an independent human review; candidate numbers are not copied into published content.
+- Published Ubay local contacts for MDRRMO, TaRSIER 117, PNP, Coast Guard, Fire Station, BOHECO II, UWASCO, PPA, RHU I, and RHU II are sourced from the supplied Municipality of Ubay emergency hotline directory and human-reviewed by `yenprof` on 2026-12-28. Continue to re-review them every 180 days.
 - The [Municipality of Ubay emergency hotline post](https://www.facebook.com/municipalityofubay/posts/emergency-hotline-lgu-ubayin-times-of-emergency-help-is-just-one-call-awaykeep-t/1259382829555497/) has a hotline graphic covering MDRRMO, TaRSIER 117, PNP, Coast Guard, BFP, BOHECO II, UWASCO, PPA, and both RHUs. The graphic conflicts with the user-supplied PNP number; confirm with the current PNP source before publishing any police contact.
 - A user-provided hotline image lists UWASCO at 0917 118 6347 and PPA Ubay at 0935 454 9264. Its publication date and original source URL are unknown; keep these as review candidates only until confirmed with the offices.
 - The [Ubay MDRRM Office Facebook page](https://www.facebook.com/mdrrmoubay/) is an agency source, but exact current numbers and advisory dates still need human confirmation. Its [older Weebly contact page](https://mdrrmoubay.weebly.com/contact.html) lists different numbers; do not assume they are superseded without checking the newer official advisories.

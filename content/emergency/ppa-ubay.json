@@ -1,0 +1,15 @@
+{
+  "id": "ppa-ubay",
+  "status": "published",
+  "verification": "official",
+  "sourceIds": ["ubay-emergency-hotline-directory-2026"],
+  "lastReviewed": "2026-12-28T12:44:07.487Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "PPA Ubay",
+  "phone": "0935 454 9264",
+  "scope": "Philippine Ports Authority",
+  "available24Hours": null,
+  "secondaryReviewRequired": true
+}

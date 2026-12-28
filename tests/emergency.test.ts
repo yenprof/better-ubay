@@ -97,6 +97,8 @@ describe('emergency contacts', () => {
       '911',
       '8888',
     ]);
+    expect(entries.some(entry => entry.id === 'pnp-ubay')).toBe(true);
+    expect(entries.some(entry => entry.id === 'fire-station-ubay')).toBe(true);
   });
 
   it('loads only verified published emergency contacts from content', async () => {

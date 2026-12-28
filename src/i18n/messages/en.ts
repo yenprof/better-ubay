@@ -59,7 +59,7 @@ export const enMessages = {
     accessibility: 'Accessibility',
     disclaimer: 'Community-run, unofficial site. Not a government website.',
     cost: 'Cost to the people of Ubay: ₱0',
-    repoLink: 'Open source (CC0) on GitHub',
+    repoLink: 'Open source (MIT) on GitHub',
   },
   notice: {
     ariaLabel: 'Portal status',
@@ -497,7 +497,7 @@ export const enMessages = {
     logoMapLead:
       'Map boundary: NAMRIA and Philippine Statistics Authority (PSA), CC BY-IGO 3.0, via ',
     logoMapTail:
-      ' (MIT). Simplified and restyled for Better Ubay. This map portion is not covered by CC0.',
+      ' (MIT). Simplified and restyled for Better Ubay. This map portion is not covered by the Better Ubay MIT license.',
     externalServicesTitle: 'External services',
     externalServicesBody:
       'Map imagery is provided by OpenStreetMap. Weather information is provided by Open-Meteo and is not an official disaster warning.',
