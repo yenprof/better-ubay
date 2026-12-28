@@ -7,7 +7,7 @@ import {
 } from '../../data/browserLoaders';
 import type { Office, Service, Source } from '../../domain/schemas';
 import { dateLocale } from '../../i18n/locale';
-import { buildPageMeta } from '../../i18n/seo';
+import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
 interface ServiceDetailData {
@@ -18,9 +18,19 @@ interface ServiceDetailData {
 
 export function meta({
   location,
+  params,
 }: {
   location: { pathname: string };
+  params?: { slug?: string };
 }) {
+  const service = params?.slug ? loadPublishedServiceById(params.slug) : null;
+  if (service) {
+    return buildRecordMeta(
+      location.pathname,
+      service.title,
+      `${service.title} (${service.category}) in Ubay, Bohol.`
+    );
+  }
   return buildPageMeta(location.pathname, 'serviceDetail');
 }
 

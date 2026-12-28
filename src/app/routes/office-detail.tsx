@@ -7,14 +7,24 @@ import {
 } from '../../data/browserLoaders';
 import type { Office, Source } from '../../domain/schemas';
 import { dateLocale, formatMessage } from '../../i18n/locale';
-import { buildPageMeta } from '../../i18n/seo';
+import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
 export function meta({
   location,
+  params,
 }: {
   location: { pathname: string };
+  params?: { slug?: string };
 }) {
+  const office = params?.slug ? loadPublishedOfficeById(params.slug) : null;
+  if (office) {
+    return buildRecordMeta(
+      location.pathname,
+      office.name,
+      `Contact details and sources for ${office.name} in Ubay, Bohol.`
+    );
+  }
   return buildPageMeta(location.pathname, 'officeDetail');
 }
 

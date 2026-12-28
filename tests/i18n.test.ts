@@ -8,7 +8,11 @@ import {
   switchLocalePath,
 } from '../src/i18n/locale';
 import { getMessages } from '../src/i18n/messages';
-import { buildNotFoundMeta, buildPageMeta } from '../src/i18n/seo';
+import {
+  buildNotFoundMeta,
+  buildPageMeta,
+  buildRecordMeta,
+} from '../src/i18n/seo';
 
 describe('locale helpers', () => {
   it('detects Cebuano routes only under /ceb', () => {
@@ -149,6 +153,39 @@ describe('localized metadata', () => {
       rel: 'alternate',
       hrefLang: 'x-default',
       href: `${siteUrl}/not-a-real-page`,
+    });
+  });
+
+  it('builds unique record metadata with paired hreflang alternates', () => {
+    const meta = buildRecordMeta(
+      '/ceb/barangays/fake-barangay',
+      'Fake Barangay',
+      'Fake test description.',
+      siteUrl
+    );
+
+    expect(meta).toContainEqual({ title: 'Fake Barangay | Better Ubay' });
+    expect(meta).toContainEqual({
+      name: 'description',
+      content: 'Fake test description.',
+    });
+    expect(meta).toContainEqual({
+      tagName: 'link',
+      rel: 'alternate',
+      hrefLang: 'en',
+      href: `${siteUrl}/barangays/fake-barangay`,
+    });
+    expect(meta).toContainEqual({
+      tagName: 'link',
+      rel: 'alternate',
+      hrefLang: 'ceb',
+      href: `${siteUrl}/ceb/barangays/fake-barangay`,
+    });
+    expect(meta).toContainEqual({
+      tagName: 'link',
+      rel: 'alternate',
+      hrefLang: 'x-default',
+      href: `${siteUrl}/barangays/fake-barangay`,
     });
   });
 });

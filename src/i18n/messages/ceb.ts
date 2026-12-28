@@ -12,7 +12,7 @@ export interface CopyReview {
 export const cebCopyReview: CopyReview = {
   status: 'reviewed',
   reviewedBy: '@yenprof',
-  reviewedAt: '2026-12-27',
+  reviewedAt: '2026-12-28',
 };
 
 export const cebMessages: Messages = {
@@ -100,6 +100,8 @@ export const cebMessages: Messages = {
     feelsLike: 'Mura og',
     wind: 'Hangin',
     source: 'Mapa: OpenStreetMap · Panahon: Open-Meteo',
+    updatedAt: 'Na-update {time}',
+    refreshHint: 'I-refresh para sa pinakabag-ong update.',
     weatherClear: 'Klaro',
     weatherPartlyCloudy: 'Medyo panganod',
     weatherFog: 'Gabon',

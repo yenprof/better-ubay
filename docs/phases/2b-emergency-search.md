@@ -4,7 +4,7 @@ Read: EmergencyStrip, Header, ref/data-model.md, ref/quality.md, docs/editorial-
 
 ## Tasks (one per session)
 1. /emergency: verified entries plus 911 and 8888, tap-to-call, verification dates.
-2. Drive the strip from the same data; static on small screens.
+2. Drive the strip from the same data; animate smoothly on desktop and mobile while respecting `prefers-reduced-motion: reduce`.
 3. Pagefind search at /search, linked from Find help.
 
 ## Out of scope

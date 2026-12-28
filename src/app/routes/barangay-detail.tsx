@@ -6,14 +6,26 @@ import {
 } from '../../data/browserLoaders';
 import type { Source } from '../../domain/schemas';
 import { dateLocale, formatMessage } from '../../i18n/locale';
-import { buildPageMeta } from '../../i18n/seo';
+import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
 export function meta({
   location,
+  params,
 }: {
   location: { pathname: string };
+  params?: { slug?: string };
 }) {
+  const barangay = params?.slug
+    ? loadPublishedBarangayById(params.slug)
+    : null;
+  if (barangay) {
+    return buildRecordMeta(
+      location.pathname,
+      barangay.name,
+      `Verified details and PSGC code ${barangay.psgcCode} for ${barangay.name}, ${barangay.municipality}.`
+    );
+  }
   return buildPageMeta(location.pathname, 'barangayDetail');
 }
 

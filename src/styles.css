@@ -31,7 +31,7 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 0;
   background: var(--canvas);
 }
 
@@ -203,27 +203,85 @@ main {
 }
 
 .header-actions .language-switcher {
-  gap: 8px;
+  position: relative;
   padding-left: 12px;
   border-left: 1px solid var(--rule);
 }
 
-.header-actions .language-switcher a {
+.language-trigger {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
   gap: 5px;
-  padding: 8px 0;
-  color: #3f4e62;
-  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  padding: 6px 8px;
+  color: var(--navy);
+  cursor: pointer;
   font-size: 12px;
   font-weight: 700;
 }
 
-.header-actions .language-switcher a[aria-current='page'] {
+.language-trigger:hover,
+.language-trigger:focus-visible {
+  background: var(--canvas);
+  border-color: var(--rule);
+}
+
+.language-trigger:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.language-trigger svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.language-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 1200;
+  min-width: 128px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 8px 20px rgb(9 38 79 / 12%);
+}
+
+.language-menu[hidden] {
+  display: none;
+}
+
+.language-menu a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  border-radius: 5px;
+  padding: 8px 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.language-menu a:hover,
+.language-menu a:focus-visible {
+  background: var(--canvas);
   color: var(--navy);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+}
+
+.language-menu a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
 }
 
 .language-switcher-draft {
@@ -718,6 +776,13 @@ main {
   margin: 50px 0;
   color: var(--muted);
   line-height: 1.6;
+}
+
+.weather-updated {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
 }
 
 .source-line {
@@ -2123,7 +2188,6 @@ main {
   }
 
   .header-actions .language-switcher {
-    gap: 6px;
     padding-left: 8px;
   }
 
@@ -2271,13 +2335,12 @@ main {
   }
 
   .header-actions .language-switcher {
-    gap: 4px;
     padding-left: 0;
     border-left: 0;
   }
 
-  .header-actions .language-switcher a {
-    min-height: 44px;
+  .language-trigger {
+    padding: 6px;
     font-size: 11px;
   }
 

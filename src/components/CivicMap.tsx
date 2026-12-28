@@ -7,15 +7,32 @@ import {
   TileLayer,
 } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import { formatMessage } from '../i18n/locale';
 import { useI18n } from '../i18n/useI18n';
 
 const UBAY: [number, number] = [10.0566, 124.4707];
+const WEATHER_TIMEOUT_MS = 10_000;
+const STALE_AFTER_MS = 60 * 60 * 1000;
 
 interface Weather {
   temperature: number;
   apparent: number;
   wind: number;
   code: number;
+  time: string | null;
+  isStale: boolean;
+}
+
+function parseManilaTimestamp(value: string | null): number | null {
+  if (!value) return null;
+  const hasOffset = /[zZ]|[+-]\d{2}:\d{2}$/.test(value);
+  const parsed = Date.parse(hasOffset ? value : `${value}+08:00`);
+  return Number.isNaN(parsed) ? null : parsed;
+}
+
+function formatWeatherTime(value: string): string {
+  const timeMatch = /T(\d{2}:\d{2})/.exec(value);
+  return timeMatch ? `${timeMatch[1]} PHT` : value;
 }
 
 export default function CivicMap() {
@@ -34,7 +51,13 @@ export default function CivicMap() {
   }
 
   useEffect(() => {
+    let cancelled = false;
     const controller = new AbortController();
+    const timeoutId = window.setTimeout(
+      () => controller.abort(),
+      WEATHER_TIMEOUT_MS
+    );
+
     fetch(
       'https://api.open-meteo.com/v1/forecast?latitude=10.0566&longitude=124.4707&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=Asia%2FManila',
       { signal: controller.signal }
@@ -43,18 +66,37 @@ export default function CivicMap() {
         if (!response.ok) throw new Error('Weather unavailable');
         return response.json();
       })
-      .then(data =>
+      .then(data => {
+        if (cancelled) return;
+        const time =
+          typeof data?.current?.time === 'string' ? data.current.time : null;
+        const parsedMs = parseManilaTimestamp(time);
+        const isStale =
+          parsedMs === null ? true : Date.now() - parsedMs > STALE_AFTER_MS;
+
         setWeather({
           temperature: data.current.temperature_2m,
           apparent: data.current.apparent_temperature,
           wind: data.current.wind_speed_10m,
           code: data.current.weather_code,
-        })
-      )
-      .catch(error => {
-        if (error instanceof Error && error.name !== 'AbortError') setFailed(true);
+          time,
+          isStale,
+        });
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setFailed(true);
+        }
+      })
+      .finally(() => {
+        window.clearTimeout(timeoutId);
       });
-    return () => controller.abort();
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeoutId);
+      controller.abort();
+    };
   }, []);
 
   return (
@@ -120,6 +162,16 @@ export default function CivicMap() {
                   <strong>{Math.round(weather.wind)} km/h</strong>
                 </div>
               </div>
+              {(weather.time || weather.isStale) && (
+                <p className="weather-updated">
+                  {weather.time &&
+                    formatMessage(messages.map.updatedAt, {
+                      time: formatWeatherTime(weather.time),
+                    })}
+                  {weather.time && weather.isStale ? ' · ' : ''}
+                  {weather.isStale ? messages.map.refreshHint : null}
+                </p>
+              )}
             </>
           ) : (
             <p className="weather-state">{messages.map.loadingWeather}</p>

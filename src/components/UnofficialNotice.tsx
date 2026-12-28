@@ -1,4 +1,5 @@
 import { ExternalLink, Info } from 'lucide-react';
+import { siteConfig } from '../data/siteConfig';
 import { useI18n } from '../i18n/useI18n';
 
 export default function UnofficialNotice() {
@@ -14,7 +15,7 @@ export default function UnofficialNotice() {
         </p>
         <a
           className="unofficial-notice-link"
-          href="https://www.facebook.com/municipalityofubay/"
+          href={siteConfig.officialFacebookUrl}
           target="_blank"
           rel="noreferrer"
         >

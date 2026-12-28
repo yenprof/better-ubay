@@ -40,7 +40,8 @@ export function Layout({ children }: { children: ReactNode }) {
 export default function App() {
   const { locale, messages } = useI18n();
   const location = useLocation();
-  const isHome = location.pathname === '/' || location.pathname === '/ceb';
+  const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
+  const isHome = normalizedPath === '/' || normalizedPath === '/ceb';
 
   useEffect(() => {
     document.documentElement.lang = locale;

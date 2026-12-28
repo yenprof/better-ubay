@@ -81,6 +81,8 @@ export const enMessages = {
     feelsLike: 'Feels like',
     wind: 'Wind',
     source: 'Map: OpenStreetMap · Weather: Open-Meteo',
+    updatedAt: 'Updated {time}',
+    refreshHint: 'Refresh for latest updates.',
     weatherClear: 'Clear',
     weatherPartlyCloudy: 'Partly cloudy',
     weatherFog: 'Fog',

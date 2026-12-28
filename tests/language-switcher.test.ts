@@ -17,10 +17,12 @@ function render(element: React.ReactElement, pathname = '/about') {
 }
 
 describe('LanguageSwitcher', () => {
-  it('shows the language switcher after human review', () => {
+  it('shows the language dropdown after human review', () => {
     const html = render(createElement(LanguageSwitcher));
 
     expect(html).toContain('class="language-switcher"');
+    expect(html).toContain('class="language-trigger"');
+    expect(html).toContain('aria-expanded="false"');
     expect(html).not.toContain('Draft - not reviewed');
   });
 
@@ -33,18 +35,17 @@ describe('LanguageSwitcher', () => {
     expect(html).toContain('Draft - not reviewed');
   });
 
-  it('links between equivalent pages and preserves query strings and hashes', () => {
+  it('shows the current language and offers the alternate language link preserving query and hash', () => {
     const english = render(
       createElement(LanguageSwitcherLinks),
       '/about?tab=1#main'
     );
 
     expect(english).toContain('aria-label="Language"');
-    expect(english).toContain('href="/about?tab=1#main"');
+    expect(english).toContain('<span lang="en">English</span>');
     expect(english).toContain('href="/ceb/about?tab=1#main"');
-    expect(english).toContain('hrefLang="en"');
     expect(english).toContain('hrefLang="ceb"');
-    expect(english).toContain('aria-current="page"');
+    expect(english).toContain('hidden=""');
 
     const cebuano = render(
       createElement(LanguageSwitcherLinks),
@@ -52,7 +53,8 @@ describe('LanguageSwitcher', () => {
     );
 
     expect(cebuano).toContain('aria-label="Pinulongan"');
+    expect(cebuano).toContain('<span lang="ceb">Cebuano</span>');
     expect(cebuano).toContain('href="/about?tab=1#main"');
-    expect(cebuano).toContain('href="/ceb/about?tab=1#main"');
+    expect(cebuano).toContain('hrefLang="en"');
   });
 });

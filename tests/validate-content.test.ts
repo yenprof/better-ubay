@@ -72,6 +72,11 @@ function fakePublicDocument(overrides: Record<string, unknown> = {}) {
 }
 
 describe('content validation', () => {
+  it('validates the repository content directory', async () => {
+    const content = await loadCivicContent(process.cwd());
+    expect(content.emergency.length).toBeGreaterThanOrEqual(0);
+  });
+
   it('accepts an empty content repository', async () => {
     const root = await makeRoot();
     await expect(loadCivicContent(root)).resolves.toMatchObject({

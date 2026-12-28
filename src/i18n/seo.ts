@@ -57,6 +57,19 @@ export function buildPageMeta(
   ];
 }
 
+export function buildRecordMeta(
+  pathname: string,
+  title: string,
+  description: string,
+  siteUrl = getPublicSiteUrl()
+): MetaDescriptor[] {
+  return [
+    { title: `${title} | Better Ubay` },
+    { name: 'description', content: description },
+    ...alternateLinks(pathname, siteUrl),
+  ];
+}
+
 export function buildNotFoundMeta(
   pathname: string,
   siteUrl = getPublicSiteUrl()

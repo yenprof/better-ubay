@@ -3,7 +3,7 @@
 - No source, no publish. Workflow: collect, record source, draft, human
   review, publish, re-review, archive.
 - Emergency numbers and fees need a second reviewer.
-- Review every: emergency contacts 90 days; services 180 days; officials after
+- Review every: emergency contacts 180 days; services 180 days; officials after
   any election, appointment or vacancy; notices by expiry date.
 - Overdue records show a warning. Unverified emergency numbers are never
   published. Show 911 first.

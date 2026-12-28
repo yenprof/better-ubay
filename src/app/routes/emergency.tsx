@@ -1,3 +1,4 @@
+import { Phone } from 'lucide-react';
 import { Link } from '../../components/RouteTransition';
 import { loadEmergencyContactEntries } from '../../data/browserLoaders';
 import EmergencyContactReviewPreview from '../../components/EmergencyContactReviewPreview';
@@ -46,7 +47,15 @@ export default function EmergencyRoute() {
         {contacts.map(contact => (
           <section className="emergency-contact-card" key={contact.id}>
             {contact.national ? (
-              <span className="emergency-national-icon" aria-hidden="true">911</span>
+              contact.phone === '911' ? (
+                <span className="emergency-national-icon" aria-hidden="true">
+                  911
+                </span>
+              ) : (
+                <span className="emergency-national-icon" aria-hidden="true">
+                  <Phone size={28} strokeWidth={2.2} />
+                </span>
+              )
             ) : (
               <img
                 className="emergency-agency-icon"

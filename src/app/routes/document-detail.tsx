@@ -8,14 +8,26 @@ import {
 } from '../../data/browserLoaders';
 import type { Source } from '../../domain/schemas';
 import { dateLocale, formatMessage } from '../../i18n/locale';
-import { buildPageMeta } from '../../i18n/seo';
+import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
 export function meta({
   location,
+  params,
 }: {
   location: { pathname: string };
+  params?: { slug?: string };
 }) {
+  const document = params?.slug
+    ? loadPublishedDocumentById(params.slug)
+    : null;
+  if (document) {
+    return buildRecordMeta(
+      location.pathname,
+      document.title,
+      `${document.documentType} published by ${document.publisher}.`
+    );
+  }
   return buildPageMeta(location.pathname, 'documentDetail');
 }
 

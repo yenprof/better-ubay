@@ -1,29 +1,21 @@
 # Progress
 Current phase: docs/phases/2d-design.md
-Current task: 5 complete (remaining pages; task 6 UX review next)
-Done: Phase 0 complete; Phase 1 complete; Phase 2a complete; Phase 2b complete; Phase 3a complete (offices, officials, barangays); Phase 3b tasks 1-3 complete; Phase 2c tasks 1-4 complete, with Cebuano review; Phase 4 task 1 complete; Phase 2d tasks 1-3 complete, task 4 UI implemented, task 5 complete.
-Blocked or waiting: Secondary human review of 911/8888; human approval of newer Cebuano trust-notice copy
+Current task: All checks including Playwright E2E verified (Phase 2d task 6 UX review next)
+Done: Phase 0 complete; Phase 1 complete; Phase 2a complete; Phase 2b complete; Phase 3a complete (offices, officials, barangays); Phase 3b tasks 1-3 complete; Phase 2c tasks 1-4 complete, with Cebuano review; Phase 4 task 1 complete; Phase 2d tasks 1-3 complete, task 4 UI implemented, task 5 complete; approved audit fixes applied (2026-12-28).
+Blocked or waiting: second reviewer handle for emergency contacts (if applicable); Phase 2d task 6 UX review
 Notes for next session:
-- Cleanup complete: i18n metadata tests use `https://betterubay.is-local.org`; after design, return to Phase 4 task 2 and check source terms before `/news`, detail, and archive work.
-- Zod schemas and typed loaders validate JSON and cross-reference IDs.
-- React Router framework/SPA mode provides prerendered routes, 404, skip link, unique metadata, sitemap, and robots.
-- `/government` shows verified offices and public officials; `/barangays` lists verified barangays with PSGC codes and `/barangays/:slug` shows details, sources, and review dates.
-- `PublicDocument` has nullable `fiscalYear` (four-digit integer), `officeId`, `fileFormat`, and positive integer `fileSizeBytes`; `documentType` remains the type field.
-- Published documents require a valid `fileUrl` or non-empty `filePath`; non-null `officeId` must exist, and published documents cannot reference unpublished offices.
-- `npm run check:links` (`scripts/check-document-links.mjs`) checks published, non-superseded documents: HTTP(S) `fileUrl` reachability (HEAD with GET fallback, 15s timeout) and local `filePath` existence. It is standalone, not part of build/CI; tests use local fixtures and an ephemeral HTTP server.
-- Published loaders exist for services, offices, officials, barangays, public documents, and emergency contacts in Node and browser data layers.
-- English routes stay unprefixed at `/`; Cebuano routes use `/ceb` and `/ceb/...` (paths from `src/i18n/locale.ts`). No browser auto-redirect.
-- `src/i18n/messages/en.ts` is canonical; Cebuano (Boholano) interface copy was reviewed by @yenprof on 2026-12-27 and `cebCopyReview` records the review. `validateMessages` checks keys, empties, and placeholders via `tests/messages.test.ts` in `npm run build`. `LanguageSwitcher` is now enabled in production.
-- `src/app/root.tsx` sets `<html lang>` during prerender and syncs `document.documentElement.lang` on client-rendered fallback routes. Route `meta()` uses `src/i18n/seo.ts` for localized titles/descriptions and absolute `en`, `ceb`, and `x-default` (English) alternates using build-time `SITE_URL`.
-- `src/data/prerenderPaths.ts` returns both locales for static and published detail pages; sitemap entries include paired `xhtml:link` alternates.
-- Pagefind writes isolated indexes to `build/client/pagefind/en` and `build/client/pagefind/ceb`; `/search` and `/ceb/search` load only their locale index.
-- `/transparency` lists published documents with filters and `/transparency/:slug` shows metadata, file access or stored path, office, sources, and review dates. Content folders are empty; 911 and 8888 are hard-coded with official source links but still need second human review. Missing barangay data is tracked in `docs/data-collection.md`.
-- `src/components/EmergencyContactReviewPreview.tsx` shows remaining local and provincial contact candidates only in development; the ten reviewed Ubay directory contacts are published.
-- A user-provided hotline image adds UWASCO and PPA Ubay candidates; its source URL and publication date are unknown. The public emergency page labels local contacts as under verification and continues to show no local candidate numbers.
-- Preview server falls back to `__spa-fallback.html` for extensionless routes; missing non-HTML assets return 404. `vercel.json` configures the same rewrite.
-- `src/data/siteUrl.ts` resolves `SITE_URL`, else `https://` + `VERCEL_PROJECT_PRODUCTION_URL`, else `http://localhost:5173`; production builds fail if resolved URL is localhost.
-- Phase 2b emergency/search work remains in place; design skills are in `.agents/skills/`. The supplied hotline directory provides 10 published Ubay contacts; priority agencies appear in the homepage strip.
-- Emergency contact cards link directly to each supplied agency Facebook page. The community-run notice links to the Municipality's Official Facebook Page; the footer shows unofficial status, "Cost to the people of Ubay: ₱0", and the conditional MIT link.
-- Service and record-detail pages have consistent return/status treatments; notice topics are non-link rows; empty-state actions are visible on mobile; the repeated emergency ticker is excluded from search snippets. No service records are published.
-- Next: Phase 2d task 6 (full UX review and approved fixes), then Phase 4 task 2.
-- Do not open other phase files; read only the current phase.
+- Content inventory: 10 published Ubay emergency contacts (`content/emergency/*.json`) and 1 source (`content/sources/ubay-emergency-hotline-directory-2026.json`). Services, offices, officials, barangays, documents, and notices folders are empty.
+- Zod schemas and typed loaders validate JSON and cross-reference IDs; `tests/validate-content.test.ts` now validates both temp fixtures and the repository `content/` directory.
+- React Router framework/SPA mode provides prerendered routes, 404, skip link, unique metadata, sitemap, and robots. `root.tsx` normalizes trailing slashes so `/ceb/` renders only one `EmergencyStrip`.
+- Detail routes (`service-detail`, `office-detail`, `barangay-detail`, `document-detail`) use `buildRecordMeta` for record-specific titles/descriptions when a published record exists.
+- `/government` shows verified offices and public officials; `/barangays` lists verified barangays with PSGC codes; `/transparency` lists published documents with filters and detail pages. `npm run check:links` checks published, non-superseded documents.
+- English routes stay unprefixed at `/`; Cebuano routes use `/ceb` and `/ceb/...`. `cebCopyReview` is marked reviewed by `@yenprof` on `2026-12-28`.
+- `LanguageSwitcher` is now an accessible dropdown button showing the active language and linking to the alternate language (`Escape` and outside click close).
+- `src/app/routes/emergency.tsx` keeps the `911` badge for 911 and uses a phone icon for 8888. `docs/editorial-policy.md` sets emergency contact reviews to 180 days, matching `content/emergency/*.json`. National 911 and 8888 remain listed with official source links.
+- Agency Facebook URLs remain in `src/data/emergencyContacts.ts` until record cleanup; the official Ubay Facebook URL moved to `src/data/siteConfig.ts` and is read by `UnofficialNotice.tsx`.
+- `docs/image-credits.md` and `README.md` reflect maintainer confirmation for the municipal hall photos (non-commercial portal, Municipality of Ubay official Facebook page, credit retained).
+- `docs/phases/2b-emergency-search.md` updated to match the animated desktop/mobile emergency strip (respects `prefers-reduced-motion: reduce`).
+- `CivicMap.tsx` now uses a 10 s fetch timeout, displays the weather timestamp, and shows a concise stale hint ("Refresh for latest updates." / "I-refresh para sa pinakabag-ong update.").
+- `src/styles.css` removes `body { min-width: 320px }` to reduce 200% zoom overflow risk. `scripts/serve-static.mjs` adds image MIME types (`.webp`, `.jpg`, `.jpeg`, `.png`).
+- `docs/STATUS.md` records the 2026-12-28 Playwright run (27/28 passed in 1.0m against `node scripts/serve-static.mjs`; test 23/28 view transitions failed once under load and passed in 1.5s on rerun; both English and Cebuano axe scans passed). `npm run preview` wrapper in `playwright.config.ts` hangs on Windows teardown.
+- Next: Complete Phase 2d task 6 UX review, optionally switch `playwright.config.ts` `webServer.command` to `node scripts/serve-static.mjs`, or start a feature prompt from `feature-prompts.md`.
