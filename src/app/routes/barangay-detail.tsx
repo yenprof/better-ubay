@@ -49,10 +49,13 @@ export default function BarangayDetailRoute() {
 
   return (
     <article className="directory-page service-detail">
+      <Link className="service-back-link" to={to('/barangays')}>
+        {page.back}
+      </Link>
       <div className="directory-heading">
         <p className="section-kicker">{page.kicker}</p>
         <h1>{barangay.name}</h1>
-        <p>
+        <p className="service-verification">
           {page.verificationLabel}{' '}
           <strong>{barangay.verification.replaceAll('-', ' ')}</strong>
         </p>

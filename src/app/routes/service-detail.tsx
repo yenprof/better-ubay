@@ -91,10 +91,13 @@ export default function ServiceDetailRoute() {
 
   return (
     <article className="directory-page service-detail">
+      <Link className="service-back-link" to={to('/services')}>
+        {page.back}
+      </Link>
       <div className="directory-heading">
         <p className="section-kicker">{service.category}</p>
         <h1>{service.title}</h1>
-        <p>
+        <p className="service-verification">
           {page.verificationLabel}{' '}
           <strong>{service.verification.replaceAll('-', ' ')}</strong>
         </p>

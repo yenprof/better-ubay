@@ -63,10 +63,13 @@ export default function DocumentDetailRoute() {
 
   return (
     <article className="directory-page service-detail">
+      <Link className="service-back-link" to={to('/transparency')}>
+        {page.back}
+      </Link>
       <div className="directory-heading">
         <p className="section-kicker">{document.documentType}</p>
         <h1>{document.title}</h1>
-        <p>
+        <p className="service-verification">
           {page.verificationLabel}{' '}
           <strong>{document.verification.replaceAll('-', ' ')}</strong>
         </p>

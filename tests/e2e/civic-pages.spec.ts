@@ -90,6 +90,27 @@ test('services route exposes a safe empty state', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'No verified service guides yet' })
   ).toBeVisible();
+  const reportLink = page.getByRole('link', {
+    name: 'Report missing or outdated information',
+  });
+  await expect(reportLink).toHaveAttribute('href', '/corrections');
+  const reportBottom = await reportLink.evaluate(element =>
+    element.getBoundingClientRect().bottom
+  );
+  const viewportHeight = await page.evaluate(() => window.innerHeight);
+  expect(reportBottom).toBeLessThanOrEqual(viewportHeight);
+});
+
+test('news topic labels do not lead to an unrelated government page', async ({
+  page,
+}) => {
+  await page.goto('/news');
+  await expect(
+    page.getByRole('heading', { name: 'Weather and disaster advisories' })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: /Weather and disaster advisories/ })
+  ).toHaveCount(0);
 });
 
 test('government route exposes safe empty office and official states', async ({
@@ -367,6 +388,23 @@ test('homepage shows only published services and keeps the search in the mobile 
   expect(mark).not.toBeNull();
   if (!heading || !mark) throw new Error('Desktop hero elements are missing');
   expect(mark.x).toBeGreaterThan(heading.x);
+});
+
+test('homepage defers the map until it approaches the viewport', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('.map-loading')).toBeVisible();
+  const mapLoadedBeforeScroll = await page.evaluate(() =>
+    performance
+      .getEntriesByType('resource')
+      .some(entry => entry.name.includes('CivicMap-'))
+  );
+  expect(mapLoadedBeforeScroll).toBe(false);
+
+  await page.locator('.map-loading').scrollIntoViewIfNeeded();
+  await expect(page.locator('.civic-live')).toBeVisible();
 });
 
 test('homepage motion respects reduced-motion preferences', async ({ page }) => {

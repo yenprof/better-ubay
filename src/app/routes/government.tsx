@@ -43,10 +43,13 @@ export default function GovernmentRoute() {
         {offices.length === 0 ? (
           <div className="directory-empty" role="status">
             <h3>{page.officesEmptyTitle}</h3>
-            <p>{page.officesEmptyDescription}</p>
-            <Link className="text-link" to={to('/corrections')}>
+            <Link
+              className="text-link directory-empty-action"
+              to={to('/corrections')}
+            >
               {page.action} <ArrowRight aria-hidden />
             </Link>
+            <p>{page.officesEmptyDescription}</p>
           </div>
         ) : (
           <div className="directory-grid">
@@ -75,10 +78,13 @@ export default function GovernmentRoute() {
         {officials.length === 0 ? (
           <div className="directory-empty" role="status">
             <h3>{page.officialsEmptyTitle}</h3>
-            <p>{page.officialsEmptyDescription}</p>
-            <Link className="text-link" to={to('/corrections')}>
+            <Link
+              className="text-link directory-empty-action"
+              to={to('/corrections')}
+            >
               {page.action} <ArrowRight aria-hidden />
             </Link>
+            <p>{page.officialsEmptyDescription}</p>
           </div>
         ) : (
           <div className="official-grid">

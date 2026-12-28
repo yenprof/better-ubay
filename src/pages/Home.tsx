@@ -1,4 +1,4 @@
-import { lazy, Suspense, useId, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
 import {
   ArrowRight,
   Building2,
@@ -14,19 +14,34 @@ import { loadPublishedServices } from '../data/browserLoaders';
 import { useI18n } from '../i18n/useI18n';
 
 const CivicMap = lazy(() => import('../components/CivicMap'));
-const subscribeToClient = () => () => {};
-const getClientSnapshot = () => true;
-const getServerSnapshot = () => false;
 
 export default function Home() {
   const { messages, to } = useI18n();
   const searchId = useId();
   const taskHeadingId = useId();
-  const canRenderMap = useSyncExternalStore(
-    subscribeToClient,
-    getClientSnapshot,
-    getServerSnapshot
-  );
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const mapSectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = mapSectionRef.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      const timeoutId = window.setTimeout(() => setShouldLoadMap(true), 0);
+      return () => window.clearTimeout(timeoutId);
+    }
+
+    const observer = new IntersectionObserver(
+      entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          setShouldLoadMap(true);
+        }
+      },
+      { rootMargin: '0px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   const popularServices = loadPublishedServices()
     .sort((first, second) => first.title.localeCompare(second.title))
@@ -169,15 +184,23 @@ export default function Home() {
         </Link>
       </div>
 
-      {canRenderMap ? (
-        <Suspense
-          fallback={<div className="map-loading">{messages.map.loading}</div>}
-        >
-          <CivicMap />
-        </Suspense>
-      ) : (
-        <div className="map-loading">{messages.map.loading}</div>
-      )}
+      <div ref={mapSectionRef}>
+        {shouldLoadMap ? (
+          <Suspense
+            fallback={
+              <div className="map-loading" role="status">
+                {messages.map.loading}
+              </div>
+            }
+          >
+            <CivicMap />
+          </Suspense>
+        ) : (
+          <div className="map-loading" role="status">
+            {messages.map.loading}
+          </div>
+        )}
+      </div>
 
       <section className="notice-section">
         <div className="notice-inner">

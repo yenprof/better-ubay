@@ -1,12 +1,8 @@
-import { ArrowRight } from 'lucide-react';
-import { Link } from '../components/RouteTransition';
 import { useI18n } from '../i18n/useI18n';
 
-type PageKind = 'government' | 'news' | 'transparency' | 'about';
-
-export default function DirectoryPage({ kind }: { kind: PageKind }) {
-  const { messages, to } = useI18n();
-  const content = messages.directory[kind];
+export default function DirectoryPage() {
+  const { messages } = useI18n();
+  const content = messages.directory.news;
 
   return (
     <section className="directory-page">
@@ -16,21 +12,13 @@ export default function DirectoryPage({ kind }: { kind: PageKind }) {
         <p>{content.description}</p>
       </div>
 
-      <div className="directory-grid">
+      <ul className="notice-topic-list" aria-label={content.title}>
         {content.items.map(item => (
-          <Link
-            key={item}
-            className="directory-card"
-            to={to('/government')}
-          >
-            <div>
-              <h2>{item}</h2>
-              <span>{messages.common.viewInformation}</span>
-            </div>
-            <ArrowRight aria-hidden />
-          </Link>
+          <li key={item}>
+            <h2>{item}</h2>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

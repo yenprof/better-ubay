@@ -77,6 +77,93 @@ excluded. This is separate from the working `https://www.gov.uk/` homepage
 shown above. The USWDS search component is the usable mobile interaction
 reference.
 
+## DESIGN 4 — Services and service detail
+
+Checked 2026-12-28. Notes are based on fetched page content and guidance, not
+on unobserved visual details. Principles only; no code, copy, images, or
+branding are reused.
+
+### Government service directories
+
+#### GOV.UK — Benefits topics
+
+- URL: https://www.gov.uk/browse/benefits
+- Observed: The directory presents most-viewed links before grouped topics;
+  topic links include short explanatory summaries.
+- Principle: Help people recognize the right task using a clear title and
+  concise context, while ordering direct tasks before broad browsing.
+- Why it suits Ubay: Residents may know what they need without knowing the
+  formal name of a municipal service.
+- Rejected: UK-specific group names, service claims, and popularity ordering
+  without Ubay usage evidence.
+- License/use: No content or assets reused; terms were not checked.
+
+#### NHS service manual — Hub page
+
+- URL: https://service-manual.nhs.uk/design-system/patterns/hub-page
+- Observed: The guidance describes grouping related links, prioritizing primary
+  groups, and using a plain list or mini-hub when a site is small.
+- Principle: Match navigation complexity to the size of the real directory;
+  do not add card grids just to fill space.
+- Why it suits Ubay: There are currently no published service records, so the
+  future directory must remain useful without fabricated examples.
+- Rejected: NHS-specific content, card markup, styles, and any implied service
+  ranking.
+- License/use: No code or assets reused; terms were not checked.
+
+### Editorial / cultural reference
+
+#### National Museum of the Philippines
+
+- URL: https://www.nationalmuseum.gov.ph/
+- Observed: The page separates exhibition/collection discovery from a distinct
+  News & Events section.
+- Principle: Keep editorial updates visually and structurally separate from
+  the core service-finding task.
+- Why it suits Ubay: Notices should not compete with service instructions when
+  residents come to complete a task.
+- Rejected: Exhibition banners, image-led editorial treatments, and any
+  cultural or civic facts from the reference.
+- License/use: No copy or assets reused; publisher terms were not checked.
+
+### Mobile / search-discovery patterns
+
+#### U.S. Web Design System — Search
+
+- URL: https://designsystem.digital.gov/components/search/
+- Observed: Guidance calls for an accessible label, a real submit button,
+  visible search terms, and enough input width for longer localized queries.
+- Principle: Keep search operable and readable on narrow screens and across
+  languages.
+- Why it suits Ubay: Existing site search serves the whole portal; service
+  browsing should complement it rather than add a duplicate search without a
+  clear need.
+- Rejected: USWDS-specific markup, styling, icons, and duplicate search controls.
+- License/use: No code or assets reused; no dependency added.
+
+#### UX4G — Search & Discovery
+
+- URL: https://www.ux4g.gov.in/patterns/search-discovery
+- Observed: The guidance describes category browsing, no-results recovery,
+  service detail, and a clear next action; it specifies keyboard/screen-reader
+  access and descriptive links.
+- Principle: Make the path from browsing to understanding a service clear, and
+  give empty states a useful next step.
+- Why it suits Ubay: The existing service directory already filters by category
+  and has correction-oriented empty states; these should remain accessible.
+- Rejected: Booking flows, government transactions, styles, and India-specific
+  content not supported by this portal.
+- License/use: No code or assets reused; terms were not checked.
+
+### Combined direction
+
+Keep the current routes, data model, and search behavior. Style the directory
+as a restrained, semantic list of descriptive service links with category
+filters that remain keyboard-operable and tap-friendly. Keep the detail page
+task-first: service title and category, requirements/cost/steps, then office,
+sources, review metadata, and corrections. Preserve “Not yet verified” for
+missing fields and the existing empty state while service content is absent.
+
 ## DESIGN 3 revision — supplied screenshots and motion reference
 
 Reviewed 2026-12-27. The first three entries were supplied as screenshots;
@@ -128,3 +215,44 @@ or civic facts are reused.
   need, and the emergency number remains still.
 - Rejected: Its layout, colors, content, and branding. The animation brief
   here is implemented from the user's requirements, not copied from the page.
+
+## DESIGN 5 — Remaining pages
+
+Checked 2026-12-28. Reused the previously reviewed patterns below; no wording,
+code, images, or branding were copied.
+
+### GOV.UK — Benefits topics
+
+- URL: https://www.gov.uk/browse/benefits
+- Principle: Keep task links descriptive and do not imply destinations that
+  do not exist.
+- Why it suits Ubay: Detail pages need a clear return path, while notice
+  topics must not masquerade as links to unrelated information.
+- Rejected: UK-specific categories, labels, and unsupported popularity order.
+
+### NHS service manual — Hub page
+
+- URL: https://service-manual.nhs.uk/design-system/patterns/hub-page
+- Principle: Match link grouping to the size and evidence available.
+- Why it suits Ubay: Empty directories remain honest and their correction
+  action should be easy to reach.
+- Rejected: NHS-specific markup, copy, and card styling.
+
+### National Museum of the Philippines
+
+- URL: https://www.nationalmuseum.gov.ph/
+- Principle: Keep editorial updates distinct from core task navigation.
+- Why it suits Ubay: Public notices should not appear to be service or
+  government-directory links.
+- Rejected: Exhibition banners, image-led editorial treatments, and copied
+  civic or cultural content.
+
+### UX4G — Search & Discovery
+
+- URL: https://www.ux4g.gov.in/patterns/search-discovery
+- Principle: Make the next action and empty-state recovery clear and
+  keyboard-accessible.
+- Why it suits Ubay: A correction link is useful only when residents can find
+  it quickly, especially on a small screen.
+- Rejected: Booking flows, government transactions, and India-specific
+  content.

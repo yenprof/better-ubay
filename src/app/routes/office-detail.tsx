@@ -61,10 +61,13 @@ export default function OfficeDetailRoute() {
 
   return (
     <article className="directory-page service-detail">
+      <Link className="service-back-link" to={to('/government')}>
+        {page.back}
+      </Link>
       <div className="directory-heading">
         <p className="section-kicker">{page.kicker}</p>
         <h1>{office.name}</h1>
-        <p>
+        <p className="service-verification">
           {page.verificationLabel}{' '}
           <strong>{office.verification.replaceAll('-', ' ')}</strong>
         </p>

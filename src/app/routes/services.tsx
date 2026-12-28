@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 import { Link } from '../../components/RouteTransition';
+import ServiceDirectoryList from '../../components/ServiceDirectoryList';
 import { loadPublishedServices } from '../../data/browserLoaders';
 import { useI18n } from '../../i18n/useI18n';
 import { buildPageMeta } from '../../i18n/seo';
@@ -34,7 +35,7 @@ export default function ServicesRoute() {
   const page = messages.servicesPage;
 
   return (
-    <section className="directory-page">
+    <section className="directory-page services-page">
       <div className="directory-heading">
         <p className="section-kicker">{page.kicker}</p>
         <h1>{page.title}</h1>
@@ -44,15 +45,19 @@ export default function ServicesRoute() {
       {services.length === 0 ? (
         <div className="directory-empty" role="status">
           <h2>{page.emptyTitle}</h2>
-          <p>{page.emptyDescription}</p>
-          <Link className="text-link" to={to('/corrections')}>
+          <Link
+            className="text-link directory-empty-action"
+            to={to('/corrections')}
+          >
             {page.action} <ArrowRight aria-hidden />
           </Link>
+          <p>{page.emptyDescription}</p>
         </div>
       ) : (
         <>
           <div
             className="service-category-filters"
+            role="group"
             aria-label={page.filtersAriaLabel}
           >
             {categories.map(category => (
@@ -73,21 +78,7 @@ export default function ServicesRoute() {
               <p>{page.emptyCategoryDescription}</p>
             </div>
           ) : (
-            <div className="directory-grid">
-              {visibleServices.map(service => (
-                <Link
-                  key={service.id}
-                  className="directory-card"
-                  to={to(`/services/${service.id}`)}
-                >
-                  <div>
-                    <h2>{service.title}</h2>
-                    <span>{service.category}</span>
-                  </div>
-                  <ArrowRight aria-hidden />
-                </Link>
-              ))}
-            </div>
+            <ServiceDirectoryList services={visibleServices} />
           )}
         </>
       )}

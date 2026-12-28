@@ -10,5 +10,5 @@ export function meta({
 }
 
 export default function NewsRoute() {
-  return <DirectoryPage kind="news" />;
+  return <DirectoryPage />;
 }

@@ -91,10 +91,13 @@ export default function TransparencyPage() {
       {documents.length === 0 ? (
         <div className="directory-empty" role="status">
           <h2>{page.emptyTitle}</h2>
-          <p>{page.emptyDescription}</p>
-          <Link className="text-link" to={to('/corrections')}>
+          <Link
+            className="text-link directory-empty-action"
+            to={to('/corrections')}
+          >
             {page.action} <ArrowRight aria-hidden />
           </Link>
+          <p>{page.emptyDescription}</p>
         </div>
       ) : (
         <>

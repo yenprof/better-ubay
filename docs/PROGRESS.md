@@ -1,13 +1,12 @@
 # Progress
 Current phase: docs/phases/2d-design.md
-Current task: 3 complete (map mark is the favicon and header/footer logo; 360/1280 px reviewed)
-Done: Phase 0 complete; Phase 1 complete; Phase 2a complete; Phase 2b complete; Phase 3a complete (offices, officials, barangays); Phase 3b tasks 1-3 complete; Phase 2c tasks 1-4 complete, with Cebuano review; Phase 4 task 1 complete; Phase 2d task 1 Direction A selected; task 2 palette/type complete; task 3 homepage, header, search, photo, and responsive layout complete.
-Blocked or waiting: Independent human review of national and Ubay emergency contacts pending
+Current task: 5 complete (remaining pages; task 6 UX review next)
+Done: Phase 0 complete; Phase 1 complete; Phase 2a complete; Phase 2b complete; Phase 3a complete (offices, officials, barangays); Phase 3b tasks 1-3 complete; Phase 2c tasks 1-4 complete, with Cebuano review; Phase 4 task 1 complete; Phase 2d tasks 1-3 complete, task 4 UI implemented, task 5 complete.
+Blocked or waiting: Secondary human review of 911/8888; human approval of newer Cebuano trust-notice copy
 Notes for next session:
-- Unfinished cleanup complete: i18n metadata tests use `https://betterubay.is-local.org` instead of a placeholder fixture.
-- After design: return to Phase 4 task 2, implement `/news`, notice details, and archive after checking source terms.
+- Cleanup complete: i18n metadata tests use `https://betterubay.is-local.org`; after design, return to Phase 4 task 2 and check source terms before `/news`, detail, and archive work.
 - Zod schemas and typed loaders validate JSON and cross-reference IDs.
-- React Router framework mode with SPA mode, prerendered routes, 404, skip link, unique metadata, sitemap, robots.
+- React Router framework/SPA mode provides prerendered routes, 404, skip link, unique metadata, sitemap, and robots.
 - `/government` shows verified offices and public officials; `/barangays` lists verified barangays with PSGC codes and `/barangays/:slug` shows details, sources, and review dates.
 - `PublicDocument` has nullable `fiscalYear` (four-digit integer), `officeId`, `fileFormat`, and positive integer `fileSizeBytes`; `documentType` remains the type field.
 - Published documents require a valid `fileUrl` or non-empty `filePath`; non-null `officeId` must exist, and published documents cannot reference unpublished offices.
@@ -23,9 +22,8 @@ Notes for next session:
 - A user-provided hotline image adds UWASCO and PPA Ubay candidates; its source URL and publication date are unknown. The public emergency page labels local contacts as under verification and continues to show no local candidate numbers.
 - Preview server falls back to `__spa-fallback.html` for extensionless routes; missing non-HTML assets return 404. `vercel.json` configures the same rewrite.
 - `src/data/siteUrl.ts` resolves `SITE_URL`, else `https://` + `VERCEL_PROJECT_PRODUCTION_URL`, else `http://localhost:5173`; production builds fail if resolved URL is localhost.
-- Emergency and search work from Phase 2b remains in place. Design skills live in `.agents/skills/` (`ubay-design`, `design-references`, `ux-review`).
-- The supplied Ubay hotline directory now provides 10 published local emergency records; the priority PNP, fire, MDRRMO, TaRSIER, and Coast Guard numbers appear in the animated homepage strip.
-- The community-run notice links to the Municipality of Ubay's Official Facebook Page and identifies it as the source for official municipal updates.
-- Footer shows the unofficial notice, "Cost to the people of Ubay: ₱0", and conditional "Open source (MIT) on GitHub" link. `LICENSE` is MIT.
-- Next: Phase 2d task 4 (services and service detail), then remaining design tasks; after design, return to Phase 4 task 2.
+- Phase 2b emergency/search work remains in place; design skills are in `.agents/skills/`. The supplied hotline directory provides 10 published Ubay contacts; priority agencies appear in the homepage strip.
+- The community-run notice links to the Municipality's Official Facebook Page; the footer shows unofficial status, "Cost to the people of Ubay: ₱0", and the conditional MIT link.
+- Service and record-detail pages now have consistent return/status treatments; notice topics are non-link rows, and empty-state correction actions are visible sooner on mobile. No service records are published.
+- Next: Phase 2d task 6 (full UX review and approved fixes), then Phase 4 task 2.
 - Do not open other phase files; read only the current phase.
