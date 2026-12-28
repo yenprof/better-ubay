@@ -1,4 +1,4 @@
-# Better Ubay (currently ongoing)
+# Better Ubay 
 
 Better Ubay is an open-source, community-run, **unofficial** local government information portal for Ubay, Bohol, Philippines.
 
@@ -85,3 +85,5 @@ Third-party material keeps its own terms:
 - OpenStreetMap map data and tiles remain © OpenStreetMap contributors and subject to the Open Database License and OpenStreetMap's terms.
 - Open-Meteo weather data and API remain subject to Open-Meteo's terms and attribution requirements.
 - Linked or quoted government documents, public records, and other third-party source material remain subject to their original publishers' terms.
+
+Note: Currently ongoing as a side project, delays or sudden staleness of status are expected.
