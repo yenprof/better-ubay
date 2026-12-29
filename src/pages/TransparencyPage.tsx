@@ -1,10 +1,8 @@
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 import { Link } from '../components/RouteTransition';
-import {
-  loadPublishedDocuments,
-  loadPublishedOffices,
-} from '../data/browserLoaders';
+import { loadPublishedDocuments } from '../data/browser/documents';
+import { loadPublishedOffices } from '../data/browser/offices';
 import {
   allDocumentFilters,
   filterDocuments,

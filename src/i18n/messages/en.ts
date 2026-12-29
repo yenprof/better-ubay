@@ -145,7 +145,7 @@ export const enMessages = {
       meta: {
         title: 'News and Notices | Better Ubay',
         description:
-          'Read local public notices and community information from Ubay, Bohol.',
+          "Better Ubay's news and notices page is not ready yet for news or the latest updates from Ubay, Bohol.",
       },
     },
     transparency: {
@@ -312,6 +312,7 @@ export const enMessages = {
       'Better Ubay has not published a verified official record. Check official municipal channels or report a source-backed official.',
     action: 'Report missing or outdated information',
     sbMembersHeading: 'Sangguniang Bayan Members',
+    exOfficioSbMembersHeading: 'Ex-Officio Sangguniang Bayan Members',
     officialOffice: 'Office',
     officialCommitteeChairmanship: 'Chairmanship',
     officialTermStart: 'Term start',
@@ -380,7 +381,7 @@ export const enMessages = {
       kicker: 'Local notices',
       title: 'Public announcements',
       description:
-        'This page is ready for verified municipal advisories, local notices, and sourced updates.',
+        'This page is not ready yet for news or the latest updates. Verified municipal advisories, local notices, and sourced updates will be published here when available.',
       items: [
         'Weather and disaster advisories',
         'Municipal announcements',

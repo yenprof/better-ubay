@@ -1,6 +1,6 @@
 import { Phone } from 'lucide-react';
 import { Link } from '../../components/RouteTransition';
-import { loadEmergencyContactEntries } from '../../data/browserLoaders';
+import { loadEmergencyContactEntries } from '../../data/browser/emergency';
 import EmergencyContactReviewPreview from '../../components/EmergencyContactReviewPreview';
 import { dateLocale, formatMessage } from '../../i18n/locale';
 import { buildPageMeta } from '../../i18n/seo';

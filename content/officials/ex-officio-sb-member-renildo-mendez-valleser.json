@@ -1,0 +1,21 @@
+{
+  "id": "ex-officio-sb-member-renildo-mendez-valleser",
+  "status": "published",
+  "verification": "community-verified",
+  "sourceIds": [
+    "ubay-2026-sb-roster"
+  ],
+  "lastReviewed": "2026-12-29T12:00:00.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Valleser, Renildo Mendez",
+  "officeId": null,
+  "barangayId": null,
+  "position": "Association of Barangay Councils (ABC) President",
+  "phone": null,
+  "termStart": null,
+  "termEnd": null,
+  "termText": null,
+  "holdover": false
+}

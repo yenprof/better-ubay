@@ -16,16 +16,19 @@ Missing or unverified civic facts. Add a source, then have a human review before
 
 ## Municipal officials
 
-- **12 municipal records** under `content/officials/` (**9 published**, **3 archived**), human-reviewed by `yenprof` on `2026-12-28T10:44:03.000Z` with `verification: "community-verified"`, citing [DILG Bohol Province LGUs directory](https://dilgbohol.com/LGUs) (`dilg-bohol-lgus`) and `ubay-2026-succession-confirmation`; all use `barangayId: null`, `phone: null`, and `termText: null`.
+- **15 municipal records** under `content/officials/` (**12 published**, **3 archived**), human-reviewed by `yenprof` (prior records `2026-12-28T10:44:03.000Z`; three additions `2026-12-29T12:00:00.000Z`) with `verification: "community-verified"`; all use `barangayId: null`, `phone: null`, and `termText: null`.
+- The original 12 municipal records cite [DILG Bohol Province LGUs directory](https://dilgbohol.com/LGUs) (`dilg-bohol-lgus`) and `ubay-2026-succession-confirmation`. The 3 additions cite the link-less maintainer-supplied roster source `ubay-2026-sb-roster`; no external roster links were added. Both maintainer sources are hidden from `/government` display.
 - Succession recorded using `status: "archived"` and `supersededBy`:
   - `Reyes, Violeta Diangco` (`Mayor`, `2025-06-30` to `2026-06-22`, passed away June 22, 2026; original term until `2028-06-30`) — archived, superseded by `mayor-constantino-henson-reyes`.
   - `Reyes, Constantino Henson` (`Vice Mayor`, `2025-06-30` to `2026-07-06`) — archived, superseded by `mayor-constantino-henson-reyes`; active `Mayor` (`2026-07-06` to `2028-06-30`).
   - `Fuentes, Kim Geronimo Boyles` (`SB Member`, first-ranked councilor, `2025-06-30` to `2026-07-06`) — archived, superseded by `vice-mayor-kim-geronimo-boyles-fuentes`; active `Vice Mayor` (`2026-07-06` to `2028-06-30`).
   - Remaining 7 `SB Member` records (`Delima, Daniel II Rodriguez`; `Entero, Vincent Maximillian Tulang`; `Gavas, Facundo Jr Dela Peña`; `Tanjay, Efren Sumalinog`; `Besas, Isidore Gaciola`; `Revilla, Glaiza Mae Atuel`; `Atup, Galicano Escolano`) — active (`2025-06-30` to `2028-06-30`).
+  - `Diangco, Mansueto` (`SB Member`, appointed `2026-07-23` to fill the seat vacated by Fuentes, term to `2028-06-30`) — active, published from the maintainer-supplied December 2026 roster.
+- Ex-officio members added from the maintainer-supplied December 2026 roster: `Valleser, Renildo Mendez` (`Association of Barangay Councils (ABC) President`) and `Nebria, John Phillip S.` (`Municipal Federation of Sangguniang Kabataan President`). Both have `termStart: null` and `termEnd: null` (`Not yet verified`); Valleser also remains the Punong Barangay record for Bay-ang.
 - Spelling resolved: `feature-prompts.md` was updated to match the maintainer's verbatim copy (`Tanjay, Efren Sumalinog`, replacing `Sumalingon`).
-- Ex officio members: not needed per maintainer decision (2026-12-28).
 - `officeId` remains `null` on all official records until municipal offices are added in P2.
-- `Chairmanship` values for all 7 active Sangguniang Bayan Members remain unverified (`Not yet verified` on `/government`); collect source-backed committee assignments before updating.
+- `Chairmanship` values for all 8 active regular Sangguniang Bayan Members and both ex-officio members remain unverified (`Not yet verified` on `/government`), per maintainer instruction even where the supplied roster lists committee assignments; collect verified official sources before updating.
+- Extra roster details (Fuentes' presiding officer role and previous assignments, nicknames, representation/legal basis, standing committee list, and verification labels) are not published.
 - Optional direct URL follow-up: Bohol Island News and The Bohol Tribune reported Mayor Violeta Diangco-Reyes's passing on June 22, 2026; add a direct official/news URL to `ubay-2026-succession-confirmation` if desired, especially for the exact July 6, 2026 oath/assumption date.
 
 ## National hotlines

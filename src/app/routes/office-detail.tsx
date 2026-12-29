@@ -3,8 +3,8 @@ import { Link } from '../../components/RouteTransition';
 import {
   loadPublishedOfficeById,
   loadPublishedOffices,
-  loadSources,
-} from '../../data/browserLoaders';
+} from '../../data/browser/offices';
+import { loadSources } from '../../data/browser/sources';
 import type { Office, Source } from '../../domain/schemas';
 import { dateLocale, formatMessage } from '../../i18n/locale';
 import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';

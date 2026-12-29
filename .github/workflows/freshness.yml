@@ -1,0 +1,29 @@
+name: Content review report
+
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check review dates
+        run: node scripts/check-freshness.mjs
+
+      - name: Check document links
+        if: always()
+        run: node scripts/check-document-links.mjs

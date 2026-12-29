@@ -1,10 +1,8 @@
 import { useParams } from 'react-router';
 import { Link } from '../../components/RouteTransition';
-import {
-  loadPublishedBarangayById,
-  loadPublishedOfficials,
-  loadSources,
-} from '../../data/browserLoaders';
+import { loadPublishedBarangayById } from '../../data/browser/barangays';
+import { loadPublishedOfficials } from '../../data/browser/officials';
+import { loadSources } from '../../data/browser/sources';
 import { findPunongBarangay } from '../../data/officials';
 import type { Source } from '../../domain/schemas';
 import { dateLocale, formatMessage } from '../../i18n/locale';

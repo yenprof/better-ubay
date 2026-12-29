@@ -138,6 +138,11 @@ test('news topic labels do not lead to an unrelated government page', async ({
 }) => {
   await page.goto('/news');
   await expect(
+    page.getByText(
+      'This page is not ready yet for news or the latest updates.'
+    )
+  ).toBeVisible();
+  await expect(
     page.getByRole('heading', { name: 'Weather and disaster advisories' })
   ).toBeVisible();
   await expect(
@@ -168,6 +173,7 @@ test('government route exposes safe empty offices and published officials', asyn
     'Mayor',
     'Vice Mayor',
     'Sangguniang Bayan Members',
+    'Ex-Officio Sangguniang Bayan Members',
   ]);
   await expect(page.locator('.official-list-entry h4')).toHaveText([
     'Hon. Constantino H. Reyes',
@@ -175,10 +181,13 @@ test('government route exposes safe empty offices and published officials', asyn
     'Hon. Galicano E. Atup',
     'Hon. Isidore G. Besas',
     'Hon. Daniel R. Delima II',
+    'Hon. Mansueto Diangco',
     'Hon. Vincent Maximillian T. Entero',
     'Hon. Facundo D. Gavas Jr',
     'Hon. Glaiza Mae A. Revilla',
     'Hon. Efren S. Tanjay',
+    'Hon. John Phillip S. Nebria',
+    'Hon. Renildo M. Valleser',
   ]);
   await expect(
     page
@@ -197,14 +206,30 @@ test('government route exposes safe empty offices and published officials', asyn
       .locator('.official-position-group')
       .nth(2)
       .locator('.official-details dt:first-child')
-  ).toHaveText(Array(7).fill('Chairmanship'));
+  ).toHaveText(Array(8).fill('Chairmanship'));
   await expect(
     page
       .locator('.official-position-group')
       .nth(2)
       .locator('.official-details dd:first-of-type')
-  ).toHaveText(Array(7).fill('Not yet verified'));
-  await expect(page.locator('.official-list-item')).toHaveCount(9);
+  ).toHaveText(Array(8).fill('Not yet verified'));
+  await expect(
+    page
+      .locator('.official-position-group')
+      .nth(3)
+      .locator('.official-details dt:first-child')
+  ).toHaveText(Array(2).fill('Chairmanship'));
+  await expect(
+    page
+      .locator('.official-position-group')
+      .nth(3)
+      .locator('.official-details dd:first-of-type')
+  ).toHaveText(Array(2).fill('Not yet verified'));
+  await expect(page.locator('.official-role')).toHaveText([
+    'Municipal Federation of Sangguniang Kabataan President',
+    'Association of Barangay Councils (ABC) President',
+  ]);
+  await expect(page.locator('.official-list-item')).toHaveCount(12);
   await expect(page.locator('.official-list img')).toHaveCount(0);
   await expect(page.locator('.official-card')).toHaveCount(0);
   await expect(
@@ -287,31 +312,67 @@ test('barangays route lists 44 pressable disclosures with captain details', asyn
   expect(directoryText).not.toMatch(/\b(1ST|2ND|3RD)\b/);
 });
 
-test('desktop barangay cards do not stretch neighboring cards when opened', async ({
+test('desktop barangay columns pack cards without stretching neighbors when opened', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/barangays');
 
   const cards = page.locator('details.barangay-card');
-  const first = cards.nth(0);
-  const second = cards.nth(1);
-  await expect(first).toBeVisible();
-  await expect(second).toBeVisible();
+  const columns = page.locator('.barangay-column');
+  const otherColumnFirst = columns.nth(1).locator('details.barangay-card').first();
+  await expect(columns).toHaveCount(2);
+  await expect(cards.nth(0)).toBeVisible();
+  await expect(cards.nth(1)).toBeVisible();
+  await expect(otherColumnFirst).toBeVisible();
 
-  const secondBefore = await second.boundingBox();
+  const secondBefore = await cards.nth(1).boundingBox();
+  const otherBefore = await otherColumnFirst.boundingBox();
   expect(secondBefore).not.toBeNull();
-  if (!secondBefore) throw new Error('Second barangay card is missing');
+  expect(otherBefore).not.toBeNull();
+  if (!secondBefore || !otherBefore) {
+    throw new Error('Barangay cards are missing');
+  }
 
+  const first = cards.nth(0);
   await first.locator('summary').click();
   await expect(first).toHaveAttribute('open');
   await expect(first.locator('.barangay-panel')).toBeVisible();
 
-  const secondAfter = await second.boundingBox();
+  const firstAfter = await first.boundingBox();
+  const secondAfter = await cards.nth(1).boundingBox();
+  const otherAfter = await otherColumnFirst.boundingBox();
+  expect(firstAfter).not.toBeNull();
   expect(secondAfter).not.toBeNull();
-  if (!secondAfter) throw new Error('Second barangay card is missing');
-  expect(Math.abs(secondAfter.y - secondBefore.y)).toBeLessThan(1);
+  expect(otherAfter).not.toBeNull();
+  if (!firstAfter || !secondAfter || !otherAfter) {
+    throw new Error('Opened barangay cards are missing');
+  }
+
+  expect(firstAfter.height).toBeGreaterThan(200);
   expect(Math.abs(secondAfter.height - secondBefore.height)).toBeLessThan(1);
+  expect(Math.abs(secondAfter.x - secondBefore.x)).toBeLessThan(1);
+  expect(Math.abs(secondAfter.y - secondBefore.y)).toBeGreaterThan(50);
+  expect(
+    Math.abs(secondAfter.y - (firstAfter.y + firstAfter.height))
+  ).toBeLessThan(1);
+  expect(Math.abs(otherAfter.y - otherBefore.y)).toBeLessThan(1);
+  expect(Math.abs(otherAfter.height - otherBefore.height)).toBeLessThan(1);
+
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.reload();
+  const stacked = await columns.evaluateAll(elements =>
+    elements.map(element => {
+      const box = element.getBoundingClientRect();
+      return { x: box.x, y: box.y, height: box.height, width: box.width };
+    })
+  );
+  expect(stacked).toHaveLength(2);
+  expect(Math.abs(stacked[0].x - stacked[1].x)).toBeLessThan(1);
+  expect(Math.abs(stacked[0].width - stacked[1].width)).toBeLessThan(1);
+  expect(Math.abs(stacked[1].y - (stacked[0].y + stacked[0].height))).toBeLessThan(
+    1
+  );
 });
 
 test('barangay detail displays Punong Barangay, term, and sources', async ({

@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 import { Link } from '../../components/RouteTransition';
 import ServiceDirectoryList from '../../components/ServiceDirectoryList';
-import { loadPublishedServices } from '../../data/browserLoaders';
+import { loadPublishedServices } from '../../data/browser/services';
 import { useI18n } from '../../i18n/useI18n';
 import { buildPageMeta } from '../../i18n/seo';
 

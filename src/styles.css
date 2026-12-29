@@ -1356,6 +1356,13 @@ main {
   line-height: 1.35;
 }
 
+.official-role {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .official-details {
   display: grid;
   grid-template-columns: 130px 1fr;
@@ -2045,6 +2052,12 @@ main {
   margin-top: 30px;
   border-top: 1px solid var(--rule);
   border-left: 1px solid var(--rule);
+}
+
+.barangay-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .barangay-card {
@@ -2955,6 +2968,7 @@ main {
   .government-section > h2,
   .official-position-group > h3,
   .official-list-entry h4,
+  .official-role,
   .official-details dt,
   .official-details dd,
   .official-list-item,

@@ -10,7 +10,7 @@ import {
 import { Form, Link } from '../components/RouteTransition';
 import EmergencyStrip from '../components/EmergencyStrip';
 import UbayMark from '../components/UbayMark';
-import { loadPublishedServices } from '../data/browserLoaders';
+import { loadPublishedServices } from '../data/browser/services';
 import { useI18n } from '../i18n/useI18n';
 
 const CivicMap = lazy(() => import('../components/CivicMap'));

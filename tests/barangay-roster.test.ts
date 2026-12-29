@@ -76,12 +76,58 @@ describe('published Ubay barangay roster', () => {
     const municipalOfficials = content.officials.filter(
       official => official.barangayId === null
     );
-    expect(municipalOfficials).toHaveLength(12);
+    expect(municipalOfficials).toHaveLength(15);
+    expect(
+      municipalOfficials.filter(official => official.status === 'published')
+    ).toHaveLength(12);
+    expect(
+      municipalOfficials.filter(official => official.status === 'archived')
+    ).toHaveLength(3);
     expect(municipalOfficials.every(official => official.termText === null)).toBe(
       true
     );
     expect(municipalOfficials.every(official => official.phone === null)).toBe(
       true
     );
+
+    expect(
+      municipalOfficials.find(
+        official => official.id === 'sb-member-mansueto-diangco'
+      )
+    ).toMatchObject({
+      status: 'published',
+      position: 'SB Member',
+      termStart: '2026-07-23',
+      termEnd: '2028-06-30',
+      sourceIds: ['ubay-2026-sb-roster'],
+      reviewedBy: 'yenprof',
+      lastReviewed: '2026-12-29T12:00:00.000Z',
+    });
+    expect(
+      municipalOfficials.find(
+        official =>
+          official.id === 'ex-officio-sb-member-renildo-mendez-valleser'
+      )
+    ).toMatchObject({
+      status: 'published',
+      position: 'Association of Barangay Councils (ABC) President',
+      termStart: null,
+      termEnd: null,
+      sourceIds: ['ubay-2026-sb-roster'],
+      reviewedBy: 'yenprof',
+    });
+    expect(
+      municipalOfficials.find(
+        official =>
+          official.id === 'ex-officio-sb-member-john-phillip-s-nebria'
+      )
+    ).toMatchObject({
+      status: 'published',
+      position: 'Municipal Federation of Sangguniang Kabataan President',
+      termStart: null,
+      termEnd: null,
+      sourceIds: ['ubay-2026-sb-roster'],
+      reviewedBy: 'yenprof',
+    });
   });
 });

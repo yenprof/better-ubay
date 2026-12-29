@@ -1,10 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../../components/RouteTransition';
-import {
-  loadPublishedOfficials,
-  loadPublishedOffices,
-  loadSources,
-} from '../../data/browserLoaders';
+import { loadPublishedOfficials } from '../../data/browser/officials';
+import { loadPublishedOffices } from '../../data/browser/offices';
+import { loadSources } from '../../data/browser/sources';
 import {
   formatPublicOfficialName,
   isMunicipalOfficial,
@@ -14,8 +12,25 @@ import { buildPageMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
 const SB_MEMBER_POSITION = 'SB Member';
-const officialPositionOrder = ['Mayor', 'Vice Mayor', SB_MEMBER_POSITION];
-const internalOfficialSourceIds = new Set(['ubay-2026-succession-confirmation']);
+const EX_OFFICIO_GROUP = 'Ex-Officio SB Member';
+const exOfficioPositions = new Set([
+  'Association of Barangay Councils (ABC) President',
+  'Municipal Federation of Sangguniang Kabataan President',
+]);
+const officialPositionOrder = [
+  'Mayor',
+  'Vice Mayor',
+  SB_MEMBER_POSITION,
+  EX_OFFICIO_GROUP,
+];
+const internalOfficialSourceIds = new Set([
+  'ubay-2026-succession-confirmation',
+  'ubay-2026-sb-roster',
+]);
+
+function officialGroupKey(position: string): string {
+  return exOfficioPositions.has(position) ? EX_OFFICIO_GROUP : position;
+}
 
 export function meta({
   location,
@@ -34,9 +49,10 @@ export default function GovernmentRoute() {
   const officials = loadPublishedOfficials().filter(isMunicipalOfficial);
   const officialsByPosition = new Map<string, typeof officials>();
   for (const official of officials) {
-    const positionGroup = officialsByPosition.get(official.position) ?? [];
+    const groupKey = officialGroupKey(official.position);
+    const positionGroup = officialsByPosition.get(groupKey) ?? [];
     positionGroup.push(official);
-    officialsByPosition.set(official.position, positionGroup);
+    officialsByPosition.set(groupKey, positionGroup);
   }
   const officialGroups = Array.from(officialsByPosition.entries()).sort(
     ([firstPosition], [secondPosition]) => {
@@ -119,11 +135,17 @@ export default function GovernmentRoute() {
                 <h3 id={`official-position-${groupIndex}`}>
                   {position === SB_MEMBER_POSITION
                     ? page.sbMembersHeading
-                    : position}
+                    : position === EX_OFFICIO_GROUP
+                      ? page.exOfficioSbMembersHeading
+                      : position}
                 </h3>
                 <ul className="official-list">
                   {positionOfficials.map(official => {
-                    const isSbMember = official.position === SB_MEMBER_POSITION;
+                    const isExOfficio = exOfficioPositions.has(
+                      official.position
+                    );
+                    const isSbMember =
+                      official.position === SB_MEMBER_POSITION || isExOfficio;
                     const office = official.officeId
                       ? (officeById.get(official.officeId) ?? null)
                       : null;
@@ -139,7 +161,12 @@ export default function GovernmentRoute() {
                     return (
                       <li className="official-list-item" key={official.id}>
                         <article className="official-list-entry">
-                          <h4>{formatPublicOfficialName(official.name)}</h4>
+                          <div className="official-identity">
+                            <h4>{formatPublicOfficialName(official.name)}</h4>
+                            {isExOfficio && (
+                              <p className="official-role">{official.position}</p>
+                            )}
+                          </div>
                           <dl className="official-details">
                             <dt>
                               {isSbMember

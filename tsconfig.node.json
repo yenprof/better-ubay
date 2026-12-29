@@ -13,5 +13,5 @@
     "src/domain/**/*.ts",
     "src/i18n/locale.ts"
   ],
-  "exclude": ["src/data/browserLoaders.ts"]
+  "exclude": ["src/data/browser"]
 }

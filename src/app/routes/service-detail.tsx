@@ -1,10 +1,8 @@
 import { useParams } from 'react-router';
 import { Link } from '../../components/RouteTransition';
-import {
-  loadPublishedOfficeById,
-  loadPublishedServiceById,
-  loadSources,
-} from '../../data/browserLoaders';
+import { loadPublishedOfficeById } from '../../data/browser/offices';
+import { loadPublishedServiceById } from '../../data/browser/services';
+import { loadSources } from '../../data/browser/sources';
 import type { Office, Service, Source } from '../../domain/schemas';
 import { dateLocale } from '../../i18n/locale';
 import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';

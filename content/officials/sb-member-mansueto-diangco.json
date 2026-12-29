@@ -1,0 +1,21 @@
+{
+  "id": "sb-member-mansueto-diangco",
+  "status": "published",
+  "verification": "community-verified",
+  "sourceIds": [
+    "ubay-2026-sb-roster"
+  ],
+  "lastReviewed": "2026-12-29T12:00:00.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Diangco, Mansueto",
+  "officeId": null,
+  "barangayId": null,
+  "position": "SB Member",
+  "phone": null,
+  "termStart": "2026-07-23",
+  "termEnd": "2028-06-30",
+  "termText": null,
+  "holdover": false
+}

@@ -11,6 +11,7 @@
     "typecheck": "tsc -b --pretty false",
     "validate:content": "vitest run tests/validate-content.test.ts",
     "check:links": "node scripts/check-document-links.mjs",
+    "check:freshness": "node scripts/check-freshness.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "preview": "node scripts/serve-static.mjs"

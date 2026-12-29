@@ -46,6 +46,7 @@ npm run lint
 npm run typecheck
 npm run validate:content
 npm run check:links
+npm run check:freshness
 npm run test
 npm run build
 npm run test:e2e

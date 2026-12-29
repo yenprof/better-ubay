@@ -12,3 +12,5 @@
 - Non-partisan: no endorsements, campaign material or commentary on officials.
 - Weather: credit Open-Meteo (non-commercial free API), show data time, and do
   not present it as an official warning. Keep OpenStreetMap attribution.
+- Weekly scheduled freshness and link reports remind maintainers of due reviews;
+  see `docs/review-workflow.md`. They never edit civic content.

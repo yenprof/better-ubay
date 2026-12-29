@@ -1,0 +1,21 @@
+{
+  "id": "ex-officio-sb-member-john-phillip-s-nebria",
+  "status": "published",
+  "verification": "community-verified",
+  "sourceIds": [
+    "ubay-2026-sb-roster"
+  ],
+  "lastReviewed": "2026-12-29T12:00:00.000Z",
+  "reviewedBy": "yenprof",
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Nebria, John Phillip S.",
+  "officeId": null,
+  "barangayId": null,
+  "position": "Municipal Federation of Sangguniang Kabataan President",
+  "phone": null,
+  "termStart": null,
+  "termEnd": null,
+  "termText": null,
+  "holdover": false
+}

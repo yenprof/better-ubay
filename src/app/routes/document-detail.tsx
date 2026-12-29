@@ -1,11 +1,9 @@
 import { ExternalLink } from 'lucide-react';
 import { useParams } from 'react-router';
 import { Link } from '../../components/RouteTransition';
-import {
-  loadPublishedDocumentById,
-  loadPublishedOfficeById,
-  loadSources,
-} from '../../data/browserLoaders';
+import { loadPublishedDocumentById } from '../../data/browser/documents';
+import { loadPublishedOfficeById } from '../../data/browser/offices';
+import { loadSources } from '../../data/browser/sources';
 import type { Source } from '../../domain/schemas';
 import { dateLocale, formatMessage } from '../../i18n/locale';
 import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';

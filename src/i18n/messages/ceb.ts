@@ -164,7 +164,7 @@ export const cebMessages: Messages = {
       meta: {
         title: 'Mga Balita ug Pahibalo | Better Ubay',
         description:
-          'Basaha ang mga lokal nga pampublikong pahibalo ug impormasyon sa komunidad gikan sa Ubay, Bohol.',
+          'Dili pa andam ang panid sa mga balita ug pahibalo sa Better Ubay para sa mga balita o pinakabag-ong update gikan sa Ubay, Bohol.',
       },
     },
     transparency: {
@@ -331,6 +331,7 @@ export const cebMessages: Messages = {
       'Wala pa magpatik ang Better Ubay og napamatud-ang rekord sa opisyal. Susiha ang opisyal nga mga channel sa munisipyo o ireport ang opisyal nga dunay tinubdan.',
     action: 'Ireport ang nawala o lipas na nga impormasyon',
     sbMembersHeading: 'Sangguniang Bayan Members',
+    exOfficioSbMembersHeading: 'Ex-Officio Sangguniang Bayan Members',
     officialOffice: 'Opisina',
     officialCommitteeChairmanship: 'Pagkaulo',
     officialTermStart: 'Pagsugod sa termino',
@@ -399,7 +400,7 @@ export const cebMessages: Messages = {
       kicker: 'Lokal nga pahibalo',
       title: 'Mga pampublikong anunsyo',
       description:
-        'Kini nga panid andam na para sa napamatud-ang advisory sa munisipyo, lokal nga pahibalo, ug update nga dunay tinubdan.',
+        'Dili pa andam kini nga panid para sa mga balita o pinakabag-ong update. Magpatik dinhi ang napamatud-ang advisory sa munisipyo, lokal nga pahibalo, ug update nga dunay tinubdan kung anaa na.',
       items: [
         'Mga advisory sa panahon ug katalagman',
         'Mga anunsyo sa munisipyo',
