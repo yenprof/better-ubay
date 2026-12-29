@@ -1,0 +1,20 @@
+{
+  "id": "bplo",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": null,
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Business Permits and Licensing Office",
+  "address": null,
+  "phone": null,
+  "email": null,
+  "website": null,
+  "parentOfficeId": null,
+  "barangayIds": []
+}

@@ -1,0 +1,20 @@
+{
+  "id": "menro",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": null,
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Municipal Environment and Natural Resources Office",
+  "address": null,
+  "phone": null,
+  "email": null,
+  "website": null,
+  "parentOfficeId": null,
+  "barangayIds": []
+}

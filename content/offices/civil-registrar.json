@@ -1,0 +1,22 @@
+{
+  "id": "civil-registrar",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    175
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Office of the Municipal Civil Registrar",
+  "address": "Ground Floor, Municipal Hall",
+  "phone": "09124491733",
+  "email": null,
+  "website": null,
+  "parentOfficeId": null,
+  "barangayIds": []
+}
