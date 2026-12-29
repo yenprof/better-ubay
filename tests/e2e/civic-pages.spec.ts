@@ -475,6 +475,33 @@ test('unknown document detail fails safely', async ({ page }) => {
   ).toHaveAttribute('href', '/transparency');
 });
 
+test('draft transparency documents stay hidden and hosted PDFs download', async ({
+  page,
+}) => {
+  await page.goto('/transparency');
+  await expect(page.locator('.transparency-results')).toHaveCount(0);
+
+  for (const documentId of ['ubay-citizens-charter', 'ubay-revenue-code-2022']) {
+    await page.goto(`/transparency/${documentId}`);
+    await expect(
+      page.getByRole('heading', { name: 'Verified document unavailable' })
+    ).toBeVisible();
+  }
+
+  const origin = new URL(page.url()).origin;
+  for (const [path, expectedBytes] of [
+    ['/documents/ubay-citizens-charter.pdf', 8401348],
+    ['/documents/ubay-revenue-code-2022.pdf', 2400555],
+  ] as const) {
+    const response = await page.request.get(`${origin}${path}`);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('application/pdf');
+    const body = await response.body();
+    expect(body.length).toBe(expectedBytes);
+    expect(body.subarray(0, 5).toString('latin1')).toBe('%PDF-');
+  }
+});
+
 test('footer shows unofficial status, cost, and source link', async ({
   page,
 }) => {

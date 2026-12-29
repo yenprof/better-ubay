@@ -469,6 +469,8 @@ export const enMessages = {
     fileSize: 'File size',
     documentFile: 'Document file',
     openDocument: 'Open document',
+    copyDisclaimer:
+      'Copy of an LGU document; check with the office for amendments',
     sources: 'Sources',
     review: 'Review',
     lastReviewed: 'Last reviewed',

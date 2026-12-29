@@ -16,6 +16,7 @@ const contentTypes = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
+  '.pdf': 'application/pdf',
   '.wasm': 'application/wasm',
 };
 

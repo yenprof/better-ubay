@@ -4,6 +4,7 @@ import { Link } from '../../components/RouteTransition';
 import { loadPublishedDocumentById } from '../../data/browser/documents';
 import { loadPublishedOfficeById } from '../../data/browser/offices';
 import { loadSources } from '../../data/browser/sources';
+import { publicDocumentFileUrl } from '../../domain/documentFiles';
 import type { Source } from '../../domain/schemas';
 import { dateLocale, formatMessage } from '../../i18n/locale';
 import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';
@@ -70,6 +71,7 @@ export default function DocumentDetailRoute() {
     ? new Date(document.lastReviewed).toLocaleDateString(dateLocale(locale))
     : null;
   const fileSize = formatFileSize(document.fileSizeBytes);
+  const localFileUrl = publicDocumentFileUrl(document.filePath);
 
   return (
     <article className="directory-page service-detail">
@@ -135,6 +137,17 @@ export default function DocumentDetailRoute() {
                     {document.fileFormat ? ` (${document.fileFormat})` : ''}{' '}
                     <ExternalLink aria-hidden />
                   </a>
+                ) : localFileUrl ? (
+                  <a
+                    className="document-file-link"
+                    href={localFileUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {page.openDocument}
+                    {document.fileFormat ? ` (${document.fileFormat})` : ''}{' '}
+                    <ExternalLink aria-hidden />
+                  </a>
                 ) : document.filePath ? (
                   <span className="document-file-path">
                     {document.filePath}
@@ -144,6 +157,7 @@ export default function DocumentDetailRoute() {
                 )}
               </dd>
             </dl>
+            <p className="document-disclaimer">{page.copyDisclaimer}</p>
           </section>
         </div>
 

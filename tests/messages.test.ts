@@ -25,6 +25,12 @@ describe('message catalogs', () => {
     );
   });
 
+  it('keep the exact LGU document disclaimer wording', () => {
+    expect(enMessages.documentDetail.copyDisclaimer).toBe(
+      'Copy of an LGU document; check with the office for amendments'
+    );
+  });
+
   it('record human approval of the Cebuano catalog', () => {
     expect(cebCopyReview).toEqual({
       status: 'reviewed',

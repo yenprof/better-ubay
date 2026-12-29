@@ -1968,6 +1968,16 @@ main {
   overflow-wrap: anywhere;
 }
 
+.document-disclaimer {
+  margin: 20px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--gold);
+  background: #fff8e6;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .service-detail-section ul,
 .service-detail-aside ul {
   margin: 0;

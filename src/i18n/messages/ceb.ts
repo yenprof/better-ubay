@@ -489,6 +489,8 @@ export const cebMessages: Messages = {
     fileSize: 'Gidak-on sa file',
     documentFile: 'File sa dokumento',
     openDocument: 'Ablihi ang dokumento',
+    copyDisclaimer:
+      'Kopya sa dokumento sa LGU; susiha sa opisina para sa mga pag-usab',
     sources: 'Mga tinubdan',
     review: 'Pagsusi',
     lastReviewed: 'Kataposang gisusi',

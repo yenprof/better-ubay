@@ -85,6 +85,7 @@ Third-party material keeps its own terms:
 - The municipal hall hero photograph is sourced from the Municipality of Ubay official Facebook page and used for this non-commercial community portal with credit retained; see [docs/image-credits.md](docs/image-credits.md). It is not covered by the Better Ubay MIT license.
 - OpenStreetMap map data and tiles remain © OpenStreetMap contributors and subject to the Open Database License and OpenStreetMap's terms.
 - Open-Meteo weather data and API remain subject to Open-Meteo's terms and attribution requirements.
+- The LGU document copies in `public/documents/` (`ubay-citizens-charter.pdf` and `ubay-revenue-code-2022.pdf`) are not covered by the Better Ubay MIT license.
 - Linked or quoted government documents, public records, and other third-party source material remain subject to their original publishers' terms.
 
 Note: Currently ongoing as a side project, delays or sudden staleness of status are expected.

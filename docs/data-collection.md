@@ -31,6 +31,11 @@ Missing or unverified civic facts. Add a source, then have a human review before
 - Extra roster details (Fuentes' presiding officer role and previous assignments, nicknames, representation/legal basis, standing committee list, and verification labels) are not published.
 - Optional direct URL follow-up: Bohol Island News and The Bohol Tribune reported Mayor Violeta Diangco-Reyes's passing on June 22, 2026; add a direct official/news URL to `ubay-2026-succession-confirmation` if desired, especially for the exact July 6, 2026 oath/assumption date.
 
+## Transparency documents
+
+- Two **draft** LGU document records await human review/publishing (`reviewedBy: null`, `lastReviewed: null`, `verification: "unverified"`, `status: "draft"`): `ubay-citizens-charter` (Citizen's Charter, Revised 2023 Edition, Municipal Ordinance No. 07, Series of 2024, adopted 2024-04-03; 175 pp; 8,401,348 bytes) and `ubay-revenue-code-2022` (2022 Revised Local Revenue Code, Municipal Ordinance No. 13, Series of 2022, enacted 2022-11-02; 105 pp; 2,400,555 bytes). Their sources are `lgu-ubay-citizens-charter` and `lgu-ubay-revenue-code-2022`; unknown fields (`fiscalYear`, `officeId`) remain `null`. Source PDFs were supplied in the maintainer's downloads folder; unchanged copies live in `public/documents/` and are not covered by the project MIT license. Both stay hidden from `/transparency` and prerendered routes until a human publishes them.
+- The revenue code's effective date (2023-01-01 per the supplied task context) is not stored in the schema or displayed; confirm it against the document during human review before publishing.
+
 ## National hotlines
 
 - 911 is listed as the National Emergency Hotline by the [Philippine Government eHotlines directory](https://ehotlines.e.gov.ph/). A second human review is still required before recording review metadata.
