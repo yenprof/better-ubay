@@ -3,6 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  loadListedOfficeById,
+  loadListedOffices,
   loadPublishedOfficeById,
   loadPublishedOffices,
 } from '../src/data/loaders';
@@ -111,6 +113,24 @@ describe('published offices', () => {
       ).resolves.toBeNull();
       await expect(
         loadPublishedOfficeById('fake-superseded', root)
+      ).resolves.toBeNull();
+
+      const listedOffices = await loadListedOffices(root);
+      expect(listedOffices.map(office => office.id)).toEqual([
+        'fake-alpha',
+        'fake-draft',
+        'fake-zeta',
+      ]);
+      await expect(
+        loadListedOfficeById('fake-draft', root)
+      ).resolves.toMatchObject({
+        name: 'Draft Fake Office',
+      });
+      await expect(
+        loadListedOfficeById('fake-archived', root)
+      ).resolves.toBeNull();
+      await expect(
+        loadListedOfficeById('fake-superseded', root)
       ).resolves.toBeNull();
     } finally {
       await rm(root, { recursive: true, force: true });

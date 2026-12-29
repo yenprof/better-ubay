@@ -1,12 +1,12 @@
 import { useParams } from 'react-router';
 import { Link } from '../../components/RouteTransition';
 import {
-  loadPublishedOfficeById,
-  loadPublishedOffices,
+  loadListedOfficeById,
+  loadListedOffices,
 } from '../../data/browser/offices';
 import { loadSources } from '../../data/browser/sources';
 import type { Office, Source } from '../../domain/schemas';
-import { dateLocale, formatMessage } from '../../i18n/locale';
+import { dateLocale } from '../../i18n/locale';
 import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
@@ -17,7 +17,7 @@ export function meta({
   location: { pathname: string };
   params?: { slug?: string };
 }) {
-  const office = params?.slug ? loadPublishedOfficeById(params.slug) : null;
+  const office = params?.slug ? loadListedOfficeById(params.slug) : null;
   if (office) {
     return buildRecordMeta(
       location.pathname,
@@ -43,7 +43,7 @@ export default function OfficeDetailRoute() {
   const { locale, messages, to } = useI18n();
   const page = messages.officeDetail;
   const notYetVerified = messages.common.notYetVerified;
-  const office = loadPublishedOfficeById(slug ?? '');
+  const office = loadListedOfficeById(slug ?? '');
 
   if (!office) {
     return (
@@ -59,7 +59,7 @@ export default function OfficeDetailRoute() {
   }
 
   const parentOffice: Office | null = office.parentOfficeId
-    ? loadPublishedOffices().find(item => item.id === office.parentOfficeId) ??
+    ? loadListedOffices().find(item => item.id === office.parentOfficeId) ??
       null
     : null;
   const sources: Source[] = loadSources().filter(source =>
@@ -165,14 +165,6 @@ export default function OfficeDetailRoute() {
             <dl>
               <dt>{page.lastReviewed}</dt>
               <dd>{reviewDate ?? notYetVerified}</dd>
-              <dt>{page.reviewedBy}</dt>
-              <dd>{office.reviewedBy ?? notYetVerified}</dd>
-              <dt>{page.reviewCycle}</dt>
-              <dd>
-                {formatMessage(messages.common.days, {
-                  count: office.reviewEveryDays,
-                })}
-              </dd>
             </dl>
             <Link className="text-link" to={to('/corrections')}>
               {page.suggestCorrection}

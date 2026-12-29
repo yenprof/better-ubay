@@ -2,7 +2,7 @@ import { ArrowRight, RotateCcw } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 import { Link } from '../components/RouteTransition';
 import { loadListedDocuments } from '../data/browser/documents';
-import { loadPublishedOffices } from '../data/browser/offices';
+import { loadListedOffices } from '../data/browser/offices';
 import {
   allDocumentFilters,
   filterDocuments,
@@ -18,7 +18,7 @@ export default function TransparencyPage() {
   const page = messages.transparencyPage;
   const notYetVerified = messages.common.notYetVerified;
   const documents = loadListedDocuments();
-  const offices = loadPublishedOffices();
+  const offices = loadListedOffices();
 
   const documentTypes = Array.from(
     new Set(documents.map(document => document.documentType))

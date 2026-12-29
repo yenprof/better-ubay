@@ -12,6 +12,7 @@ export const sharedRecordSchema = z.object({
   status: statusSchema,
   verification: verificationSchema,
   sourceIds: z.array(z.string().min(1)),
+  sourcePdfPages: z.array(z.number().int().positive()).nullable().optional(),
   lastReviewed: z.string().datetime().nullable(),
   reviewedBy: z.string().min(1).nullable(),
   reviewEveryDays: z.number().int().positive(),
@@ -52,6 +53,7 @@ export const sourceSchema = z.object({
   url: z.url().nullable(),
   filePath: z.string().min(1).nullable(),
   documentDate: z.string().date().nullable(),
+  effectiveDate: z.string().date().nullable().optional(),
   retrievedOn: z.string().date(),
 });
 

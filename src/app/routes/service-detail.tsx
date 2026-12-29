@@ -1,6 +1,6 @@
 import { useParams } from 'react-router';
 import { Link } from '../../components/RouteTransition';
-import { loadPublishedOfficeById } from '../../data/browser/offices';
+import { loadListedOfficeById } from '../../data/browser/offices';
 import { loadPublishedServiceById } from '../../data/browser/services';
 import { loadSources } from '../../data/browser/sources';
 import type { Office, Service, Source } from '../../domain/schemas';
@@ -71,7 +71,7 @@ export default function ServiceDetailRoute() {
   const data: ServiceDetailData = resolvedService
     ? {
         service: resolvedService,
-        office: loadPublishedOfficeById(resolvedService.officeId),
+        office: loadListedOfficeById(resolvedService.officeId),
         sources: loadSources().filter(source =>
           resolvedService.sourceIds.includes(source.id)
         ),

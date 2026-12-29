@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../../components/RouteTransition';
 import { loadPublishedOfficials } from '../../data/browser/officials';
-import { loadPublishedOffices } from '../../data/browser/offices';
+import { loadListedOffices } from '../../data/browser/offices';
 import { loadSources } from '../../data/browser/sources';
 import {
   formatPublicOfficialName,
@@ -44,7 +44,7 @@ export default function GovernmentRoute() {
   const { messages, to } = useI18n();
   const page = messages.governmentPage;
   const notYetVerified = messages.common.notYetVerified;
-  const offices = loadPublishedOffices();
+  const offices = loadListedOffices();
   const officeById = new Map(offices.map(office => [office.id, office]));
   const officials = loadPublishedOfficials().filter(isMunicipalOfficial);
   const officialsByPosition = new Map<string, typeof officials>();
@@ -99,7 +99,13 @@ export default function GovernmentRoute() {
               >
                 <div>
                   <h2>{office.name}</h2>
-                  <span>{office.address ?? page.addressNotVerified}</span>
+                  <span>
+                    {office.address ?? notYetVerified}
+                    {(office.status === 'draft' ||
+                      office.verification === 'unverified') &&
+                      office.address !== null &&
+                      ` · ${notYetVerified}`}
+                  </span>
                 </div>
                 <ArrowRight aria-hidden />
               </Link>

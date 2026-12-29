@@ -267,6 +267,21 @@ export async function loadPublishedOfficeById(
   return offices.find(office => office.id === id) ?? null;
 }
 
+export async function loadListedOffices(root = process.cwd()) {
+  const offices = await loadOffices(root);
+  return offices
+    .filter(isListedRecord)
+    .sort((first, second) => first.name.localeCompare(second.name));
+}
+
+export async function loadListedOfficeById(
+  id: string,
+  root = process.cwd()
+) {
+  const offices = await loadListedOffices(root);
+  return offices.find(office => office.id === id) ?? null;
+}
+
 export async function loadPublishedOfficials(root = process.cwd()) {
   const officials = await loadOfficials(root);
   return officials

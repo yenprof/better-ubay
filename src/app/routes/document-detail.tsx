@@ -2,7 +2,7 @@ import { ExternalLink } from 'lucide-react';
 import { useParams } from 'react-router';
 import { Link } from '../../components/RouteTransition';
 import { loadListedDocumentById } from '../../data/browser/documents';
-import { loadPublishedOfficeById } from '../../data/browser/offices';
+import { loadListedOfficeById } from '../../data/browser/offices';
 import { loadSources } from '../../data/browser/sources';
 import { publicDocumentFileUrl } from '../../domain/documentFiles';
 import type { Source } from '../../domain/schemas';
@@ -62,7 +62,7 @@ export default function DocumentDetailRoute() {
   }
 
   const office = document.officeId
-    ? loadPublishedOfficeById(document.officeId)
+    ? loadListedOfficeById(document.officeId)
     : null;
   const sources: Source[] = loadSources().filter(source =>
     document.sourceIds.includes(source.id)

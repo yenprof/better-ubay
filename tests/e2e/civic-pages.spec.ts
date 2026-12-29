@@ -150,13 +150,26 @@ test('news topic labels do not lead to an unrelated government page', async ({
   ).toHaveCount(0);
 });
 
-test('government route exposes safe empty offices and published officials', async ({
+test('government route exposes listed draft offices and published officials', async ({
   page,
 }) => {
   await page.goto('/government');
   await expect(
     page.getByRole('heading', { name: 'No verified offices yet' })
-  ).toBeVisible();
+  ).toHaveCount(0);
+  await expect(
+    page.locator('section[aria-labelledby="offices-heading"] .directory-card')
+  ).toHaveCount(18);
+  await expect(
+    page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
+      hasText: 'General Services Office',
+    })
+  ).toContainText('Not yet verified');
+  await expect(
+    page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
+      hasText: 'Business Permits and Licensing Office',
+    })
+  ).toContainText('Not yet verified');
   await expect(
     page.getByRole('heading', { name: 'No verified officials yet' })
   ).toHaveCount(0);
@@ -259,6 +272,22 @@ test('government route exposes safe empty offices and published officials', asyn
   await expect(page.locator('.official-roster')).toContainText(
     'DILG Bohol Province Local Government Units Directory'
   );
+});
+
+test('draft office detail displays unverified label and hides review cycle fields', async ({
+  page,
+}) => {
+  await page.goto('/government/offices/gso');
+  await expect(
+    page.getByRole('heading', { name: 'General Services Office' })
+  ).toBeVisible();
+  await expect(page.locator('.service-verification')).toContainText(
+    'unverified'
+  );
+  await expect(page.locator('main')).toContainText('Last reviewed');
+  await expect(page.locator('main')).toContainText('Not yet verified');
+  await expect(page.locator('main')).not.toContainText('Reviewed by');
+  await expect(page.locator('main')).not.toContainText('Review cycle');
 });
 
 test('barangays route lists 44 pressable disclosures with captain details', async ({

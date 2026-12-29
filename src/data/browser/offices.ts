@@ -1,22 +1,26 @@
+import listedOfficesData from 'virtual:listed-offices';
 import { officeSchema, type Office } from '../../domain/schemas';
-import { isPublishedRecord } from '../publishFilter';
-import { parseModules } from './parse';
+import { isListedRecord } from '../publishFilter';
 
-const officeModules = import.meta.glob('/content/offices/*.json', {
-  eager: true,
-  import: 'default',
-});
-
-export function loadOffices(): Office[] {
-  return parseModules(officeModules, officeSchema);
-}
-
-export function loadPublishedOffices(): Office[] {
-  return parseModules(officeModules, officeSchema)
-    .filter(isPublishedRecord)
+function parseListedOffices(): Office[] {
+  return listedOfficesData
+    .map((record, index) => {
+      const result = officeSchema.safeParse(record);
+      if (!result.success) {
+        throw new Error(
+          `Invalid content in virtual:listed-offices record ${index + 1}: ${result.error.message}`
+        );
+      }
+      return result.data;
+    })
+    .filter(isListedRecord)
     .sort((first, second) => first.name.localeCompare(second.name));
 }
 
-export function loadPublishedOfficeById(id: string): Office | null {
-  return loadPublishedOffices().find(office => office.id === id) ?? null;
+export function loadListedOffices(): Office[] {
+  return parseListedOffices();
+}
+
+export function loadListedOfficeById(id: string): Office | null {
+  return loadListedOffices().find(office => office.id === id) ?? null;
 }

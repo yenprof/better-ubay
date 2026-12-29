@@ -468,4 +468,101 @@ describe('content validation', () => {
       'Unpublished barangayId'
     );
   });
+
+  it('accepts optional sourcePdfPages on records and rejects non-positive pages', async () => {
+    const root = await makeRoot();
+    await writeFakeSource(root);
+    await writeFile(
+      join(root, 'content/offices/fake-office-pages.json'),
+      JSON.stringify({
+        id: 'fake-office-pages',
+        status: 'draft',
+        verification: 'unverified',
+        sourceIds: ['fake-source'],
+        sourcePdfPages: [1, 2],
+        lastReviewed: null,
+        reviewedBy: null,
+        reviewEveryDays: 180,
+        supersededBy: null,
+        name: 'Fake Office With Pages',
+        address: null,
+        phone: null,
+        email: null,
+        website: null,
+        parentOfficeId: null,
+        barangayIds: [],
+      })
+    );
+    await expect(loadCivicContent(root)).resolves.toMatchObject({
+      offices: [
+        {
+          id: 'fake-office-pages',
+          sourcePdfPages: [1, 2],
+        },
+      ],
+    });
+
+    await writeFile(
+      join(root, 'content/offices/fake-office-pages.json'),
+      JSON.stringify({
+        id: 'fake-office-pages',
+        status: 'draft',
+        verification: 'unverified',
+        sourceIds: ['fake-source'],
+        sourcePdfPages: [0],
+        lastReviewed: null,
+        reviewedBy: null,
+        reviewEveryDays: 180,
+        supersededBy: null,
+        name: 'Fake Office Bad Page',
+        address: null,
+        phone: null,
+        email: null,
+        website: null,
+        parentOfficeId: null,
+        barangayIds: [],
+      })
+    );
+    await expect(loadCivicContent(root)).rejects.toThrow();
+  });
+
+  it('accepts optional effectiveDate on sources and rejects invalid dates', async () => {
+    const root = await makeRoot();
+    await writeFile(
+      join(root, 'content/sources/fake-source.json'),
+      JSON.stringify({
+        id: 'fake-source',
+        title: 'Fake public source',
+        publisher: 'Fake test publisher',
+        url: null,
+        filePath: null,
+        documentDate: '2025-01-01',
+        effectiveDate: '2025-02-01',
+        retrievedOn: '2026-01-01',
+      })
+    );
+    await expect(loadCivicContent(root)).resolves.toMatchObject({
+      sources: [
+        {
+          id: 'fake-source',
+          effectiveDate: '2025-02-01',
+        },
+      ],
+    });
+
+    await writeFile(
+      join(root, 'content/sources/fake-source.json'),
+      JSON.stringify({
+        id: 'fake-source',
+        title: 'Fake public source',
+        publisher: 'Fake test publisher',
+        url: null,
+        filePath: null,
+        documentDate: '2025-01-01',
+        effectiveDate: 'not-a-date',
+        retrievedOn: '2026-01-01',
+      })
+    );
+    await expect(loadCivicContent(root)).rejects.toThrow();
+  });
 });
