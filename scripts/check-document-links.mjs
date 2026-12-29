@@ -13,17 +13,17 @@ if (!Number.isInteger(timeoutMs) || timeoutMs <= 0) {
   throw new Error('DOCUMENT_LINK_TIMEOUT_MS must be a positive integer.');
 }
 
-function isPublishedDocument(document) {
+function isListedDocument(document) {
   return (
     typeof document === 'object' &&
     document !== null &&
     !Array.isArray(document) &&
-    document.status === 'published' &&
+    document.status !== 'archived' &&
     (document.supersededBy === null || document.supersededBy === undefined)
   );
 }
 
-async function loadPublishedDocuments() {
+async function loadListedDocuments() {
   let names;
   try {
     names = await readdir(documentsDirectory);
@@ -36,7 +36,7 @@ async function loadPublishedDocuments() {
   for (const name of names.filter(name => name.endsWith('.json')).sort()) {
     const text = await readFile(join(documentsDirectory, name), 'utf8');
     const parsed = JSON.parse(text);
-    if (isPublishedDocument(parsed)) documents.push(parsed);
+    if (isListedDocument(parsed)) documents.push(parsed);
   }
   return documents;
 }
@@ -99,7 +99,7 @@ async function checkFilePath(filePath) {
 }
 
 async function main() {
-  const documents = await loadPublishedDocuments();
+  const documents = await loadListedDocuments();
   let checked = 0;
   let failures = 0;
 
@@ -112,7 +112,7 @@ async function main() {
     if (!hasUrl && !hasPath) {
       failures += 1;
       checked += 1;
-      console.error(`FAIL ${id}: published document has no fileUrl or filePath`);
+      console.error(`FAIL ${id}: listed document has no fileUrl or filePath`);
       continue;
     }
 
@@ -148,7 +148,7 @@ async function main() {
   }
 
   console.log(
-    `Document link check passed: ${documents.length} published document(s), ${checked} link(s) checked.`
+    `Document link check passed: ${documents.length} listed document(s), ${checked} link(s) checked.`
   );
 }
 

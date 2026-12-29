@@ -52,23 +52,23 @@ afterEach(async () => {
 });
 
 describe('document link checker', () => {
-  it('passes when there are no published documents', async () => {
+  it('passes when there are no listed documents', async () => {
     const root = await makeRoot();
     roots.push(root);
-    await writeDocument(root, 'fake-draft', {
-      id: 'fake-draft',
-      status: 'draft',
+    await writeDocument(root, 'fake-archived', {
+      id: 'fake-archived',
+      status: 'archived',
       fileUrl: 'not-a-url',
     });
 
     const { stdout } = await runCheck(root);
 
     expect(stdout).toContain(
-      'Document link check passed: 0 published document(s), 0 link(s) checked.'
+      'Document link check passed: 0 listed document(s), 0 link(s) checked.'
     );
   });
 
-  it('checks reachable URLs, HEAD fallback, local files, and ignores unpublished records', async () => {
+  it('checks reachable URLs, HEAD fallback, local files, includes drafts, and ignores archived or superseded records', async () => {
     const methods = [];
     const server = createServer((request, response) => {
       methods.push(request.method);
@@ -107,7 +107,7 @@ describe('document link checker', () => {
     await writeDocument(root, 'fake-draft', {
       id: 'fake-draft',
       status: 'draft',
-      fileUrl: `${baseUrl}/missing.pdf`,
+      filePath: 'content/documents/fake-local.pdf',
     });
     await writeDocument(root, 'fake-superseded', {
       id: 'fake-superseded',
@@ -123,7 +123,7 @@ describe('document link checker', () => {
     const { stdout } = await runCheck(root);
 
     expect(stdout).toContain(
-      'Document link check passed: 2 published document(s), 3 link(s) checked.'
+      'Document link check passed: 3 listed document(s), 4 link(s) checked.'
     );
     expect(methods.filter(method => method === 'GET')).toHaveLength(1);
     expect(methods.filter(method => method === 'HEAD')).toHaveLength(2);
@@ -150,6 +150,7 @@ describe('document link checker', () => {
     });
     await writeDocument(root, 'fake-empty', {
       id: 'fake-empty',
+      status: 'draft',
     });
 
     const error = await runCheck(root).catch(error => error);

@@ -1,5 +1,5 @@
 import { publicDocumentSchema, type PublicDocument } from '../../domain/schemas';
-import { isPublishedRecord } from '../publishFilter';
+import { isListedRecord } from '../publishFilter';
 import { parseModules } from './parse';
 
 const documentModules = import.meta.glob('/content/documents/*.json', {
@@ -7,14 +7,12 @@ const documentModules = import.meta.glob('/content/documents/*.json', {
   import: 'default',
 });
 
-export function loadPublishedDocuments(): PublicDocument[] {
+export function loadListedDocuments(): PublicDocument[] {
   return parseModules(documentModules, publicDocumentSchema)
-    .filter(isPublishedRecord)
+    .filter(isListedRecord)
     .sort((first, second) => first.title.localeCompare(second.title));
 }
 
-export function loadPublishedDocumentById(id: string): PublicDocument | null {
-  return (
-    loadPublishedDocuments().find(document => document.id === id) ?? null
-  );
+export function loadListedDocumentById(id: string): PublicDocument | null {
+  return loadListedDocuments().find(document => document.id === id) ?? null;
 }

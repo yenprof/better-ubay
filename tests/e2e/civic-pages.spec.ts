@@ -458,11 +458,36 @@ test('Cebuano routes render reviewed Cebuano interface copy', async ({
   ).toBeVisible();
 });
 
-test('transparency route exposes a safe empty state', async ({ page }) => {
+test('transparency route lists the LGU documents with an unverified label', async ({
+  page,
+}) => {
   await page.goto('/transparency');
   await expect(
-    page.getByRole('heading', { name: 'No verified public documents yet' })
+    page.getByRole('heading', { name: 'Public documents and records' })
   ).toBeVisible();
+  await expect(page.locator('.transparency-count')).toHaveText(
+    '2 documents shown'
+  );
+  await expect(page.locator('.transparency-results a.directory-card')).toHaveCount(
+    2
+  );
+  await expect(
+    page.getByRole('link', { name: /Citizen's Charter/ })
+  ).toHaveAttribute('href', '/transparency/ubay-citizens-charter');
+  await expect(
+    page.getByRole('link', { name: /2022 Revised Local Revenue Code/ })
+  ).toHaveAttribute('href', '/transparency/ubay-revenue-code-2022');
+  await expect(page.locator('.transparency-results')).toContainText(
+    'Not yet verified'
+  );
+
+  await page.goto('/ceb/transparency');
+  await expect(
+    page.getByRole('heading', { name: 'Mga publikong dokumento ug rekord' })
+  ).toBeVisible();
+  await expect(page.locator('.transparency-results a.directory-card')).toHaveCount(
+    2
+  );
 });
 
 test('unknown document detail fails safely', async ({ page }) => {
@@ -475,29 +500,65 @@ test('unknown document detail fails safely', async ({ page }) => {
   ).toHaveAttribute('href', '/transparency');
 });
 
-test('draft transparency documents stay hidden and hosted PDFs download', async ({
+test('unverified draft documents show details, downloads, sources, and hosted PDFs download', async ({
   page,
 }) => {
-  await page.goto('/transparency');
-  await expect(page.locator('.transparency-results')).toHaveCount(0);
+  const documents = [
+    {
+      id: 'ubay-citizens-charter',
+      title:
+        "Citizen's Charter (Revised 2023 Edition) — Municipal Ordinance No. 07, Series of 2024",
+      file: 'ubay-citizens-charter.pdf',
+      bytes: 8401348,
+      sizeLabel: '8.0 MB',
+      sourceUrl: 'http://www.lguubay.com/ARTA_CC_20240906.pdf',
+    },
+    {
+      id: 'ubay-revenue-code-2022',
+      title:
+        '2022 Revised Local Revenue Code — Municipal Ordinance No. 13, Series of 2022',
+      file: 'ubay-revenue-code-2022.pdf',
+      bytes: 2400555,
+      sizeLabel: '2.3 MB',
+      sourceUrl:
+        'https://www.lguubay.com/2022-Revised-Revenue-Code-of-the-Municipality-of-Ubay-Bohol.-SP-approved.pdf',
+    },
+  ];
 
-  for (const documentId of ['ubay-citizens-charter', 'ubay-revenue-code-2022']) {
-    await page.goto(`/transparency/${documentId}`);
+  for (const document of documents) {
+    await page.goto(`/transparency/${document.id}`);
     await expect(
-      page.getByRole('heading', { name: 'Verified document unavailable' })
+      page.getByRole('heading', { level: 1, name: document.title })
     ).toBeVisible();
+    await expect(page.locator('.service-verification')).toContainText(
+      'Verification status: unverified'
+    );
+    const details = page.locator('.document-details');
+    await expect(details).toContainText('PDF');
+    await expect(details).toContainText(document.sizeLabel);
+    await expect(
+      page.getByRole('link', { name: /Open document \(PDF\)/ })
+    ).toHaveAttribute('href', `/documents/${document.file}`);
+    await expect(page.locator('.document-disclaimer')).toHaveText(
+      'Copy of an LGU document; check with the office for amendments'
+    );
+    await expect(
+      page.locator(`.service-detail-aside a[href="${document.sourceUrl}"]`)
+    ).toHaveCount(1);
+    await expect(page.locator('.service-detail-aside')).toContainText(
+      'Not yet verified'
+    );
   }
 
   const origin = new URL(page.url()).origin;
-  for (const [path, expectedBytes] of [
-    ['/documents/ubay-citizens-charter.pdf', 8401348],
-    ['/documents/ubay-revenue-code-2022.pdf', 2400555],
-  ] as const) {
-    const response = await page.request.get(`${origin}${path}`);
+  for (const document of documents) {
+    const response = await page.request.get(
+      `${origin}/documents/${document.file}`
+    );
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain('application/pdf');
     const body = await response.body();
-    expect(body.length).toBe(expectedBytes);
+    expect(body.length).toBe(document.bytes);
     expect(body.subarray(0, 5).toString('latin1')).toBe('%PDF-');
   }
 });

@@ -1,7 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import { useParams } from 'react-router';
 import { Link } from '../../components/RouteTransition';
-import { loadPublishedDocumentById } from '../../data/browser/documents';
+import { loadListedDocumentById } from '../../data/browser/documents';
 import { loadPublishedOfficeById } from '../../data/browser/offices';
 import { loadSources } from '../../data/browser/sources';
 import { publicDocumentFileUrl } from '../../domain/documentFiles';
@@ -18,13 +18,13 @@ export function meta({
   params?: { slug?: string };
 }) {
   const document = params?.slug
-    ? loadPublishedDocumentById(params.slug)
+    ? loadListedDocumentById(params.slug)
     : null;
   if (document) {
     return buildRecordMeta(
       location.pathname,
       document.title,
-      `${document.documentType} published by ${document.publisher}.`
+      `${document.documentType} from ${document.publisher}.`
     );
   }
   return buildPageMeta(location.pathname, 'documentDetail');
@@ -43,7 +43,7 @@ export default function DocumentDetailRoute() {
   const { locale, messages, to } = useI18n();
   const page = messages.documentDetail;
   const notYetVerified = messages.common.notYetVerified;
-  const document = loadPublishedDocumentById(slug ?? '');
+  const document = loadListedDocumentById(slug ?? '');
 
   if (!document) {
     return (

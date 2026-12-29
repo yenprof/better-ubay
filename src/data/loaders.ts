@@ -13,7 +13,7 @@ import {
   type Source,
 } from '../domain/schemas';
 import { isVerifiedPublishedEmergencyContact } from './emergencyContacts';
-import { isPublishedRecord } from './publishFilter';
+import { isListedRecord, isPublishedRecord } from './publishFilter';
 
 type JsonObject = Record<string, unknown>;
 
@@ -229,6 +229,21 @@ export async function loadPublishedDocumentById(
   root = process.cwd()
 ) {
   const documents = await loadPublishedDocuments(root);
+  return documents.find(document => document.id === id) ?? null;
+}
+
+export async function loadListedDocuments(root = process.cwd()) {
+  const documents = await loadPublicDocuments(root);
+  return documents
+    .filter(isListedRecord)
+    .sort((first, second) => first.title.localeCompare(second.title));
+}
+
+export async function loadListedDocumentById(
+  id: string,
+  root = process.cwd()
+) {
+  const documents = await loadListedDocuments(root);
   return documents.find(document => document.id === id) ?? null;
 }
 

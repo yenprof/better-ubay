@@ -1,7 +1,7 @@
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 import { Link } from '../components/RouteTransition';
-import { loadPublishedDocuments } from '../data/browser/documents';
+import { loadListedDocuments } from '../data/browser/documents';
 import { loadPublishedOffices } from '../data/browser/offices';
 import {
   allDocumentFilters,
@@ -16,7 +16,8 @@ export default function TransparencyPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { messages, to } = useI18n();
   const page = messages.transparencyPage;
-  const documents = loadPublishedDocuments();
+  const notYetVerified = messages.common.notYetVerified;
+  const documents = loadListedDocuments();
   const offices = loadPublishedOffices();
 
   const documentTypes = Array.from(
@@ -192,6 +193,7 @@ export default function TransparencyPage() {
                       {document.fiscalYear !== null &&
                         ` · ${document.fiscalYear}`}
                       {` · ${document.publisher}`}
+                      {document.status === 'draft' && ` · ${notYetVerified}`}
                     </span>
                   </div>
                   <ArrowRight aria-hidden />

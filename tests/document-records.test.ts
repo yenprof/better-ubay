@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   loadCivicContent,
+  loadListedDocumentById,
+  loadListedDocuments,
   loadPublishedDocuments,
 } from '../src/data/loaders';
 
@@ -27,8 +29,19 @@ const expectedDocuments = [
 ] as const;
 
 describe('repository transparency document records', () => {
-  it('keeps both draft documents out of published document results', async () => {
+  it('keeps drafts out of published results while listing them publicly', async () => {
     await expect(loadPublishedDocuments(process.cwd())).resolves.toEqual([]);
+    const listed = await loadListedDocuments(process.cwd());
+    expect(listed.map(document => document.id).sort()).toEqual(
+      expectedDocuments.map(document => document.id).sort()
+    );
+    await expect(
+      loadListedDocumentById('ubay-citizens-charter', process.cwd())
+    ).resolves.toMatchObject({
+      id: 'ubay-citizens-charter',
+      status: 'draft',
+      verification: 'unverified',
+    });
   });
 
   it('validates draft LGU documents, local files, and source metadata', async () => {

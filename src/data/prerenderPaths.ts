@@ -1,8 +1,8 @@
 import { localizePath, locales } from '../i18n/locale';
 import {
   loadBarangays,
+  loadListedDocuments,
   loadOffices,
-  loadPublishedDocuments,
   loadServices,
 } from './loaders';
 import { isPublishedRecord } from './publishFilter';
@@ -28,7 +28,7 @@ export async function getPrerenderPaths(root = process.cwd()) {
     loadServices(root),
     loadOffices(root),
     loadBarangays(root),
-    loadPublishedDocuments(root),
+    loadListedDocuments(root),
   ]);
 
   const basePaths = [

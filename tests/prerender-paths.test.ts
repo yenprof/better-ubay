@@ -101,7 +101,7 @@ function recordVersions(
 }
 
 describe('prerender paths', () => {
-  it('includes static paths and only published, non-superseded details', async () => {
+  it('includes static paths, published details, and listed draft documents', async () => {
     const root = await mkdtemp(join(tmpdir(), 'better-ubay-prerender-'));
     try {
       await writeRecords(
@@ -149,6 +149,7 @@ describe('prerender paths', () => {
         '/government/offices/fake-published-office',
         '/barangays/fake-published-barangay',
         '/transparency/fake-published-document',
+        '/transparency/fake-draft-document',
       ]) {
         for (const locale of locales) {
           expect(paths).toContain(localizePath(detailPath, locale));
@@ -165,7 +166,6 @@ describe('prerender paths', () => {
         '/barangays/fake-draft-barangay',
         '/barangays/fake-archived-barangay',
         '/barangays/fake-superseded-barangay',
-        '/transparency/fake-draft-document',
         '/transparency/fake-archived-document',
         '/transparency/fake-superseded-document',
       ]) {

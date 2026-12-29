@@ -13,8 +13,9 @@ reads repository content.
   It lists records overdue, records due within 30 days, and the next review
   date. By default it fails when a published record is overdue; due-soon entries
   are warnings. The report is also appended to the workflow step summary.
-- **Document links:** `node scripts/check-document-links.mjs` checks published
-  document URLs and local file paths. It runs even if the freshness check fails.
+- **Document links:** `node scripts/check-document-links.mjs` checks listed
+  document URLs and local file paths (draft and published records). It runs
+  even if the freshness check fails.
 
 Scheduled failures notify repository maintainers through GitHub Actions.
 

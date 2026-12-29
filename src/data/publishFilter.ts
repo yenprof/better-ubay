@@ -9,3 +9,10 @@ export function isPublishedRecord(record: PublishFilterRecord): boolean {
     (record.supersededBy === null || record.supersededBy === undefined)
   );
 }
+
+export function isListedRecord(record: PublishFilterRecord): boolean {
+  return (
+    record.status !== 'archived' &&
+    (record.supersededBy === null || record.supersededBy === undefined)
+  );
+}
