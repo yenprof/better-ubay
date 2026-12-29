@@ -217,6 +217,21 @@ export async function loadPublishedServiceById(
   return services.find(service => service.id === id) ?? null;
 }
 
+export async function loadListedServices(root = process.cwd()) {
+  const services = await loadServices(root);
+  return services
+    .filter(isListedRecord)
+    .sort((first, second) => first.title.localeCompare(second.title));
+}
+
+export async function loadListedServiceById(
+  id: string,
+  root = process.cwd()
+) {
+  const services = await loadListedServices(root);
+  return services.find(service => service.id === id) ?? null;
+}
+
 export async function loadPublishedDocuments(root = process.cwd()) {
   const documents = await loadPublicDocuments(root);
   return documents

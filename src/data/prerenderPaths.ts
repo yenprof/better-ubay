@@ -3,7 +3,7 @@ import {
   loadBarangays,
   loadListedDocuments,
   loadListedOffices,
-  loadServices,
+  loadListedServices,
 } from './loaders';
 import { isPublishedRecord } from './publishFilter';
 
@@ -25,7 +25,7 @@ export const staticSitePaths = [
 
 export async function getPrerenderPaths(root = process.cwd()) {
   const [services, offices, barangays, documents] = await Promise.all([
-    loadServices(root),
+    loadListedServices(root),
     loadListedOffices(root),
     loadBarangays(root),
     loadListedDocuments(root),
@@ -33,9 +33,7 @@ export async function getPrerenderPaths(root = process.cwd()) {
 
   const basePaths = [
     ...staticSitePaths,
-    ...services
-      .filter(isPublishedRecord)
-      .map(service => `/services/${service.id}`),
+    ...services.map(service => `/services/${service.id}`),
     ...offices.map(office => `/government/offices/${office.id}`),
     ...barangays
       .filter(isPublishedRecord)

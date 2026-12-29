@@ -117,20 +117,69 @@ test('localized routes set html lang, titles, and hreflang alternates', async ({
   ).toHaveAttribute('href', /^https?:\/\/[^/]+\/about$/);
 });
 
-test('services route exposes a safe empty state', async ({ page }) => {
+test('services route lists draft services with search, category filters, and unverified labels', async ({
+  page,
+}) => {
   await page.goto('/services');
   await expect(
     page.getByRole('heading', { name: 'No verified service guides yet' })
-  ).toBeVisible();
-  const reportLink = page.getByRole('link', {
-    name: 'Report missing or outdated information',
-  });
-  await expect(reportLink).toHaveAttribute('href', '/corrections');
-  const reportBottom = await reportLink.evaluate(element =>
-    element.getBoundingClientRect().bottom
+  ).toHaveCount(0);
+  await expect(page.locator('.service-list-item')).toHaveCount(10);
+  await expect(page.locator('.service-list-item').first()).toContainText(
+    'Office of the Municipal Civil Registrar'
   );
-  const viewportHeight = await page.evaluate(() => window.innerHeight);
-  expect(reportBottom).toBeLessThanOrEqual(viewportHeight);
+  await expect(page.locator('.service-list-item').first()).toContainText(
+    'Not yet verified'
+  );
+
+  const searchInput = page.getByRole('searchbox', { name: 'Search services' });
+  await searchInput.fill('delayed');
+  await expect(page.locator('.service-list-item')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page.locator('.service-list-item')).toHaveCount(10);
+});
+
+test('service detail renders 6-section layout at 360px and 1280px without overflow', async ({
+  page,
+}) => {
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/services/birth-registration-timely');
+    await expect(
+      page.getByRole('heading', { name: 'Birth registration (timely)' })
+    ).toBeVisible();
+    await expect(page.locator('.service-breadcrumb')).toContainText('Services');
+    await expect(page.locator('.service-breadcrumb')).toContainText(
+      'Office of the Municipal Civil Registrar'
+    );
+    await expect(page.locator('.service-guide-status')).toContainText(
+      'Not yet verified'
+    );
+    await expect(page.locator('.service-key-facts dt')).toHaveText([
+      'Fee',
+      'Processing time',
+      'Where to go',
+      'Office hours',
+    ]);
+    await expect(page.locator('.service-checklist li')).toHaveCount(4);
+    await expect(page.locator('.service-steps li')).toHaveCount(5);
+    await expect(page.locator('.service-fee-total')).toContainText(
+      'Married or No Father – 100.00 & Not Married – 600.00'
+    );
+    await expect(page.locator('.service-guide-footer')).toContainText(
+      'PDF pp. 99–101'
+    );
+    await expect(page.locator('.service-guide-footer')).toContainText(
+      'Report a correction'
+    );
+    await expect(page.locator('main')).not.toContainText('Reviewed by');
+    await expect(page.locator('main')).not.toContainText('Review cycle');
+
+    const scrollWidth = await page.evaluate(
+      () => document.documentElement.scrollWidth
+    );
+    expect(scrollWidth).toBeLessThanOrEqual(width);
+  }
 });
 
 test('news topic labels do not lead to an unrelated government page', async ({
@@ -159,7 +208,7 @@ test('government route exposes listed draft offices and published officials', as
   ).toHaveCount(0);
   await expect(
     page.locator('section[aria-labelledby="offices-heading"] .directory-card')
-  ).toHaveCount(18);
+  ).toHaveCount(20);
   await expect(
     page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
       hasText: 'General Services Office',
@@ -167,7 +216,17 @@ test('government route exposes listed draft offices and published officials', as
   ).toContainText('Not yet verified');
   await expect(
     page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
-      hasText: 'Business Permits and Licensing Office',
+      hasText: 'Office of the Business Permits and Licenses',
+    })
+  ).toContainText('Not yet verified');
+  await expect(
+    page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
+      hasText: 'Public Employment Service Office (PESO)',
+    })
+  ).toContainText('Not yet verified');
+  await expect(
+    page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
+      hasText: 'Ubay Tourism Office',
     })
   ).toContainText('Not yet verified');
   await expect(
@@ -182,6 +241,10 @@ test('government route exposes listed draft offices and published officials', as
   await expect(
     page.getByRole('heading', { name: 'Reyes, Violeta Diangco' })
   ).toHaveCount(0);
+  await expect(
+    page.locator('.official-list-item').first().locator('time')
+  ).toHaveText(['2026', '2028']);
+  await expect(page.locator('.official-roster')).not.toContainText('2026-07-06');
   await expect(page.locator('.official-position-group > h3')).toHaveText([
     'Mayor',
     'Vice Mayor',
@@ -288,6 +351,21 @@ test('draft office detail displays unverified label and hides review cycle field
   await expect(page.locator('main')).toContainText('Not yet verified');
   await expect(page.locator('main')).not.toContainText('Reviewed by');
   await expect(page.locator('main')).not.toContainText('Review cycle');
+
+  await page.goto('/government/offices/peso');
+  await expect(
+    page.getByRole('heading', {
+      name: 'Public Employment Service Office (PESO)',
+    })
+  ).toBeVisible();
+  await expect(page.locator('main')).toContainText('About PESO');
+  await expect(page.locator('main')).toContainText('PESO UBAY - 2026');
+
+  await page.goto('/government/offices/tourism');
+  await expect(
+    page.getByRole('heading', { name: 'Ubay Tourism Office' })
+  ).toBeVisible();
+  await expect(page.locator('main')).toContainText('Ubay Tourism');
 });
 
 test('barangays route lists 44 pressable disclosures with captain details', async ({

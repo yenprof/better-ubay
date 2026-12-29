@@ -1,0 +1,111 @@
+{
+  "id": "certified-copy-of-civil-registry-documents",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    98,
+    99
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Certified copy of civil registry documents",
+  "summary": "Get a certified transcription or true copy of a birth, marriage, or death certificate registered in Ubay.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Client's copy of birth, death, and marriage Certificate",
+      "whereToGet": "Municipal Civil Registrar's Office"
+    },
+    {
+      "item": "Government-issued / Valid Identification Card",
+      "whereToGet": "BIR, SSS, GSIS, Pag-ibig, PRC, DFA, Post Office, Company Id"
+    },
+    {
+      "item": "Authorization Letter or Special Power (one original)",
+      "whereToGet": "Client / Document Owner",
+      "group": "For the representative of the document owner"
+    },
+    {
+      "item": "Photocopy of Government Issued ID with a signature of the document Owner",
+      "whereToGet": null,
+      "group": "For the representative of the document owner"
+    },
+    {
+      "item": "Photocopy of the Government Issued ID of the representative",
+      "whereToGet": null,
+      "group": "For the representative of the document owner"
+    },
+    {
+      "item": "In case of Death Certification an \"Affidavit of Kinship\" if the spouse, children, parent's is",
+      "whereToGet": null,
+      "group": "For the representative of the document owner"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Birth/Marriage/Death Certification",
+      "amount": "Php 100.00/copy"
+    },
+    {
+      "label": "Certified True Copy",
+      "amount": "Php 100.00/copy"
+    },
+    {
+      "label": "Photocopy",
+      "amount": "Php 100.00/copy"
+    },
+    {
+      "label": "Legal Instrument Cert",
+      "amount": "Php 100.00/copy"
+    },
+    {
+      "label": "Certificate of Finality",
+      "amount": "Php 100.00/copy"
+    },
+    {
+      "label": "Service Fee (Administrative Oath)",
+      "amount": "Php 100.00/copy"
+    },
+    {
+      "label": "Other Miscellaneous Fees)",
+      "amount": "Php 100.00/copy"
+    }
+  ],
+  "feesTotal": "Php100.00 / copy",
+  "steps": [
+    {
+      "action": "Submit the filled-up request form, requirements, and ID. Wait for record retrieval and the order of payment.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Pay the amount in the order of payment at the Treasury and get the Official Receipt.",
+      "fee": "Php 100.00/copy",
+      "time": null
+    },
+    {
+      "action": "Return to the MCR Office and present the Official Receipt. Wait for the document to be prepared and printed.",
+      "fee": "None",
+      "time": "3 mins."
+    },
+    {
+      "action": "Wait for verification of records and signing of the certification.",
+      "fee": "None",
+      "time": "5 mins."
+    },
+    {
+      "action": "Receive the certified copy.",
+      "fee": "None",
+      "time": "2 mins."
+    }
+  ],
+  "processingTime": "20 minutes",
+  "whereToGo": null
+}

@@ -1,10 +1,12 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, RotateCcw, Search } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 import { Link } from '../../components/RouteTransition';
 import ServiceDirectoryList from '../../components/ServiceDirectoryList';
-import { loadPublishedServices } from '../../data/browser/services';
-import { useI18n } from '../../i18n/useI18n';
+import { loadListedOffices } from '../../data/browser/offices';
+import { loadListedServices } from '../../data/browser/services';
+import { formatMessage } from '../../i18n/locale';
 import { buildPageMeta } from '../../i18n/seo';
+import { useI18n } from '../../i18n/useI18n';
 
 export function meta({
   location,
@@ -17,22 +19,54 @@ export function meta({
 export default function ServicesRoute() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { messages, to } = useI18n();
-  const selectedCategory = searchParams.get('category') ?? 'all';
-  const services = loadPublishedServices();
+  const page = messages.servicesPage;
+
+  const services = loadListedServices();
+  const offices = loadListedOffices();
+  const officeNames = new Map(offices.map(office => [office.id, office.name]));
+
+  const requestedCategory = searchParams.get('category') ?? 'all';
+  const query = searchParams.get('q') ?? '';
+  const normalizedQuery = query.trim().toLowerCase();
+
   const categories = [
     'all',
     ...Array.from(new Set(services.map(service => service.category))).sort(),
   ];
-  const visibleServices =
-    selectedCategory === 'all'
-      ? services
-      : services.filter(service => service.category === selectedCategory);
+  const selectedCategory = categories.includes(requestedCategory)
+    ? requestedCategory
+    : 'all';
 
-  const selectCategory = (category: string) => {
-    setSearchParams(category === 'all' ? {} : { category });
+  const visibleServices = services.filter(service => {
+    if (selectedCategory !== 'all' && service.category !== selectedCategory) {
+      return false;
+    }
+    if (normalizedQuery === '') return true;
+    const officeName = officeNames.get(service.officeId) ?? '';
+    const searchable = [
+      service.title,
+      service.summary ?? '',
+      service.category,
+      officeName,
+    ]
+      .join(' ')
+      .toLowerCase();
+    return searchable.includes(normalizedQuery);
+  });
+
+  const updateParams = (nextCategory: string, nextQuery: string) => {
+    const nextParams = new URLSearchParams();
+    if (nextCategory !== 'all') {
+      nextParams.set('category', nextCategory);
+    }
+    if (nextQuery.trim() !== '') {
+      nextParams.set('q', nextQuery);
+    }
+    setSearchParams(nextParams, { replace: true });
   };
 
-  const page = messages.servicesPage;
+  const hasActiveFilters =
+    selectedCategory !== 'all' || normalizedQuery !== '';
 
   return (
     <section className="directory-page services-page">
@@ -55,30 +89,79 @@ export default function ServicesRoute() {
         </div>
       ) : (
         <>
-          <div
-            className="service-category-filters"
-            role="group"
-            aria-label={page.filtersAriaLabel}
-          >
-            {categories.map(category => (
+          <div className="service-controls">
+            <div className="service-search-field">
+              <label htmlFor="service-search-input">{page.searchLabel}</label>
+              <div className="service-search-box">
+                <Search aria-hidden />
+                <input
+                  id="service-search-input"
+                  type="search"
+                  value={query}
+                  placeholder={page.searchPlaceholder}
+                  onChange={event =>
+                    updateParams(selectedCategory, event.target.value)
+                  }
+                />
+              </div>
+            </div>
+
+            <div
+              className="service-category-filters"
+              role="group"
+              aria-label={page.filtersAriaLabel}
+            >
+              {categories.map(category => (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={selectedCategory === category}
+                  onClick={() => updateParams(category, query)}
+                >
+                  {category === 'all' ? page.allServices : category}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="service-results-bar">
+            <p className="service-results-count" role="status">
+              {formatMessage(
+                visibleServices.length === 1
+                  ? page.resultSingular
+                  : page.resultPlural,
+                { count: visibleServices.length }
+              )}
+            </p>
+            {hasActiveFilters && (
               <button
-                key={category}
                 type="button"
-                aria-pressed={selectedCategory === category}
-                onClick={() => selectCategory(category)}
+                className="service-clear-filters"
+                onClick={() => setSearchParams({}, { replace: true })}
               >
-                {category === 'all' ? page.allServices : category}
+                <RotateCcw aria-hidden /> {page.clearFilters}
               </button>
-            ))}
+            )}
           </div>
 
           {visibleServices.length === 0 ? (
             <div className="directory-empty" role="status">
-              <h2>{page.emptyCategoryTitle}</h2>
-              <p>{page.emptyCategoryDescription}</p>
+              <h2>
+                {normalizedQuery !== ''
+                  ? page.emptySearchTitle
+                  : page.emptyCategoryTitle}
+              </h2>
+              <p>
+                {normalizedQuery !== ''
+                  ? page.emptySearchDescription
+                  : page.emptyCategoryDescription}
+              </p>
             </div>
           ) : (
-            <ServiceDirectoryList services={visibleServices} />
+            <ServiceDirectoryList
+              services={visibleServices}
+              officeNames={officeNames}
+            />
           )}
         </>
       )}

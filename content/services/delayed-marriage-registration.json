@@ -1,0 +1,90 @@
+{
+  "id": "delayed-marriage-registration",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    113,
+    114,
+    115
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Delayed marriage registration",
+  "summary": "Register a marriage solemnized in Ubay after the 15-day or 30-day reglementary period.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Ubay residents & Non-Ubay residents (who were married in Ubay)",
+  "requirements": [
+    {
+      "item": "Certificate of Marriage (4 copies) signed by the solemnizing officer",
+      "whereToGet": "Municipal Civil Registrar's Office, Church, Place of marriage"
+    },
+    {
+      "item": "Duly Notarized Affidavit of Cohabitation under Art. 34 of the Family Code (Contracting parties are living together as husband and wife for 5 years without legal impediment to marry)",
+      "whereToGet": "Notary Public",
+      "group": "If applicable"
+    },
+    {
+      "item": "Notarized Request for the celebration of marriage in a place other than those authorized by law",
+      "whereToGet": "Solemnizing Officer",
+      "group": "If applicable"
+    },
+    {
+      "item": "Negative Certification from PSA & CENOMAR",
+      "whereToGet": "PSA"
+    },
+    {
+      "item": "Marriage Certification",
+      "whereToGet": "Solemnizing Officer"
+    },
+    {
+      "item": "Birth Cert. of Children",
+      "whereToGet": "Municipal Civil Registrar's Office"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Late Registration Fee",
+      "amount": "Php 200.00"
+    },
+    {
+      "label": "Electronic End.",
+      "amount": "200.00"
+    }
+  ],
+  "feesTotal": "Php 200.00; With Elec. End. – 400.00",
+  "steps": [
+    {
+      "action": "Submit the filled-out Municipal Form 97 (Certificate of Marriage) duly notarized by a Notary Public and its requirements. Get the order of payment.",
+      "fee": "None",
+      "time": "11 days (mandated 10 days posting period from date of receipt)"
+    },
+    {
+      "action": "Pay the amount in the order of payment at the Treasury and get the Official Receipt.",
+      "fee": "Late Registration Fee Php 200.00; Electronic End. 200.00",
+      "time": null
+    },
+    {
+      "action": "Return to the Civil Registrar's Office, present the Official Receipt, and receive the claiming slip.",
+      "fee": "None",
+      "time": null
+    },
+    {
+      "action": "Return to the MCR's Office after the 10-day posting period and present the claiming slip. Wait for review, registry numbering, and signing.",
+      "fee": "None",
+      "time": null
+    },
+    {
+      "action": "Receive the registered Certificate of Marriage.",
+      "fee": "None",
+      "time": null
+    }
+  ],
+  "processingTime": "11 Days (mandated 10 days posting period from date of receipt; if Release date falls on a holiday, the next working day; if it falls on Saturday or Sunday, release shall be on a Monday.)",
+  "whereToGo": null
+}

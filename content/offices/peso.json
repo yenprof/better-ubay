@@ -1,0 +1,21 @@
+{
+  "id": "peso",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "peso-ubay-2026-facebook",
+    "dole-ble-about-peso"
+  ],
+  "sourcePdfPages": null,
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Public Employment Service Office (PESO)",
+  "address": null,
+  "phone": null,
+  "email": null,
+  "website": null,
+  "parentOfficeId": null,
+  "barangayIds": []
+}

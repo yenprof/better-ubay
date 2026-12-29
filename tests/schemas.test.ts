@@ -74,6 +74,44 @@ describe('civic schemas', () => {
     ).toBe(true);
   });
 
+  it('accepts structured service summary, grouped requirements, per-step fees/time, and feesTotal', () => {
+    expect(
+      serviceSchema.safeParse({
+        ...shared,
+        title: 'Fake structured service',
+        summary: 'Get a fake document from the fake office.',
+        category: 'fake',
+        officeId: 'fake-office',
+        whoCanApply: 'Fake applicants',
+        requirements: [
+          {
+            item: 'Fake ID',
+            whereToGet: 'Fake agency',
+            group: 'Case A',
+          },
+        ],
+        fees: [
+          {
+            label: 'Fake filing fee',
+            amount: 'Php 100.00',
+            group: 'Case A',
+          },
+        ],
+        feesTotal: 'Php 100.00',
+        steps: [
+          {
+            action: 'Submit the fake form.',
+            fee: 'None',
+            time: '5 minutes',
+          },
+        ],
+        processingTime: '5 minutes',
+        whereToGo: 'Ground Floor, Fake Hall',
+        relatedServiceIds: ['fake-other-service'],
+      }).success
+    ).toBe(true);
+  });
+
   it('requires a second review for emergency contact records', () => {
     expect(
       emergencyContactSchema.safeParse({

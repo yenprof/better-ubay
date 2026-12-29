@@ -1,0 +1,126 @@
+{
+  "id": "delayed-birth-registration",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    102,
+    103,
+    104
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Delayed birth registration",
+  "summary": "Register a live birth in Ubay after the 30-day period from the date of birth.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Parents / guardians / attendant at birth / hospital authorities / Lying in Clinics / and persons who have reached legal age but whose facts of births have not been reported at the Civil Registrar's Office",
+  "requirements": [
+    {
+      "item": "Accomplished Certificate of Live Birth (4 copies)",
+      "whereToGet": "Municipal Civil Registrar's Office, Hospital, Maternity/Lying-In Clinics, other birthing facilities"
+    },
+    {
+      "item": "Government-issued / Valid Identification Card",
+      "whereToGet": "BIR, SSS, GSIS, Pag-ibig, PRC, DFA, Post Office, Police Clearance, NBI Clearance"
+    },
+    {
+      "item": "Negative Certification from PSA",
+      "whereToGet": "PSA"
+    },
+    {
+      "item": "Baptismal Certificate",
+      "whereToGet": "Religious Institution"
+    },
+    {
+      "item": "Any two showing name, date and place of birth, mother's name, and father's name (if acknowledged): School Record (Form 137) or TOR (School); Income Tax Return of Parents (BIR); Insurance Policy; Medical Records (Concerned Hospitals or other birthing facilities); Barangay Certification (Barangay of residence); Member's Data Record (PhilHealth); Member's Data Form (Pag-ibig); SSS E-1 Form (SSS); Voter's Certification (COMELEC)",
+      "whereToGet": null
+    },
+    {
+      "item": "Signed Acknowledgment/Admission of Paternity at the back of the Certificate of Live Birth, if the child is acknowledged by the father",
+      "whereToGet": "Notary Public",
+      "group": "If not Married (children born outside of marriage of the parents)"
+    },
+    {
+      "item": "Affidavit to Use the Surname of the Father (AUSF) executed by: Mother and if the mother is below 18 years old with sworn attestation of the grandparents (mother's side); Child if 7 to 17 years old, with Sworn Attestation of the Mother; Child if 18 years old and above (majority age)",
+      "whereToGet": "Notary Public",
+      "group": "If not Married (children born outside of marriage of the parents)"
+    },
+    {
+      "item": "Joint Affidavit of Two Disinterested Persons / Witnesses",
+      "whereToGet": null,
+      "group": "If not Married (children born outside of marriage of the parents)"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Late Reg. Fee",
+      "amount": "200.00",
+      "group": "Married or No Father"
+    },
+    {
+      "label": "Electronic End.",
+      "amount": "200.00",
+      "group": "Married or No Father"
+    },
+    {
+      "label": "Reg. Fee (RA 9255)",
+      "amount": "200.00",
+      "group": "Not Married with AUSF"
+    },
+    {
+      "label": "Cert. of Legal Inst.",
+      "amount": "100.00",
+      "group": "Not Married with AUSF"
+    },
+    {
+      "label": "Reg. of Legal Instrument",
+      "amount": "300.00",
+      "group": "Not Married with AUSF"
+    },
+    {
+      "label": "Elec. End.",
+      "amount": "200.00",
+      "group": "Not Married with AUSF"
+    },
+    {
+      "label": "Late Reg. Fee",
+      "amount": "200.00",
+      "group": "Not Married with AUSF"
+    }
+  ],
+  "feesTotal": "Married or No Father – 200.00 (w/ Elec. End.) – 400.00 & Not Married – 800.00 (w/ Elec. End.) – 1,000.00",
+  "steps": [
+    {
+      "action": "Present the signed Certificate of Live Birth and complete requirements (with notarized admission of paternity and AUSF if not married). Get the Order of Payment.",
+      "fee": "None",
+      "time": "11 days (mandated 10 days posting period from date of receipt)"
+    },
+    {
+      "action": "Pay the amount in the order of payment at the Treasury and get the Official Receipt.",
+      "fee": "See Fees",
+      "time": null
+    },
+    {
+      "action": "Present the Official Receipt to attach to the MF102 with all requirements. Keep the claiming slip and wait for the 10-day posting period.",
+      "fee": "None",
+      "time": null
+    },
+    {
+      "action": "Return to the MCR's Office after the 10-day posting period and present the claiming slip. Wait for review, registry numbering, and signing.",
+      "fee": "None",
+      "time": null
+    },
+    {
+      "action": "Receive the registered document.",
+      "fee": "None",
+      "time": null
+    }
+  ],
+  "processingTime": "11 Days (mandated 10 days posting period from date of receipt; if Release date falls on a holiday, the next working day; if it falls on Saturday or Sunday, release shall be on a Monday.)",
+  "whereToGo": null
+}

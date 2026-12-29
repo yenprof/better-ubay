@@ -57,15 +57,39 @@ export const sourceSchema = z.object({
   retrievedOn: z.string().date(),
 });
 
+export const requirementItemSchema = z.object({
+  item: z.string().min(1),
+  whereToGet: z.string().min(1).nullable().optional(),
+  group: z.string().min(1).nullable().optional(),
+});
+
+export const serviceStepSchema = z.object({
+  action: z.string().min(1),
+  fee: z.string().min(1).nullable().optional(),
+  time: z.string().min(1).nullable().optional(),
+});
+
+export const serviceFeeSchema = z.object({
+  label: z.string().min(1),
+  amount: z.string().min(1).nullable().optional(),
+  group: z.string().min(1).nullable().optional(),
+});
+
 export const serviceSchema = publishedRecordSchema.extend({
   title: z.string().min(1),
+  summary: z.string().min(1).nullable().optional(),
   category: z.string().min(1),
   officeId: z.string().min(1),
   whoCanApply: z.string().nullable(),
-  requirements: z.array(z.string()).nullable(),
-  fees: z.array(z.string()).nullable(),
-  steps: z.array(z.string()).nullable(),
+  requirements: z
+    .array(z.union([z.string(), requirementItemSchema]))
+    .nullable(),
+  fees: z.array(z.union([z.string(), serviceFeeSchema])).nullable(),
+  feesTotal: z.string().min(1).nullable().optional(),
+  steps: z.array(z.union([z.string(), serviceStepSchema])).nullable(),
   processingTime: z.string().nullable(),
+  whereToGo: z.string().min(1).nullable().optional(),
+  relatedServiceIds: z.array(z.string().min(1)).optional(),
 });
 
 export const officeSchema = publishedRecordSchema.extend({
@@ -74,6 +98,7 @@ export const officeSchema = publishedRecordSchema.extend({
   phone: z.string().min(1).nullable(),
   email: z.string().email().nullable(),
   website: z.url().nullable(),
+  hours: z.string().min(1).nullable().optional(),
   parentOfficeId: z.string().min(1).nullable(),
   barangayIds: z.array(z.string().min(1)),
 });
@@ -141,6 +166,9 @@ export const emergencyContactSchema = publishedRecordSchema.extend({
 });
 
 export type Source = z.infer<typeof sourceSchema>;
+export type RequirementItem = z.infer<typeof requirementItemSchema>;
+export type ServiceStep = z.infer<typeof serviceStepSchema>;
+export type ServiceFee = z.infer<typeof serviceFeeSchema>;
 export type Service = z.infer<typeof serviceSchema>;
 export type Office = z.infer<typeof officeSchema>;
 export type Official = z.infer<typeof officialSchema>;

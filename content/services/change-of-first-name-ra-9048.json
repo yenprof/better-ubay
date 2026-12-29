@@ -1,0 +1,137 @@
+{
+  "id": "change-of-first-name-ra-9048",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    118,
+    119,
+    120
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Change of first name (RA 9048)",
+  "summary": "File a petition under RA 9048 to change your first name on your Certificate of Live Birth.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Parents/document owners/ Attorneys-in-Fact who have discrepancies in the Certificate of Live Birth",
+  "requirements": [
+    {
+      "item": "Certified True Copy / Local Copy of the certificate sought to be corrected/changed (3 original)",
+      "whereToGet": "Municipal Civil Registrar's Office"
+    },
+    {
+      "item": "Latest PSA Copy of the certificate sought to be corrected/changed",
+      "whereToGet": "PSA"
+    },
+    {
+      "item": "Certification of Employment with no pending case (if employed)",
+      "whereToGet": "Employer of Client",
+      "group": "Mandatory requirements to be submitted (3 photocopies - should be in legal size paper)"
+    },
+    {
+      "item": "Affidavit of Non-Employment (If not employed)",
+      "whereToGet": "Public Attorney's Office, Law Offices, Hall of Justice",
+      "group": "Mandatory requirements to be submitted (3 photocopies - should be in legal size paper)"
+    },
+    {
+      "item": "NBI Clearance (latest) purpose: For Change of First Name",
+      "whereToGet": "NBI",
+      "group": "Mandatory requirements to be submitted (3 photocopies - should be in legal size paper)"
+    },
+    {
+      "item": "Barangay Clearance & Police Clearance (latest with 6 months validity) purpose: For Change of First Name",
+      "whereToGet": "Barangay Office & Police District Office",
+      "group": "Mandatory requirements to be submitted (3 photocopies - should be in legal size paper)"
+    },
+    {
+      "item": "Affidavit of Publication & Clippings",
+      "whereToGet": "Publication Office (Newspaper)",
+      "group": "Mandatory requirements to be submitted (3 photocopies - should be in legal size paper)"
+    },
+    {
+      "item": "Baptismal Certificate",
+      "whereToGet": "Place of baptism",
+      "group": "Any three (3) of the following Supporting Documents (3 photocopies - legal size paper; Note: The In-charge will determine applicable documents)"
+    },
+    {
+      "item": "School Records",
+      "whereToGet": "School of Client",
+      "group": "Any three (3) of the following Supporting Documents (3 photocopies - legal size paper; Note: The In-charge will determine applicable documents)"
+    },
+    {
+      "item": "Voter's Affidavit",
+      "whereToGet": "Comelec",
+      "group": "Any three (3) of the following Supporting Documents (3 photocopies - legal size paper; Note: The In-charge will determine applicable documents)"
+    },
+    {
+      "item": "SSS/GSIS Records",
+      "whereToGet": "SSS; GSIS",
+      "group": "Any three (3) of the following Supporting Documents (3 photocopies - legal size paper; Note: The In-charge will determine applicable documents)"
+    },
+    {
+      "item": "Medical or Business Record",
+      "whereToGet": "Hospital",
+      "group": "Any three (3) of the following Supporting Documents (3 photocopies - legal size paper; Note: The In-charge will determine applicable documents)"
+    },
+    {
+      "item": "Certificate of Marriage (if applicable)",
+      "whereToGet": "Municipal Civil Registrar's Office",
+      "group": "Any three (3) of the following Supporting Documents (3 photocopies - legal size paper; Note: The In-charge will determine applicable documents)"
+    },
+    {
+      "item": "Certificate of Live Birth of Child",
+      "whereToGet": "Municipal Civil Registrar's Office",
+      "group": "Any three (3) of the following Supporting Documents (3 photocopies - legal size paper; Note: The In-charge will determine applicable documents)"
+    },
+    {
+      "item": "(2) Government-issued / Valid Identification Card or CEDULA",
+      "whereToGet": "Company; BIR, SSS, GSIS, PAG-IBIG, LTO, PRC, DFA, Company ID, Post Office",
+      "group": "Any three (3) of the following Supporting Documents (3 photocopies - legal size paper; Note: The In-charge will determine applicable documents)"
+    },
+    {
+      "item": "Other relevant documents the Civil Registrar may require for the approval of the Petition",
+      "whereToGet": "Depends on the documents required"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Filing fee",
+      "amount": "PHP 3,000.00"
+    }
+  ],
+  "feesTotal": "Php 3,000.00",
+  "steps": [
+    {
+      "action": "Present the Birth document sought for correction and get the list of applicable requirements.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Submit the requirements during the interview and get the order of payment.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Pay the filing fee at the Treasury and get the Official Receipt. Wait for petition processing and numbering.",
+      "fee": "Filing fee - PHP 3,000.00",
+      "time": "5 mins."
+    },
+    {
+      "action": "Receive the claim slip and wait 10 days for mandatory posting plus 5 days for the MCR's Decision.",
+      "fee": "None",
+      "time": "10 Days mandatory posting period and 5 days MCR's Decision"
+    },
+    {
+      "action": "Return to the MCR's Office after 15 days to mail the approved petition to OCRG (PSA Legal Department) via LBC or Post Office, then follow up after 2-3 months.",
+      "fee": "None",
+      "time": "10 mins."
+    }
+  ],
+  "processingTime": "15 days & 35 mins.",
+  "whereToGo": null
+}

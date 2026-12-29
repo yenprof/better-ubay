@@ -1,0 +1,126 @@
+{
+  "id": "marriage-license",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    108,
+    109,
+    110
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Marriage license",
+  "summary": "Apply for and receive a marriage license valid for 120 days anywhere in the Philippines.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Single Individuals / contracting parties whom wants to get married (Marriageable Age: 18 years old and above; No \"Legal Impediments to Marry\")",
+  "requirements": [
+    {
+      "item": "Marriage License Application Form",
+      "whereToGet": "Municipal Civil Registrar's Office"
+    },
+    {
+      "item": "Government-issued / Valid Identification Card",
+      "whereToGet": "BIR, SSS, GSIS, Pag-ibig, PRC, DFA, Post Office, Company Id"
+    },
+    {
+      "item": "Birth Certificate",
+      "whereToGet": "PSA / LCRO"
+    },
+    {
+      "item": "CENOMAR",
+      "whereToGet": "PSA"
+    },
+    {
+      "item": "Community Tax Certificate",
+      "whereToGet": "MTO"
+    },
+    {
+      "item": "Municipal Form No. 92 Consent of Marriage of A Person Under Age (18-20 yrs. old)",
+      "whereToGet": "Municipal Civil Registrar's Office"
+    },
+    {
+      "item": "Municipal Form No. 8 Advice upon Intended Marriage (21-25 yrs. old)",
+      "whereToGet": "Municipal Civil Registrar's Office"
+    },
+    {
+      "item": "Certificate of Family Planning / Certificate of Marriage Counseling / Orientation",
+      "whereToGet": "DSWD"
+    },
+    {
+      "item": "Legal Capacity to Marry",
+      "whereToGet": "Embassy / Consular Office based in the Philippines",
+      "group": "If one of the contracting party is a foreigner/alien"
+    },
+    {
+      "item": "Xerox copy of Foreigner's Passport",
+      "whereToGet": "Contracting Party",
+      "group": "If one of the contracting party is a foreigner/alien"
+    },
+    {
+      "item": "Judicial Decree of Annulment or declaration of nullity of his or her previous marriage",
+      "whereToGet": "Court of the place where the decision was rendered",
+      "group": "If either the contracting parties is previously married"
+    },
+    {
+      "item": "Judicial decree of Absolute Divorce",
+      "whereToGet": "Court of the place where the decision was rendered",
+      "group": "If either the contracting parties is previously married"
+    },
+    {
+      "item": "Death Certificate of the deceased spouse",
+      "whereToGet": "PSA",
+      "group": "If either the contracting parties is previously married"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Marriage App. Fee",
+      "amount": "Php 400.00"
+    },
+    {
+      "label": "Service Fee (administrative oath)",
+      "amount": "Php 100"
+    }
+  ],
+  "feesTotal": "Php 500.00 / copy",
+  "steps": [
+    {
+      "action": "Apply for a marriage license, submit the required documents, and fill out one copy of the application form.",
+      "fee": "None",
+      "time": "11 Days (Marriage license shall be issued on the 11th day from the submission of the application)"
+    },
+    {
+      "action": "Pay the amount in the order of payment at the Treasury and get the Official Receipt.",
+      "fee": "Marriage App. Fee Php 400.00; Service Fee (administrative oath) Php 100",
+      "time": null
+    },
+    {
+      "action": "Return to the Civil Registrar's Office, present the Official Receipt, and get the prepared Marriage Application Form and parents' consent or advice for signatures.",
+      "fee": "None",
+      "time": null
+    },
+    {
+      "action": "Review the entered information and take the oath before the Municipal Civil Registrar.",
+      "fee": "None",
+      "time": null
+    },
+    {
+      "action": "Receive the claiming slip and wait for the 10-day posting period.",
+      "fee": "None",
+      "time": null
+    },
+    {
+      "action": "Return to the MCR's Office after 10 days of posting, present the claiming slip, and receive the Marriage License.",
+      "fee": "None",
+      "time": null
+    }
+  ],
+  "processingTime": "11 Days (If Release date falls on a holiday, the next working day; if it falls on Saturday or Sunday, release shall be on a Monday. Marriage license shall be issued on the 11th day from the submission of the application)",
+  "whereToGo": null
+}

@@ -1,16 +1,30 @@
+import listedServicesData from 'virtual:listed-services';
 import { serviceSchema, type Service } from '../../domain/schemas';
-import { isPublishedRecord } from '../publishFilter';
-import { parseModules } from './parse';
+import { isListedRecord, isPublishedRecord } from '../publishFilter';
 
-const serviceModules = import.meta.glob('/content/services/*.json', {
-  eager: true,
-  import: 'default',
-});
-
-export function loadPublishedServices(): Service[] {
-  return parseModules(serviceModules, serviceSchema).filter(isPublishedRecord);
+function parseListedServices(): Service[] {
+  return listedServicesData
+    .map((record, index) => {
+      const result = serviceSchema.safeParse(record);
+      if (!result.success) {
+        throw new Error(
+          `Invalid content in virtual:listed-services record ${index + 1}: ${result.error.message}`
+        );
+      }
+      return result.data;
+    })
+    .filter(isListedRecord)
+    .sort((first, second) => first.title.localeCompare(second.title));
 }
 
-export function loadPublishedServiceById(id: string): Service | null {
-  return loadPublishedServices().find(service => service.id === id) ?? null;
+export function loadListedServices(): Service[] {
+  return parseListedServices();
+}
+
+export function loadPublishedServices(): Service[] {
+  return loadListedServices().filter(isPublishedRecord);
+}
+
+export function loadListedServiceById(id: string): Service | null {
+  return loadListedServices().find(service => service.id === id) ?? null;
 }

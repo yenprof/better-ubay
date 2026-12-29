@@ -194,7 +194,7 @@ export default function GovernmentRoute() {
                             <dd>
                               {official.termStart ? (
                                 <time dateTime={official.termStart}>
-                                  {official.termStart}
+                                  {official.termStart.slice(0, 4)}
                                 </time>
                               ) : (
                                 notYetVerified
@@ -204,7 +204,7 @@ export default function GovernmentRoute() {
                             <dd>
                               {official.termEnd ? (
                                 <time dateTime={official.termEnd}>
-                                  {official.termEnd}
+                                  {official.termEnd.slice(0, 4)}
                                 </time>
                               ) : (
                                 notYetVerified

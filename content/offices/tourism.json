@@ -1,0 +1,20 @@
+{
+  "id": "tourism",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "ubay-tourism-facebook"
+  ],
+  "sourcePdfPages": null,
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "name": "Ubay Tourism Office",
+  "address": null,
+  "phone": null,
+  "email": null,
+  "website": null,
+  "parentOfficeId": null,
+  "barangayIds": []
+}

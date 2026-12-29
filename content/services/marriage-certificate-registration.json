@@ -1,0 +1,68 @@
+{
+  "id": "marriage-certificate-registration",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    111,
+    112
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Marriage certificate registration",
+  "summary": "Register a Certificate of Marriage in Ubay within 15 days after the wedding, or 30 days if exempt from a license.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Any Priest, rabbi, imam, or minister of any church or religious sect duly authorized by his church or religious sect, their representative and registered with the civil registrar general, any member of the judiciary within the court's jurisdiction, Ubay residents & Non-Ubay residents (who were married in Ubay)",
+  "requirements": [
+    {
+      "item": "Certificate of Marriage (4 copies) signed by the solemnizing officer",
+      "whereToGet": "Municipal Civil Registrar's Office, Church, Place of marriage"
+    },
+    {
+      "item": "Duly Notarized Affidavit of Cohabitation under Art. 34 of the Family Code (Contracting parties are living together as husband and wife for 5 years without legal impediment to marry)",
+      "whereToGet": "Notary Public",
+      "group": "If applicable"
+    },
+    {
+      "item": "Notarized Request for the celebration of marriage in a place other than those authorized by law",
+      "whereToGet": "Solemnizing Officer",
+      "group": "If applicable"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Mar. Reg. Fee",
+      "amount": "Php 100.00"
+    }
+  ],
+  "feesTotal": "Php100.00 / copy",
+  "steps": [
+    {
+      "action": "Submit the filled-out Municipal Form 97 (Certificate of Marriage) and requirements.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Pay the amount in the order of payment at the Treasury and get the Official Receipt.",
+      "fee": "Mar. Reg. Fee Php 100.00",
+      "time": null
+    },
+    {
+      "action": "Return to the Civil Registrar's Office, present the Official Receipt, and wait while staff record, encode into PhilCRIS, and sign the document.",
+      "fee": "None",
+      "time": "2 mins. + 10 mins. + 3 mins."
+    },
+    {
+      "action": "Receive the registered Certificate of Marriage.",
+      "fee": "None",
+      "time": "2 mins."
+    }
+  ],
+  "processingTime": "27 mins",
+  "whereToGo": null
+}

@@ -1,0 +1,91 @@
+{
+  "id": "delayed-death-registration",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    106,
+    107
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Delayed death registration",
+  "summary": "Register a death in Ubay after the 30-day period from the date of death.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Ubay Constituents, Non-Ubay residents who died in Ubay hospitals or within the vicinity of Ubay",
+  "requirements": [
+    {
+      "item": "Certificate of Death (4 copies)",
+      "whereToGet": "Municipal Civil Registrar's Office, Hospital"
+    },
+    {
+      "item": "Government-issued / Valid Identification Card",
+      "whereToGet": "BIR, SSS, GSIS, Pag-ibig, PRC, DFA, Post Office, Police Clearance, NBI Clearance"
+    },
+    {
+      "item": "Negative Certification from PSA",
+      "whereToGet": "PSA"
+    },
+    {
+      "item": "Death Certification",
+      "whereToGet": "Religious Institution"
+    },
+    {
+      "item": "Medical Certificate / Certification",
+      "whereToGet": "Hospital"
+    },
+    {
+      "item": "Barangay Certification",
+      "whereToGet": "Barangay Hall"
+    },
+    {
+      "item": "Affidavit of Two Disinterested Persons / Affidavit for Late Registration",
+      "whereToGet": "Notary Public"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Late Reg. Fee",
+      "amount": "200.00"
+    },
+    {
+      "label": "Electronic End.",
+      "amount": "200.00"
+    }
+  ],
+  "feesTotal": "Php200.00 / copy; With Elec. End. – 400.00",
+  "steps": [
+    {
+      "action": "Present the signed Certificate of Death and complete requirements. Get the Order of Payment.",
+      "fee": "None",
+      "time": "11 days (mandated 10 days posting period from date of receipt)"
+    },
+    {
+      "action": "Pay the amount in the order of payment at the Treasury and get the Official Receipt.",
+      "fee": "Late Reg. Fee- 200.00; Electronic End. – 200.00",
+      "time": null
+    },
+    {
+      "action": "Return to the MCR Office and present the Official Receipt. Keep the claiming slip and wait for the 10-day posting period.",
+      "fee": "None",
+      "time": null
+    },
+    {
+      "action": "Return to the MCR's Office after the 10-day posting period and present the claiming slip. Wait for review, registry numbering, and signing.",
+      "fee": "None",
+      "time": null
+    },
+    {
+      "action": "Receive the registered document.",
+      "fee": "None",
+      "time": null
+    }
+  ],
+  "processingTime": "11 days (mandated 10 days posting period from date of receipt; if Release date falls on a holiday, the next working day; if it falls on Saturday or Sunday, release shall be on a Monday.)",
+  "whereToGo": null
+}

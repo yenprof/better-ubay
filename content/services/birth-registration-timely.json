@@ -1,0 +1,99 @@
+{
+  "id": "birth-registration-timely",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    99,
+    100,
+    101
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Birth registration (timely)",
+  "summary": "Register a live birth within 30 days from the date of birth.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Parents / guardians / attendant at birth / hospital authorities / Lying in Clinics / and persons who have reached legal age but whose facts of births have not been reported at the Civil Registrar's Office",
+  "requirements": [
+    {
+      "item": "Accomplished Certificate of Live Birth (4 copies)",
+      "whereToGet": "Municipal Civil Registrar's Office, Hospital, Maternity/Lying-In Clinics, other birthing facilities"
+    },
+    {
+      "item": "Government-issued / Valid Identification Card",
+      "whereToGet": "BIR, SSS, GSIS, Pag-ibig, PRC, DFA, Post Office, Police & NBI Office"
+    },
+    {
+      "item": "Signed Acknowledgment/Admission of Paternity at the back of the Certificate of Live Birth, if the child is acknowledged by the father",
+      "whereToGet": "Notary Public",
+      "group": "If not Married (children born outside of marriage of the parents)"
+    },
+    {
+      "item": "Affidavit to Use the Surname of the Father (AUSF) executed by: Mother and if the mother is below 18 years old with sworn attestation of the grandparents (mother's side)",
+      "whereToGet": "Notary Public",
+      "group": "If not Married (children born outside of marriage of the parents)"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Reg. Fee",
+      "amount": "100.00",
+      "group": "Married or No Father"
+    },
+    {
+      "label": "Reg. Fee (RA 9255)",
+      "amount": "200.00",
+      "group": "Not Married with AUSF"
+    },
+    {
+      "label": "Cert. of Legal Inst.",
+      "amount": "100.00",
+      "group": "Not Married with AUSF"
+    },
+    {
+      "label": "Reg. of Legal Ins.",
+      "amount": "300.00",
+      "group": "Not Married with AUSF"
+    },
+    {
+      "label": "Service Fee (Administer Oath)",
+      "amount": "100.00",
+      "group": "Not Married with AUSF"
+    }
+  ],
+  "feesTotal": "Married or No Father – 100.00 & Not Married – 600.00",
+  "steps": [
+    {
+      "action": "Present the signed Certificate of Live Birth (with notarized admission of paternity and AUSF if not married). Wait for review and the order of payment.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Pay the amount in the order of payment at the Treasury and get the Official Receipt.",
+      "fee": "Married or No Father: 100.00; Not Married with AUSF: see Fees",
+      "time": null
+    },
+    {
+      "action": "Return to the MCR Office and present the Official Receipt. Wait for review and signing of the COLB.",
+      "fee": "None",
+      "time": "5 mins."
+    },
+    {
+      "action": "Wait for encoding into the PhilCris database.",
+      "fee": null,
+      "time": "12 mins"
+    },
+    {
+      "action": "Receive the registered COLB.",
+      "fee": "None",
+      "time": "2 mins"
+    }
+  ],
+  "processingTime": "29 mins",
+  "whereToGo": null
+}

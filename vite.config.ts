@@ -5,26 +5,28 @@ import { reactRouter } from '@react-router/dev/vite';
 import { isListedRecord } from './src/data/publishFilter';
 import { getSiteUrl } from './src/data/siteUrl';
 
-const LISTED_OFFICES_ID = 'virtual:listed-offices';
-const RESOLVED_LISTED_OFFICES_ID = `\0${LISTED_OFFICES_ID}`;
-
-function listedOfficesPlugin(): Plugin {
-  const officesDir = resolve(process.cwd(), 'content/offices');
+function listedCollectionPlugin(
+  name: string,
+  virtualId: string,
+  relativeDir: string
+): Plugin {
+  const resolvedId = `\0${virtualId}`;
+  const collectionDir = resolve(process.cwd(), relativeDir);
 
   return {
-    name: 'listed-offices',
+    name,
     resolveId(id) {
-      if (id === LISTED_OFFICES_ID) {
-        return RESOLVED_LISTED_OFFICES_ID;
+      if (id === virtualId) {
+        return resolvedId;
       }
       return null;
     },
     async load(id) {
-      if (id !== RESOLVED_LISTED_OFFICES_ID) return null;
+      if (id !== resolvedId) return null;
 
       let names: string[];
       try {
-        names = await readdir(officesDir);
+        names = await readdir(collectionDir);
       } catch {
         return 'export default [];';
       }
@@ -33,13 +35,18 @@ function listedOfficesPlugin(): Plugin {
       for (const name of names
         .filter(file => file.endsWith('.json'))
         .sort((first, second) => first.localeCompare(second))) {
-        const text = await readFile(join(officesDir, name), 'utf8');
+        const text = await readFile(join(collectionDir, name), 'utf8');
         const parsed: unknown = JSON.parse(text);
         if (
           typeof parsed === 'object' &&
           parsed !== null &&
           !Array.isArray(parsed) &&
-          isListedRecord(parsed as { status: 'draft' | 'published' | 'archived'; supersededBy?: string | null })
+          isListedRecord(
+            parsed as {
+              status: 'draft' | 'published' | 'archived';
+              supersededBy?: string | null;
+            }
+          )
         ) {
           listed.push(parsed);
         }
@@ -48,10 +55,8 @@ function listedOfficesPlugin(): Plugin {
       return `export default ${JSON.stringify(listed)};`;
     },
     handleHotUpdate(context) {
-      if (context.file.startsWith(officesDir)) {
-        const module = context.server.moduleGraph.getModuleById(
-          RESOLVED_LISTED_OFFICES_ID
-        );
+      if (context.file.startsWith(collectionDir)) {
+        const module = context.server.moduleGraph.getModuleById(resolvedId);
         if (module) {
           context.server.moduleGraph.invalidateModule(module);
           return [module];
@@ -63,7 +68,19 @@ function listedOfficesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [listedOfficesPlugin(), reactRouter()],
+  plugins: [
+    listedCollectionPlugin(
+      'listed-offices',
+      'virtual:listed-offices',
+      'content/offices'
+    ),
+    listedCollectionPlugin(
+      'listed-services',
+      'virtual:listed-services',
+      'content/services'
+    ),
+    reactRouter(),
+  ],
   define: {
     __SITE_URL__: JSON.stringify(getSiteUrl()),
   },

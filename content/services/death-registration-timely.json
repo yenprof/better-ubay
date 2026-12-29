@@ -1,0 +1,76 @@
+{
+  "id": "death-registration-timely",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    104,
+    105,
+    106
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Death registration (timely)",
+  "summary": "Register a death that occurred in Ubay within 30 days from the date of death.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Ubay Constituents, Non-Ubay residents who died in Ubay hospitals or within the vicinity of Ubay",
+  "requirements": [
+    {
+      "item": "Accomplished Certificate of Death (4 copies)",
+      "whereToGet": "Municipal Civil Registrar's Office, Hospital"
+    },
+    {
+      "item": "Government-issued / Valid Identification Card",
+      "whereToGet": "BIR, SSS, GSIS, Pag-ibig, PRC, DFA, Post Office, Police & NBI Office"
+    },
+    {
+      "item": "Barangay Certification",
+      "whereToGet": "Barangay Hall"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Reg. Fee",
+      "amount": "100.00"
+    },
+    {
+      "label": "Burial Fee",
+      "amount": "100.00"
+    }
+  ],
+  "feesTotal": "Php200.00",
+  "steps": [
+    {
+      "action": "Present the Certificate of Death signed by the attending physician, reviewed by the MHO, and signed by the embalmer. Get the Order of Payment and wait for PhilCRIS encoding.",
+      "fee": "None",
+      "time": "5 mins. + 10 mins."
+    },
+    {
+      "action": "Pay the amount in the order of payment at the Treasury and get the Official Receipt.",
+      "fee": "Reg. Fee – 100.00; Burial Fee – 100.00",
+      "time": null
+    },
+    {
+      "action": "Return to the Civil Registrar's Office and present the Official Receipt. Wait for review and signing.",
+      "fee": "None",
+      "time": "5 mins."
+    },
+    {
+      "action": "Wait for final signing and registration.",
+      "fee": "None",
+      "time": "5 mins."
+    },
+    {
+      "action": "Receive the registered Certificate of Death.",
+      "fee": "None",
+      "time": "2 mins."
+    }
+  ],
+  "processingTime": "27 minutes",
+  "whereToGo": null
+}

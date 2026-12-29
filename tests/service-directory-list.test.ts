@@ -16,6 +16,7 @@ const fixtureServices: Service[] = [
     reviewEveryDays: 180,
     supersededBy: null,
     title: 'Fixture service one',
+    summary: 'Apply for a fake document at the fake office.',
     category: 'Fixture category',
     officeId: 'fixture-office',
     whoCanApply: null,
@@ -26,14 +27,15 @@ const fixtureServices: Service[] = [
   },
   {
     id: 'fixture-second',
-    status: 'published',
-    verification: 'community-verified',
+    status: 'draft',
+    verification: 'unverified',
     sourceIds: ['fixture-source'],
-    lastReviewed: '2026-01-01T00:00:00.000Z',
-    reviewedBy: 'Fixture reviewer',
+    lastReviewed: null,
+    reviewedBy: null,
     reviewEveryDays: 180,
     supersededBy: null,
     title: 'Fixture service two',
+    summary: 'Renew a fake permit.',
     category: 'Another fixture category',
     officeId: 'fixture-office',
     whoCanApply: null,
@@ -45,23 +47,29 @@ const fixtureServices: Service[] = [
 ];
 
 function renderServiceList(pathname: string) {
+  const officeNames = new Map([['fixture-office', 'Fake Municipal Office']]);
   return renderToStaticMarkup(
     createElement(
       MemoryRouter,
       { initialEntries: [pathname] },
-      createElement(ServiceDirectoryList, { services: fixtureServices })
+      createElement(ServiceDirectoryList, {
+        services: fixtureServices,
+        officeNames,
+      })
     )
   );
 }
 
 describe('ServiceDirectoryList', () => {
-  it('renders services as localized list links with category context', () => {
+  it('renders services as localized list links with office, summary, and unverified badge', () => {
     const html = renderServiceList('/ceb/services');
 
     expect(html).toContain('<ul class="service-list">');
     expect(html.match(/<li class="service-list-item"/g)).toHaveLength(2);
     expect(html).toContain('href="/ceb/services/fixture-first"');
     expect(html).toContain('Fixture service one');
-    expect(html).toContain('Fixture category');
+    expect(html).toContain('Fake Municipal Office');
+    expect(html).toContain('Apply for a fake document at the fake office.');
+    expect(html).toContain('Wala pa mapamatud-i');
   });
 });

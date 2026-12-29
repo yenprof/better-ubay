@@ -101,7 +101,7 @@ function recordVersions(
 }
 
 describe('prerender paths', () => {
-  it('includes static paths, published details, and listed draft offices and documents', async () => {
+  it('includes static paths, published details, and listed draft services, offices, and documents', async () => {
     const root = await mkdtemp(join(tmpdir(), 'better-ubay-prerender-'));
     try {
       await writeRecords(
@@ -146,6 +146,7 @@ describe('prerender paths', () => {
       }
       for (const detailPath of [
         '/services/fake-published-service',
+        '/services/fake-draft-service',
         '/government/offices/fake-published-office',
         '/government/offices/fake-draft-office',
         '/barangays/fake-published-barangay',
@@ -158,7 +159,6 @@ describe('prerender paths', () => {
       }
 
       for (const excludedBase of [
-        '/services/fake-draft-service',
         '/services/fake-archived-service',
         '/services/fake-superseded-service',
         '/government/offices/fake-archived-office',

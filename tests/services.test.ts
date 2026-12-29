@@ -3,6 +3,8 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
+  loadListedServiceById,
+  loadListedServices,
   loadPublishedServiceById,
   loadPublishedServices,
 } from '../src/data/loaders';
@@ -96,6 +98,18 @@ describe('published services', () => {
       ).resolves.toBeNull();
       await expect(
         loadPublishedServiceById('fake-superseded', root)
+      ).resolves.toBeNull();
+
+      const listed = await loadListedServices(root);
+      expect(listed.map(service => service.id)).toEqual([
+        'fake-active',
+        'fake-draft',
+      ]);
+      await expect(
+        loadListedServiceById('fake-draft', root)
+      ).resolves.toMatchObject({ title: 'Fake Draft Service' });
+      await expect(
+        loadListedServiceById('fake-archived', root)
       ).resolves.toBeNull();
     } finally {
       await rm(root, { recursive: true, force: true });

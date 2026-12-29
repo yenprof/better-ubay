@@ -1,0 +1,126 @@
+{
+  "id": "correction-of-clerical-error-ra-9048",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    115,
+    116,
+    117
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Correction of clerical error (RA 9048)",
+  "summary": "File a petition under RA 9048 to correct a clerical or typographical error in a birth, marriage, or death certificate.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Parents/document owners/ Attorneys-in-Fact who have discrepancies in the Certificate of Live Birth, Marriage, and Death",
+  "requirements": [
+    {
+      "item": "Certified True Copy / Local Copy of the certificate sought to be corrected/changed (3 original)",
+      "whereToGet": "Municipal Civil Registrar's Office"
+    },
+    {
+      "item": "Latest PSA Copy of the certificate sought to be corrected/changed",
+      "whereToGet": "PSA"
+    },
+    {
+      "item": "PSA Copy of Birth, Marriage, Death Certificate to be corrected",
+      "whereToGet": "PSA"
+    },
+    {
+      "item": "LCRO Copy of Birth, Marriage, Death Certificate to be corrected",
+      "whereToGet": "Civil Registry Office"
+    },
+    {
+      "item": "Baptismal Certificate (Child/Father/Mother/Husband/Wife)",
+      "whereToGet": "Religious Institution"
+    },
+    {
+      "item": "Birth Certificate (Father/Mother/Husband/Wife)",
+      "whereToGet": "Civil Registry Office"
+    },
+    {
+      "item": "Death Certificate (Father/Mother/Husband/Wife)",
+      "whereToGet": null
+    },
+    {
+      "item": "Birth Certificate of Brother or Sister showing correct entry",
+      "whereToGet": null
+    },
+    {
+      "item": "Birth Certificate of Son/Daughter showing correct entry",
+      "whereToGet": null
+    },
+    {
+      "item": "Voter's Affidavit (Applicant/Father/Mother/Husband/Wife)",
+      "whereToGet": "COMELEC"
+    },
+    {
+      "item": "School Record (Transcript/Diploma/Form 137)",
+      "whereToGet": "School Registrar"
+    },
+    {
+      "item": "Postal I.D. / Driver's License",
+      "whereToGet": null
+    },
+    {
+      "item": "SSS Form E-1 / I.D. of GSIS Form No. 307-14 of (Applicant/Father/Mother/Husband/wife)",
+      "whereToGet": "SSS"
+    },
+    {
+      "item": "Other relevant documents the Civil Registrar may require for the approval of the Petition (Note: A processor will determine applicable documents)",
+      "whereToGet": "Depends on the documents required"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Filing fee",
+      "amount": "PHP 1,000.00"
+    }
+  ],
+  "feesTotal": "Php 1,000.00",
+  "steps": [
+    {
+      "action": "Present the document sought for correction (Birth/Mar./Death) and get the list of applicable requirements.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Submit the requirements during the interview and wait for the petition form to be prepared.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Review and sign the prepared petition form, then bring it to a Notary Public for notarization.",
+      "fee": "None",
+      "time": "2 mins."
+    },
+    {
+      "action": "Return to the MCR's Office, present the notarized petition and complete requirements, and get the Order of payment.",
+      "fee": "None",
+      "time": "2 mins."
+    },
+    {
+      "action": "Pay the filing fee at the Treasury and get the Official Receipt. Wait for petition processing and numbering.",
+      "fee": "Filing fee - PHP 1,000.00",
+      "time": "5 mins."
+    },
+    {
+      "action": "Receive the claim slip and wait 10 days for mandatory posting plus 5 days for the MCR's Decision.",
+      "fee": "None",
+      "time": "10 Days mandatory posting period and 5 days MCR's Decision"
+    },
+    {
+      "action": "Return to the MCR's Office after 15 days to mail the approved petition to OCRG (PSA Legal Department) via LBC or Post Office, then follow up after 2-3 months.",
+      "fee": "None",
+      "time": "10 mins."
+    }
+  ],
+  "processingTime": "15 days & 39 mins.",
+  "whereToGo": null
+}
