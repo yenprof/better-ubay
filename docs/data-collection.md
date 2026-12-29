@@ -12,7 +12,7 @@ Missing or unverified civic facts. Add a source, then have a human review before
 - Barangay names and PSGC codes cite `psa-psgc-ubay-barangays` ([PSA PSGC barangays of Ubay](https://psa.gov.ph/classification/psgc/barangays/0701246000), retrieved 2026-12-28). The official PSA page returned HTTP 403 during collection; all 44 codes were cross-checked through a PSA-derived API mirror (`https://psgc.billyjamesramos.com/api/v1/barangays?cityMunicipality=0701246000&limit=100`). Confirm against the official PSA publication before the next review.
 - Punong Barangay names, term labels, and known phone numbers cite `dilg-barangay-officials-directory` ([DILG Barangay Officials Directory](https://dilg.gov.ph/barangay-officials-directory), retrieved 2026-12-28) using the maintainer-supplied export `official-list_07_2026-12-28.xlsx` (44 Ubay Punong Barangay rows; not committed to the repository). Only Punong Barangay rows are recorded; term-in-position data (`1ST`/`2ND`/`3RD`) and all non-captain rows were excluded. The export's `BARANGAY TEL NO.` column contains distinct per-official contact values despite its header: 11 captain rows have valid 11-digit numbers (formatted `09XX XXX XXXX`) and 33 are blank, `0`, or `N/A` and stored as `phone: null` (shown as "Not yet verified"). Non-captain phone numbers were excluded.
 - Names keep source spellings (`Amora, Franciso Boybanting`; `Sarabosing, Benjamen Jr. Boybanting`) and terms show only the first-to-last year text (`2023 - 2028`). Captains set `officeId: null`, `barangayId`, `phone` (11 known, 33 null), `termStart: null`, `termEnd: null`, `termText: "2023 - 2028"`, and `holdover: true`.
-- New Cebuano interface labels for the captain, phone, and term fields are drafted but not human-reviewed; `cebCopyReview` is reset to `unreviewed` until a speaker approves them.
+- Cebuano interface copy, including the captain, phone, and term labels added on 2026-12-28, was approved by the maintainer on 2026-12-29 (`cebCopyReview`: `reviewed`, `reviewedBy: "@yenprof"`, `reviewedAt: "2026-12-29"`). New Cebuano strings added later require review again.
 
 ## Municipal officials
 
@@ -25,6 +25,7 @@ Missing or unverified civic facts. Add a source, then have a human review before
 - Spelling resolved: `feature-prompts.md` was updated to match the maintainer's verbatim copy (`Tanjay, Efren Sumalinog`, replacing `Sumalingon`).
 - Ex officio members: not needed per maintainer decision (2026-12-28).
 - `officeId` remains `null` on all official records until municipal offices are added in P2.
+- `Chairmanship` values for all 7 active Sangguniang Bayan Members remain unverified (`Not yet verified` on `/government`); collect source-backed committee assignments before updating.
 - Optional direct URL follow-up: Bohol Island News and The Bohol Tribune reported Mayor Violeta Diangco-Reyes's passing on June 22, 2026; add a direct official/news URL to `ubay-2026-succession-confirmation` if desired, especially for the exact July 6, 2026 oath/assumption date.
 
 ## National hotlines

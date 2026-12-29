@@ -2041,6 +2041,7 @@ main {
 .barangay-directory {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   margin-top: 30px;
   border-top: 1px solid var(--rule);
   border-left: 1px solid var(--rule);
@@ -2764,6 +2765,326 @@ main {
     flex-direction: column;
     align-items: flex-start;
     padding: 20px 0;
+  }
+}
+
+@media (max-width: 320px) {
+  .button {
+    white-space: normal;
+  }
+
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 74px;
+    padding: 8px 0;
+    gap: 6px;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brand img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand span {
+    min-width: 0;
+  }
+
+  .brand strong {
+    font-size: 18px;
+  }
+
+  .header-actions {
+    justify-self: stretch;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .language-trigger {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .language-switcher-draft {
+    white-space: normal;
+  }
+
+  .primary-nav {
+    top: 100%;
+  }
+
+  .unofficial-notice-inner {
+    width: min(100% - 28px, 1180px);
+  }
+
+  .unofficial-notice-inner p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .unofficial-notice-link {
+    min-width: 0;
+    flex: 0 1 auto;
+    margin-left: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+
+  .notice-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .notice-inner > * {
+    min-width: 0;
+  }
+
+  .notice-section h2 {
+    font-size: 24px;
+  }
+
+  .notice-inner > p {
+    overflow-wrap: anywhere;
+  }
+
+  .public-grid > *,
+  .directory-grid > *,
+  .barangay-directory > * {
+    min-width: 0;
+  }
+
+  .public-card {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .public-card h3 {
+    margin-top: 20px;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+  }
+
+  .public-card p,
+  .public-card span {
+    overflow-wrap: anywhere;
+  }
+
+  .home-more-actions .button {
+    flex: 1 1 100%;
+    padding: 8px 12px;
+  }
+
+  .home-fact-strip-inner {
+    flex-wrap: wrap;
+    padding: 8px 0;
+  }
+
+  .hero-inner,
+  .page-section,
+  .directory-page {
+    width: min(100% - 28px, 1180px);
+  }
+
+  .hero h1 {
+    font-size: 26px;
+    overflow-wrap: anywhere;
+  }
+
+  html[lang='ceb'] .hero h1 {
+    font-size: 24px;
+  }
+
+  .directory-heading h1 {
+    font-size: 32px;
+    overflow-wrap: anywhere;
+  }
+
+  .directory-heading > p {
+    overflow-wrap: anywhere;
+  }
+
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-brand {
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  .footer-brand img {
+    width: 44px;
+    height: 44px;
+    flex: none;
+  }
+
+  .footer-brand > div,
+  .footer-links,
+  .footer-links div,
+  .footer-base,
+  .footer-disclaimer,
+  .footer-meta {
+    min-width: 0;
+  }
+
+  .footer-brand strong,
+  .footer-brand p,
+  .footer-links a,
+  .footer-links strong,
+  .footer-disclaimer,
+  .footer-meta {
+    overflow-wrap: anywhere;
+  }
+
+  .footer-links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .notice-topic-list li {
+    min-width: 0;
+  }
+
+  .notice-topic-list h2,
+  .government-section > h2,
+  .official-position-group > h3,
+  .official-list-entry h4,
+  .official-details dt,
+  .official-details dd,
+  .official-list-item,
+  .official-list-entry,
+  .trust-section h2,
+  .trust-section > div {
+    overflow-wrap: anywhere;
+  }
+
+  .trust-section h2 {
+    padding-right: 0;
+  }
+
+  .service-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .service-detail-main,
+  .service-detail-aside,
+  .service-detail-section {
+    min-width: 0;
+  }
+
+  .service-detail-aside {
+    padding-left: 0;
+  }
+
+  .service-detail-aside dl,
+  .office-details,
+  .barangay-details,
+  .document-details,
+  .barangay-panel dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .office-details dd,
+  .barangay-details dd,
+  .document-details dd,
+  .barangay-panel dt,
+  .barangay-panel dd,
+  .service-detail-section h2,
+  .service-detail-aside h2,
+  .service-detail-section p,
+  .service-detail-aside a,
+  .service-detail-aside span,
+  .service-detail-aside small {
+    overflow-wrap: anywhere;
+  }
+
+  .office-details dd,
+  .barangay-details dd,
+  .document-details dd {
+    margin-bottom: 8px;
+  }
+
+  .emergency-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .emergency-contact-card {
+    min-width: 0;
+    padding: 18px;
+  }
+
+  .emergency-contact-card h2,
+  .emergency-contact-card p,
+  .emergency-contact-card small,
+  .emergency-contact-card a {
+    overflow-wrap: anywhere;
+  }
+
+  .emergency-call-link {
+    max-width: 100%;
+    padding: 6px 12px;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .emergency-sources,
+  .emergency-sources li {
+    min-width: 0;
+  }
+
+  .emergency-sources {
+    padding-left: 16px;
+  }
+
+  .service-card {
+    min-width: 0;
+    padding: 18px;
+  }
+
+  .service-card span {
+    overflow-wrap: anywhere;
+  }
+
+  .barangay-summary {
+    padding: 14px;
+  }
+
+  .barangay-summary h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .barangay-card {
+    min-width: 0;
+  }
+
+  .barangay-panel {
+    padding: 12px 14px 16px;
+  }
+
+  .search-results li {
+    padding: 16px 14px;
+  }
+
+  .search-results a {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  .search-results p {
+    overflow-wrap: anywhere;
+  }
+
+  .search-field input,
+  .home-search-control input {
+    min-width: 0;
   }
 }
 

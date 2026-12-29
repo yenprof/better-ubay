@@ -10,9 +10,9 @@ export interface CopyReview {
 
 /** Human review metadata controls the draft label shown by the production language switcher. */
 export const cebCopyReview: CopyReview = {
-  status: 'unreviewed',
-  reviewedBy: null,
-  reviewedAt: null,
+  status: 'reviewed',
+  reviewedBy: '@yenprof',
+  reviewedAt: '2026-12-29',
 };
 
 export const cebMessages: Messages = {

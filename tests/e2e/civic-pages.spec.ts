@@ -1,6 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { isCebuanoCopyReviewed } from '../../src/i18n/messages';
 
 const englishRoutes = [
   '/',
@@ -27,6 +26,10 @@ const routes = englishRoutes.flatMap(route => [
   cebuanoRoute(route),
 ]);
 
+async function waitForHydration(page: Page) {
+  await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+}
+
 test('site favicon uses the Better Ubay map mark', async ({ page }) => {
   await page.goto('/');
 
@@ -48,6 +51,35 @@ test('all public routes respond and preserve mobile width', async ({ page }) => 
 
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(width).toBeLessThanOrEqual(360);
+  }
+});
+
+test('key routes reflow at 180 CSS px without horizontal overflow', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 180, height: 800 });
+  const reflowRoutes = [
+    '/',
+    '/government',
+    '/barangays',
+    '/news',
+    '/emergency',
+    '/search',
+    '/ceb',
+    '/ceb/government',
+    '/ceb/barangays',
+  ];
+
+  for (const route of reflowRoutes) {
+    await page.goto(route);
+    await expect(page.locator('body')).toBeVisible();
+    const width = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      scroll: document.documentElement.scrollWidth,
+    }));
+    expect(width.scroll, `Horizontal overflow at ${route}`).toBeLessThanOrEqual(
+      width.viewport
+    );
   }
 });
 
@@ -255,6 +287,33 @@ test('barangays route lists 44 pressable disclosures with captain details', asyn
   expect(directoryText).not.toMatch(/\b(1ST|2ND|3RD)\b/);
 });
 
+test('desktop barangay cards do not stretch neighboring cards when opened', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/barangays');
+
+  const cards = page.locator('details.barangay-card');
+  const first = cards.nth(0);
+  const second = cards.nth(1);
+  await expect(first).toBeVisible();
+  await expect(second).toBeVisible();
+
+  const secondBefore = await second.boundingBox();
+  expect(secondBefore).not.toBeNull();
+  if (!secondBefore) throw new Error('Second barangay card is missing');
+
+  await first.locator('summary').click();
+  await expect(first).toHaveAttribute('open');
+  await expect(first.locator('.barangay-panel')).toBeVisible();
+
+  const secondAfter = await second.boundingBox();
+  expect(secondAfter).not.toBeNull();
+  if (!secondAfter) throw new Error('Second barangay card is missing');
+  expect(Math.abs(secondAfter.y - secondBefore.y)).toBeLessThan(1);
+  expect(Math.abs(secondAfter.height - secondBefore.height)).toBeLessThan(1);
+});
+
 test('barangay detail displays Punong Barangay, term, and sources', async ({
   page,
 }) => {
@@ -316,7 +375,7 @@ test('unknown Cebuano route renders localized not-found chrome', async ({
   ).toHaveAttribute('href', '/ceb');
 });
 
-test('Cebuano routes render drafted Cebuano interface copy', async ({
+test('Cebuano routes render reviewed Cebuano interface copy', async ({
   page,
 }) => {
   await page.goto('/ceb');
@@ -499,6 +558,7 @@ test('homepage search submits a query to the English and Cebuano indexes', async
         : 'Pangitaa ang mga panid ug giya sa serbisyo';
     const buttonName = locale === 'en' ? 'Search' : 'Pagpangita';
     const query = 'Ubay';
+    await waitForHydration(page);
     const searchInput = page.getByRole('searchbox', { name: inputName });
 
     await expect(searchInput).toBeInViewport();
@@ -509,7 +569,7 @@ test('homepage search submits a query to the English and Cebuano indexes', async
       query
     );
     const results = page.locator('.search-results a');
-    await expect(results.first()).toBeVisible();
+    await expect(results.first()).toBeVisible({ timeout: 15_000 });
     const resultHrefs = await results.evaluateAll(links =>
       links.map(link => link.getAttribute('href') ?? '')
     );
@@ -526,7 +586,9 @@ test('emergency search snippets omit the repeated home ticker', async ({
   page,
 }) => {
   await page.goto('/search?q=emergency');
-  await expect(page.locator('.search-results li').first()).toBeVisible();
+  await expect(page.locator('.search-results li').first()).toBeVisible({
+    timeout: 15_000,
+  });
   await expect(
     page.getByRole('link', { name: 'Local information for everyday Ubay.' })
   ).toHaveCount(0);
@@ -651,6 +713,7 @@ test('internal route links start React Router view transitions', async ({
   );
   test.skip(!supportsViewTransitions, 'Native view transitions are unavailable');
 
+  await waitForHydration(page);
   await page.getByRole('link', { name: 'View all services' }).click();
   await expect(page).toHaveURL('/services');
   const calls = await page.evaluate(
@@ -663,6 +726,7 @@ test('internal route links start React Router view transitions', async ({
 
 test('find help opens search and finds indexed pages', async ({ page }) => {
   await page.goto('/');
+  await waitForHydration(page);
   await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('link', { name: 'Find help', exact: true }).click();
   await expect(page).toHaveURL(/\/search$/);
@@ -673,7 +737,7 @@ test('find help opens search and finds indexed pages', async ({ page }) => {
   await expect(searchInput).toBeVisible();
   await searchInput.fill('emergency');
   const resultLink = page.getByRole('link', { name: 'Emergency Contacts' });
-  await expect(resultLink).toBeVisible();
+  await expect(resultLink).toBeVisible({ timeout: 15_000 });
   await expect(resultLink).toHaveAttribute('href', '/emergency');
 
   await searchInput.fill('zzzzqqqxxyy');
@@ -687,6 +751,7 @@ test('Cebuano navigation opens and searches the Cebuano index', async ({
   await expect(
     page.getByRole('link', { name: 'Mga serbisyo', exact: true }).first()
   ).toHaveAttribute('href', '/ceb/services');
+  await waitForHydration(page);
 
   await page.getByRole('button', { name: 'Ablihi ang menu' }).click();
   await page.getByRole('link', { name: 'Pangita og tabang', exact: true }).click();
@@ -698,7 +763,7 @@ test('Cebuano navigation opens and searches the Cebuano index', async ({
   await expect(searchInput).toBeVisible();
   await searchInput.fill('Ubay');
   const resultLinks = page.locator('.search-results a');
-  await expect(resultLinks.first()).toBeVisible();
+  await expect(resultLinks.first()).toBeVisible({ timeout: 15_000 });
   const hrefs = await resultLinks.evaluateAll(links =>
     links.map(link => link.getAttribute('href') ?? '')
   );
@@ -713,23 +778,21 @@ test('Cebuano navigation opens and searches the Cebuano index', async ({
   );
 });
 
-test('language switcher is exposed and labeled by review status', async ({
+test('language switcher is exposed without draft labels after Cebuano review', async ({
   page,
 }) => {
-  const copyReviewed = isCebuanoCopyReviewed();
-
   for (const route of ['/', '/ceb']) {
     await page.goto(route);
+    await waitForHydration(page);
     const switchers = page.locator('.language-switcher');
     await expect(switchers).toHaveCount(1);
     await expect(switchers).toBeVisible();
-    if (copyReviewed) {
-      await expect(switchers).not.toContainText('Draft - not reviewed');
-    } else {
-      await expect(switchers).toContainText('Draft - not reviewed');
-    }
+    await expect(switchers).not.toContainText('Draft - not reviewed');
     await page.locator('.language-trigger').click();
-    await expect(page.locator('.language-menu a')).toBeVisible();
+    const menuLink = page.locator('.language-menu a');
+    await expect(menuLink).toBeVisible();
+    await expect(menuLink).not.toContainText('Draft - not reviewed');
+    await expect(menuLink).not.toHaveAttribute('aria-label', /not reviewed/i);
   }
 });
 

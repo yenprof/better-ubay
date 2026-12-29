@@ -45,6 +45,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = locale;
+    document.documentElement.dataset.hydrated = 'true';
   }, [locale]);
 
   return (

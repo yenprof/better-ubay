@@ -15,7 +15,7 @@ describe('message catalogs', () => {
     expect(() => validateMessages(enMessages, cebMessages)).not.toThrow();
   });
 
-  it('contain drafted Cebuano interface copy instead of English fallback', () => {
+  it('contain Cebuano interface copy instead of English fallback', () => {
     expect(cebMessages.header.services).toBe('Mga serbisyo');
     expect(cebMessages.footer.disclaimer).not.toBe(
       enMessages.footer.disclaimer
@@ -23,6 +23,15 @@ describe('message catalogs', () => {
     expect(cebMessages.searchPage.noResultsTitle).toBe(
       'Walay resulta nga nakit-an'
     );
+  });
+
+  it('record human approval of the Cebuano catalog', () => {
+    expect(cebCopyReview).toEqual({
+      status: 'reviewed',
+      reviewedBy: '@yenprof',
+      reviewedAt: '2026-12-29',
+    });
+    expect(isCebuanoCopyReviewed()).toBe(true);
   });
 
   it('require complete human review metadata before Cebuano is reviewed', () => {
