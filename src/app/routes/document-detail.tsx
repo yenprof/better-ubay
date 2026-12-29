@@ -6,7 +6,7 @@ import { loadPublishedOfficeById } from '../../data/browser/offices';
 import { loadSources } from '../../data/browser/sources';
 import { publicDocumentFileUrl } from '../../domain/documentFiles';
 import type { Source } from '../../domain/schemas';
-import { dateLocale, formatMessage } from '../../i18n/locale';
+import { dateLocale } from '../../i18n/locale';
 import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
@@ -192,14 +192,6 @@ export default function DocumentDetailRoute() {
             <dl>
               <dt>{page.lastReviewed}</dt>
               <dd>{reviewDate ?? notYetVerified}</dd>
-              <dt>{page.reviewedBy}</dt>
-              <dd>{document.reviewedBy ?? notYetVerified}</dd>
-              <dt>{page.reviewCycle}</dt>
-              <dd>
-                {formatMessage(messages.common.days, {
-                  count: document.reviewEveryDays,
-                })}
-              </dd>
             </dl>
             <Link className="text-link" to={to('/corrections')}>
               {page.suggestCorrection}

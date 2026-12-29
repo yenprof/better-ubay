@@ -545,9 +545,11 @@ test('unverified draft documents show details, downloads, sources, and hosted PD
     await expect(
       page.locator(`.service-detail-aside a[href="${document.sourceUrl}"]`)
     ).toHaveCount(1);
-    await expect(page.locator('.service-detail-aside')).toContainText(
-      'Not yet verified'
-    );
+    const aside = page.locator('.service-detail-aside');
+    await expect(aside).toContainText('Last reviewed');
+    await expect(aside).toContainText('Not yet verified');
+    await expect(aside).not.toContainText('Reviewed by');
+    await expect(aside).not.toContainText('Review cycle');
   }
 
   const origin = new URL(page.url()).origin;
