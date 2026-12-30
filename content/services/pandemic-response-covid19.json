@@ -1,0 +1,73 @@
+{
+  "id": "pandemic-response-covid19",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    160,
+    161
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Infectious Medicine Services — Pandemic Response COVID-19",
+  "summary": "Avail of COVID-19 PCR/RAT testing, quarantine monitoring and referral, vaccination, and fit-to-travel medical certificates.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "National Tuberculosis Program",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "National Leprosy Control Program",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Pandemic Response COVID-19",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Sexually Transmitted Infection, HIV/AIDS",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Other reportable disease entity such as HFMD, Measles",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Undergo PCR or RAT diagnostic specimen collection and processing.",
+      "fee": null,
+      "time": "3-5 days from submission in the molecular lab"
+    },
+    {
+      "action": "Comply with quarantine policies if positive (monitoring, referral for moderate to severe infection, discharge, contact tracing) or minimum public health standards if negative.",
+      "fee": null,
+      "time": "As soon as possible not more than 24 hours"
+    },
+    {
+      "action": "Cooperate in vaccination administration and AEFI monitoring.",
+      "fee": null,
+      "time": "30mins to 45mins"
+    },
+    {
+      "action": "Undergo vital signs taking and symptom/exposure interview for issuance of a medical certificate fit to travel.",
+      "fee": null,
+      "time": "15mins to 20mins"
+    }
+  ],
+  "processingTime": "15 mins. – 5 days depending on service",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "flu-and-pneumococcal-vaccine",
+    "outpatient-consultation"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "certification-of-hazardous-trees",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    54
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Request Issuance of Certification of Hazardous Tree/s",
+  "summary": "Request an MDRRMO inspection and certification for hazardous trees posing threats to life and property (for cutting-permit compliance).",
+  "category": "disaster-and-emergency",
+  "officeId": "mdrrmo",
+  "whoCanApply": "All",
+  "requirements": [
+    {
+      "item": "Barangay Certification of Hazardous Trees",
+      "whereToGet": "Barangay"
+    },
+    {
+      "item": "Picture and Location of the tree/s",
+      "whereToGet": "Requesting person"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Certification fee",
+      "amount": "100/ tree"
+    }
+  ],
+  "feesTotal": "100/ tree",
+  "steps": [
+    {
+      "action": "Request issuance of Certification of Hazardous Tree/s and provide your name, address, location of the hazardous tree/s, and contact number to schedule site inspection and validation.",
+      "fee": "none",
+      "time": "5 minutes"
+    },
+    {
+      "action": "Proceed to the Municipal Treasurer's Office (MTO) for payment of the certificate and receive the Official Receipt.",
+      "fee": "100/ tree",
+      "time": "5 minutes"
+    },
+    {
+      "action": "Go back to MDRRMO to hand over the Official Receipt and wait for site inspection and issuance of the Certification.",
+      "fee": "none",
+      "time": "4 hours"
+    }
+  ],
+  "processingTime": "4 hours and 20 minutes",
+  "whereToGo": "MDRRMO and Municipal Treasurer's Office (MTO)",
+  "relatedServiceIds": [
+    "emergency-response-and-patient-transport",
+    "mdrrmo-training-drill-standby-medic"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 54, printed p. 52): step 3 is numbered \"1.\" and itemized times sum to 4 hours and 10 minutes while the printed total states \"4 hours and 20 minutes\"."
+}

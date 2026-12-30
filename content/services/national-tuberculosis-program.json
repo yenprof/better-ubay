@@ -1,0 +1,94 @@
+{
+  "id": "national-tuberculosis-program",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    158,
+    159
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Infectious Medicine Services — National Tuberculosis Program",
+  "summary": "Undergo TB case finding, sputum microscopy, X-ray referral, treatment initiation, and follow-up monitoring at the Municipal Health Center.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "National Tuberculosis Program",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "National Leprosy Control Program",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Pandemic Response COVID-19",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Sexually Transmitted Infection, HIV/AIDS",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Other reportable disease entity such as HFMD, Measles",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "TB Symptomatics go to the BHW or RHM for information about TB protocols and case finding.",
+      "fee": "None",
+      "time": "10-15 mins."
+    },
+    {
+      "action": "Receive sputum cup and instructions for submitting a sputum specimen to the MHC Laboratory.",
+      "fee": null,
+      "time": "Depend upon the distance of the clients house to the MHC"
+    },
+    {
+      "action": "Submit sputum specimen to the Med. Tech. (Tuesday & Thursday, or Wednesdays) for examination and result notification.",
+      "fee": null,
+      "time": "1 hr."
+    },
+    {
+      "action": "Go to the MHC for the initiation of treatment if positive.",
+      "fee": null,
+      "time": null
+    },
+    {
+      "action": "Submit sputum follow ups.",
+      "fee": null,
+      "time": "Every 2 months for 6 months"
+    },
+    {
+      "action": "Submit for X-ray (for negative sputum) and give the result to the NTP coordinator.",
+      "fee": null,
+      "time": "2 weeks to 1 month"
+    },
+    {
+      "action": "Go to the MHC for initiation of treatment (for positive diagnostic committee finding) or result notification if negative.",
+      "fee": null,
+      "time": "2 hrs."
+    },
+    {
+      "action": "Submit sputum for follow-up at the end of second month and continue follow-up until finishing treatment.",
+      "fee": null,
+      "time": "8 months"
+    }
+  ],
+  "processingTime": "6–8 months treatment/follow-up (10–15 mins. initial; 1–2 hrs. exam/initiation)",
+  "whereToGo": "Ubay Municipal Health Office (MHC)",
+  "relatedServiceIds": [
+    "health-laboratory-services",
+    "outpatient-consultation"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 158–159, printed pp. 156–157): writes \"Fllow-up patient until finish treatment\"."
+}

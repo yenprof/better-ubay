@@ -1,0 +1,63 @@
+{
+  "id": "family-planning",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    154
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Maternal, Newborn and Child Health and Nutrition — Family Planning",
+  "summary": "Receive information, counseling, and provision of modern or natural family planning methods at the Ubay Municipal Health Office.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Family Planning",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Prenatal, delivery, post partum (BEMONC standard)",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Newborn and Child Health (EPI, Schoolbased vaccination, Garantisadong Pambata)",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Nutrition (BF1KD, School Nutrition Collaboration in DepEd, LGU Fresh Milk Prevention, DOH, Nutrition Program Implementation",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "State the purpose of the visit (Family Planning) and receive information on modern and natural methods of Family Planning.",
+      "fee": "None",
+      "time": "5 mins."
+    },
+    {
+      "action": "Submit for procedure (counseling on advantages, disadvantages, and effectivity of Family Planning).",
+      "fee": null,
+      "time": "20 mins."
+    },
+    {
+      "action": "Provide data for Family Planning forms, vital signs, and provision of the accepted method.",
+      "fee": null,
+      "time": "20 mins. + Depends on the method accepted"
+    }
+  ],
+  "processingTime": "45 mins. + method provision",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "prenatal-delivery-post-partum-bemonc",
+    "newborn-and-child-health-epi-vaccination"
+  ]
+}

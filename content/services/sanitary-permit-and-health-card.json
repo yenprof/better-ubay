@@ -1,0 +1,63 @@
+{
+  "id": "sanitary-permit-and-health-card",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    162,
+    163
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Implementation of Sanitation Code — Issuance of Sanitary Permit and Health Card",
+  "summary": "Request sanitary inspection of an establishment and issuance of a Sanitary Permit and Health Card.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Issuance of Sanitary Permit and Health Card",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Request the Sanitary Inspector to inspect your establishment.",
+      "fee": null,
+      "time": "Half-day"
+    },
+    {
+      "action": "Comply with the required documents as instructed.",
+      "fee": null,
+      "time": null
+    },
+    {
+      "action": "Bring the result of the Laboratory Examination for issuance of the Sanitary Permit / Health Certificate.",
+      "fee": null,
+      "time": "10 mins."
+    },
+    {
+      "action": "Bring the complete requirements to the Municipal Health Office for signature by the Municipal Health Officer.",
+      "fee": null,
+      "time": "3 mins."
+    },
+    {
+      "action": "Receive the signed Sanitary Permit / Health Card.",
+      "fee": null,
+      "time": "2 mins."
+    }
+  ],
+  "processingTime": "Half-day + 15 mins.",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "health-laboratory-services",
+    "business-permit-new",
+    "business-permit-renewal"
+  ]
+}

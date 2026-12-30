@@ -1,0 +1,52 @@
+{
+  "id": "educational-assistance",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    85
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Educational Assistance",
+  "summary": "Apply for municipal educational assistance with barangay and mayoral endorsement, voucher processing, and MTO payout.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "NONE",
+  "steps": [
+    {
+      "action": "Get endorsement from the Barangay Captain and approval from the Municipal Mayor, then register in the MSWDO logbook.",
+      "fee": "None",
+      "time": "1 minute"
+    },
+    {
+      "action": "Submit requirements for initial interview, beneficiary listing, and scheduling for processing.",
+      "fee": "None",
+      "time": "4 Minutes"
+    },
+    {
+      "action": "Sign the voucher for referral to the Budget Office, Accounting Office, and Treasurer's Office for processing.",
+      "fee": "None",
+      "time": "2 Minutes"
+    },
+    {
+      "action": "Attend scheduled payout at the Municipal Treasurer's Office (MTO).",
+      "fee": "None",
+      "time": "5 Minutes"
+    }
+  ],
+  "processingTime": "12 Minutes",
+  "whereToGo": "MSWDO, Budget Office, Accounting Office, and Municipal Treasurer's Office",
+  "relatedServiceIds": [
+    "financial-assistance-families-in-crisis",
+    "processing-of-referral-to-other-agencies"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 85, printed p. 83): no checklist table is printed."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "hypertension-and-diabetes-club",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    171,
+    172
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Lifestyle Related Diseases Prevention Management Through Hypertension and Diabetes Club",
+  "summary": "Attend Hypertension and Diabetes Club monitoring, maintenance medication adjustment, and specialist referral for complicated cases.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": null,
+  "requirements": [
+    {
+      "item": "Prevention Program for Adults and Senior Citizens",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Flu and Pneumococcal Vaccine",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Lifestyle related diseases prevention management through hypertension and diabetes club",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Bring your booklet for monitoring and medication list for monitoring, prescription/adjustment of maintenance meds as needed, and referral to specialist for complicated cases.",
+      "fee": null,
+      "time": "2 to 3 hrs"
+    }
+  ],
+  "processingTime": "2 to 3 hrs",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "prevention-program-adults-and-senior-citizens",
+    "flu-and-pneumococcal-vaccine"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "prenatal-delivery-post-partum-bemonc",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    155,
+    156
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Maternal, Newborn and Child Health and Nutrition — Prenatal, Delivery, Post Partum (BEMONC Standard)",
+  "summary": "Avail of prenatal check-ups, iron supplementation, TT injection, BEMONC delivery care, newborn screening, and postpartum counseling.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Prenatal, delivery, post partum (BEMONC standard)",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Handle deliveries",
+      "amount": "P1,500.00"
+    },
+    {
+      "label": "NBS Kit",
+      "amount": "Php1,800.00"
+    }
+  ],
+  "feesTotal": "P1,500.00 (delivery) + Php1,800.00 (NBS Kit)",
+  "steps": [
+    {
+      "action": "Make yourself comfortable upon arrival at the health center.",
+      "fee": "None",
+      "time": "2 mins."
+    },
+    {
+      "action": "Submit for data taking, interview, and vital signs.",
+      "fee": "None",
+      "time": "15 mins."
+    },
+    {
+      "action": "Submit for Leopold's Maneuver / Abdominal Exam.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Receive Iron Supplementation and TT injection (recorded on the Maternal Record TCL).",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Give the maternal record to the Rural Health Midwife (RHM).",
+      "fee": "None",
+      "time": "1 min."
+    },
+    {
+      "action": "Submit for patient assessment (active or inactive labor / I.E.).",
+      "fee": "None",
+      "time": "15 mins."
+    },
+    {
+      "action": "Submit for labor progress monitoring.",
+      "fee": "None",
+      "time": "Every 4 hrs."
+    },
+    {
+      "action": "Bearing down effort for delivery, perineal laceration repair if needed, newborn care/initiation of breastfeeding, and referral in case of complications.",
+      "fee": "P1,500.00",
+      "time": "Cannot be determined + 1 hr. newborn care"
+    },
+    {
+      "action": "New Born Screening Test (explanation of procedure to parents).",
+      "fee": "NBS Kit Php1,800.00",
+      "time": "5 mins."
+    },
+    {
+      "action": "Go to the Health center (or RHM visits the client's house) for postpartum interview.",
+      "fee": null,
+      "time": "30 mins."
+    },
+    {
+      "action": "Submit for vital signs and counseling on Family Planning, Nutrition, EPI, and hygiene.",
+      "fee": null,
+      "time": "40 mins. (10mins + 30mins.)"
+    }
+  ],
+  "processingTime": "Varies (prenatal/postpartum ~2 hrs. 18 mins.; labor/delivery varies)",
+  "whereToGo": "Ubay Municipal Health Office / Barangay Health Stations",
+  "relatedServiceIds": [
+    "family-planning",
+    "newborn-and-child-health-epi-vaccination",
+    "nutrition-program-operation-timbang"
+  ]
+}

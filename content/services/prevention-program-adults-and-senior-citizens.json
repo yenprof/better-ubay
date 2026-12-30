@@ -1,0 +1,50 @@
+{
+  "id": "prevention-program-adults-and-senior-citizens",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    170,
+    171
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Prevention Program for Adults and Senior Citizens",
+  "summary": "Avail of basic laboratory tests, vital signs monitoring, and lifestyle/dietary modification counseling for adults and senior citizens.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": null,
+  "requirements": [
+    {
+      "item": "Prevention Program for Adults and Senior Citizens",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Flu and Pneumococcal Vaccine",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Lifestyle related diseases prevention management through hypertension and diabetes club",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Comply with lifestyle and dietary modification counselling alongside basic laboratory tests and vital signs monitoring.",
+      "fee": null,
+      "time": "1 to 2 hrs"
+    }
+  ],
+  "processingTime": "1 to 2 hrs",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "flu-and-pneumococcal-vaccine",
+    "hypertension-and-diabetes-club"
+  ]
+}

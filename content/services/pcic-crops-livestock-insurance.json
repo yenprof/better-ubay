@@ -1,0 +1,67 @@
+{
+  "id": "pcic-crops-livestock-insurance",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    61,
+    62
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Crops and Livestock Insurance of Farmers under PCIC Program",
+  "summary": "Apply for free Philippine Crop Insurance Corporation (PCIC) crop/livestock insurance or file an indemnity claim through the Municipal Agriculture Office.",
+  "category": "agriculture",
+  "officeId": "agriculture",
+  "whoCanApply": "All (RSBSA-listed/enrolled farmers and fisherfolk)",
+  "requirements": [
+    {
+      "item": "RSBSA Stub",
+      "whereToGet": "MAO"
+    },
+    {
+      "item": "Photocopy of valid ID and RSBSA stub",
+      "whereToGet": null
+    },
+    {
+      "item": "Valid ID and Photocopy of insurance application (if available)",
+      "whereToGet": null,
+      "group": "Indemnity calim"
+    },
+    {
+      "item": "1. Picture of dead animal showing its sex organ; 2. Picture of dead animal with its owner; 3. Picture of half-buried animal",
+      "whereToGet": null,
+      "group": "Indemnity calim"
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Inquire/request assistance for crop and livestock insurance application (apply before planting rice, corn, and vegetables; apply after planting for banana and coconut; farm animals must follow age limit and maximum number of heads).",
+      "fee": "None",
+      "time": "5 minutes"
+    },
+    {
+      "action": "Apply for crop and/or livestock insurance and fill out the application form.",
+      "fee": "None",
+      "time": "10 minutes"
+    },
+    {
+      "action": "File damage (indemnity) claim for insured crops and animals (death of insured livestock needs pictures as evidence) for interview, field inspection, and form completion.",
+      "fee": "None",
+      "time": "30minutes"
+    }
+  ],
+  "processingTime": "45minutes",
+  "whereToGo": "Municipal Agriculture Office (MAO)",
+  "relatedServiceIds": [
+    "rsbsa-enrollment",
+    "da-rfo7-philrice-rcef-seeds-fertilizer-distribution"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 61–62, printed pp. 59–60): checklist writes \"Indemnity calim\"."
+}

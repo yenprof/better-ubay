@@ -1,0 +1,68 @@
+{
+  "id": "special-social-services-children-in-conflict-with-the-law",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    82,
+    83
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Special Social Services for Children in Conflict with the Law",
+  "summary": "Receive social welfare intake, counselling, home visit, and temporary custodian placement for children in conflict with the law.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Come to the MSWDO office or be referred from the Barangay or PNP Personnel for registration in the logbook.",
+      "fee": "None",
+      "time": "1 minute"
+    },
+    {
+      "action": "Fill up the General Intake Sheet (GIS) for initial interview.",
+      "fee": "None",
+      "time": "5 Minutes"
+    },
+    {
+      "action": "Give complete details about the case for an in-depth interview and assessment.",
+      "fee": "None",
+      "time": "1 to 2 hours depending on the situation of the case"
+    },
+    {
+      "action": "Attend counselling with the service providers.",
+      "fee": "None",
+      "time": "1 hour"
+    },
+    {
+      "action": "Agree with the service provider on scheduling a home visit and gathering collateral information from the community.",
+      "fee": "None",
+      "time": "2 Minutes"
+    },
+    {
+      "action": "Identify/suggest an eligible custodian for temporary child placement.",
+      "fee": "None",
+      "time": "1 Hour"
+    },
+    {
+      "action": "Turn over the child to the identified custodian.",
+      "fee": "None",
+      "time": "1 to 2 hours depending on the location"
+    }
+  ],
+  "processingTime": "4hours & 8 mins.",
+  "whereToGo": "Municipal Social Welfare and Development Office (MSWDO)",
+  "relatedServiceIds": [
+    "special-social-services-abused-children",
+    "special-social-services-women-marital-conflict"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 82–83, printed pp. 80–81): no checklist table is printed."
+}

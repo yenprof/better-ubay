@@ -1,0 +1,52 @@
+{
+  "id": "pre-marriage-orientation-and-counselling",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    79,
+    80
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Pre-Marriage Orientation and Counselling (PMOC)",
+  "summary": "Attend the required Pre-Marriage Orientation and Counselling seminar and receive a PMOC Certificate.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Ask for a schedule for PMOC and register in the logbook.",
+      "fee": "None",
+      "time": "1 minute"
+    },
+    {
+      "action": "Fill up the Pre-Marriage Counseling Form for verification and seminar scheduling.",
+      "fee": "None",
+      "time": "2 minutes"
+    },
+    {
+      "action": "Attend the Pre-Marriage Orientation and Counselling.",
+      "fee": "None",
+      "time": "2 Hours"
+    },
+    {
+      "action": "Receive the PMOC Certificate.",
+      "fee": "None",
+      "time": "2 Minutes"
+    }
+  ],
+  "processingTime": "2 hours and 5 minutes",
+  "whereToGo": "Municipal Social Welfare and Development Office (MSWDO)",
+  "relatedServiceIds": [
+    "marriage-license"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 79–80, printed pp. 77–78): no checklist table is printed and the final agency step is numbered \"3.\"."
+}

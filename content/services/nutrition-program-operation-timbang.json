@@ -1,0 +1,42 @@
+{
+  "id": "nutrition-program-operation-timbang",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    157,
+    158
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Maternal, Newborn and Child Health and Nutrition — Nutrition (BF1KD, School Nutrition, Operation Timbang)",
+  "summary": "Participate in Operation Timbang and municipal nutrition programs at the Ubay Municipal Health Office.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Nutrition (BF1KD, School Nutrition Collaboration in DepEd, LGU Fresh Milk Prevention, DOH, Nutrition Program Implementation",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Cooperate during the Operation Timbang activities.",
+      "fee": "None",
+      "time": "10-20mins"
+    }
+  ],
+  "processingTime": "10-20mins",
+  "whereToGo": "Ubay Municipal Health Office / Barangay Nutrition Stations",
+  "relatedServiceIds": [
+    "newborn-and-child-health-epi-vaccination",
+    "prenatal-delivery-post-partum-bemonc"
+  ]
+}

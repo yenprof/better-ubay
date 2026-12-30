@@ -1,0 +1,71 @@
+{
+  "id": "certification-of-land-holdings-and-improvements",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    69,
+    70
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of Certification of Land Holdings and Improvements, Actual Location, etc.",
+  "summary": "Request a certification of real property holdings, improvements, non-improvements, or actual location.",
+  "category": "tax-and-assessment",
+  "officeId": "assessor",
+  "whoCanApply": "All",
+  "requirements": [
+    {
+      "item": "Current tax receipt / Tax Clearance",
+      "whereToGet": "Municipal Assessor's Office"
+    },
+    {
+      "item": "ID of the Property Declarant and or SPA, if Representative or any valid evidentiary documents",
+      "whereToGet": "Municipal Assessor's Office"
+    },
+    {
+      "item": "Billing Statement",
+      "whereToGet": "Municipal Treasurer's Office"
+    },
+    {
+      "item": "Official Receipt/s",
+      "whereToGet": "Municipal Assessor's Office"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Certification fee",
+      "amount": "P 100"
+    }
+  ],
+  "feesTotal": "PhP100.00",
+  "steps": [
+    {
+      "action": "Submit the Request Form together with other evidentiary documents (e.g. SPA, IDs, Deed of Conveyance, etc.), provide property documents and information, and wait for printing, authentication, and billing statement issuance.",
+      "fee": "None",
+      "time": "15 Minutes"
+    },
+    {
+      "action": "Proceed to the Municipal Treasurer's Office (MTO) for payment and receive the Official Receipt/s.",
+      "fee": "P 100",
+      "time": "15minutes"
+    },
+    {
+      "action": "Present the Official Receipt/s to release the Certificate/s.",
+      "fee": "None",
+      "time": "15minutes"
+    }
+  ],
+  "processingTime": "45minutes",
+  "whereToGo": "Municipal Assessor's Office and Municipal Treasurer's Office (MTO)",
+  "relatedServiceIds": [
+    "certified-true-copy-of-tax-declaration",
+    "sketch-plan-and-vicinity-plan",
+    "transfer-of-real-property-tax-declaration"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 69–70, printed pp. 67–68): heading writes \"ACTUAL LOCATION ECT.\" and Step 2 writes \"payment of Certified Copy of Tax Declaration\"."
+}

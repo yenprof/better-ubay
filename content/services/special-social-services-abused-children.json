@@ -1,0 +1,52 @@
+{
+  "id": "special-social-services-abused-children",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    81
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Special Social Services for Abused Children",
+  "summary": "Receive social welfare intake, counselling, and intervention planning for abused children.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Come to the MSWDO office or be endorsed from the Barangay for registration in the logbook.",
+      "fee": "None",
+      "time": "1 minute"
+    },
+    {
+      "action": "Present problems/needs and sign the general intake sheet with complete data for initial interview and request letter for scheduled settlement.",
+      "fee": "None",
+      "time": "30 minutes"
+    },
+    {
+      "action": "Attend scheduled settlement/counselling for an in-depth interview to gather background information and assess the problem.",
+      "fee": "None",
+      "time": "40 Minutes"
+    },
+    {
+      "action": "Agree on plans and interventions needed (set home visit schedule if needed; if the husband/partner is violent, advised to get a BPO or referred to Bohol Crisis Center).",
+      "fee": "None",
+      "time": "10 Minutes"
+    }
+  ],
+  "processingTime": "51 minutes",
+  "whereToGo": "Municipal Social Welfare and Development Office (MSWDO)",
+  "relatedServiceIds": [
+    "special-social-services-women-marital-conflict",
+    "special-social-services-children-in-conflict-with-the-law"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 81, printed p. 79): no checklist table is printed, and step times sum to 81 minutes while the printed TOTAL states \"51 minutes\"."
+}

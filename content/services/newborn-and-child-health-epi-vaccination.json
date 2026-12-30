@@ -1,0 +1,46 @@
+{
+  "id": "newborn-and-child-health-epi-vaccination",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    157
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Maternal, Newborn and Child Health and Nutrition — Newborn and Child Health (EPI, School-Based Vaccination, Garantisadong Pambata)",
+  "summary": "Bring infants and children for immunization, weighing, and ECCD card recording at the Ubay Municipal Health Office.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Newborn and Child Health (EPI, Schoolbased vaccination, Garantisadong Pambata)",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit the child to the health center for immunization (infant registration, weighing, and ECCD fill-up).",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Give the ECCD card to the Rural Health Midwife (RHM) for vaccination proper and TCL recording.",
+      "fee": null,
+      "time": "2 hrs. 3 mins. (3 mins. + 2hrs.)"
+    }
+  ],
+  "processingTime": "2 hrs. 13 mins.",
+  "whereToGo": "Ubay Municipal Health Office / Barangay Health Stations",
+  "relatedServiceIds": [
+    "prenatal-delivery-post-partum-bemonc",
+    "nutrition-program-operation-timbang"
+  ]
+}

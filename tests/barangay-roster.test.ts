@@ -19,7 +19,7 @@ describe('published Ubay barangay roster', () => {
     for (const barangay of barangays) {
       expect(barangay).toMatchObject({
         status: 'published',
-        verification: 'official',
+        verification: 'unverified',
         sourceIds: ['psa-psgc-ubay-barangays'],
         reviewedBy: 'yenprof',
         reviewEveryDays: 180,

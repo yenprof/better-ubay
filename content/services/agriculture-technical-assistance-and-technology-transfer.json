@@ -1,0 +1,47 @@
+{
+  "id": "agriculture-technical-assistance-and-technology-transfer",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    62,
+    63
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Technical Assistance and Transfer of Technology",
+  "summary": "Request farm-related technical assistance or technology transfer through training or seminars from the Municipal Agriculture Office.",
+  "category": "agriculture",
+  "officeId": "agriculture",
+  "whoCanApply": "All (farmers or Farmer Cooperatives and Associations)",
+  "requirements": [
+    {
+      "item": "Request/Letter of Intent",
+      "whereToGet": "MAO"
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Inquire personally or present a written request for technical assistance or training/seminar for assessment through interview and/or field inspection.",
+      "fee": "None",
+      "time": "10 minutes"
+    },
+    {
+      "action": "Wait for schedule and leave contact information; MAO plots the schedule upon approval of the Municipal Agriculturist and conducts the requested assistance.",
+      "fee": "None",
+      "time": "15 minutes"
+    }
+  ],
+  "processingTime": "25minutes",
+  "whereToGo": "Municipal Agriculture Office (MAO)",
+  "relatedServiceIds": [
+    "rsbsa-enrollment",
+    "animal-treatment"
+  ]
+}

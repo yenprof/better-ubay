@@ -1,0 +1,49 @@
+{
+  "id": "day-care-program",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    86
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Day Care Program",
+  "summary": "Enroll children in barangay Day Care Centers and participate in classes, the Municipal Children's Congress, and the Recognition Program.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Go to your respective Barangay Day Care Worker (DCW) for enrollment and listing as a Day Care Pupil.",
+      "fee": "None",
+      "time": "1 minute"
+    },
+    {
+      "action": "Attend classes under the supervision of the Day Care Worker.",
+      "fee": "None",
+      "time": "10 Months"
+    },
+    {
+      "action": "Participate in the Municipal Children's Congress.",
+      "fee": "None",
+      "time": "4 Hours"
+    },
+    {
+      "action": "Attend the Recognition Program.",
+      "fee": null,
+      "time": "1 hour"
+    }
+  ],
+  "processingTime": "5hours & 11 mins.",
+  "whereToGo": "Barangay Day Care Centers / MSWDO",
+  "relatedServiceIds": [],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 86, printed p. 84): no checklist table is printed, and printed TOTAL states \"5hours & 11 mins.\" while Step 2 lists \"10 Months\"."
+}

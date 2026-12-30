@@ -1,0 +1,41 @@
+{
+  "id": "disaster-risk-reduction-management-for-health",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    170
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Disaster Risk Reduction Management for Health Plan Implementation",
+  "summary": "Coordinate with the Municipal Health Office DRRM-H committee for immediate implementation of health emergency plans.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": null,
+  "requirements": [
+    {
+      "item": "Disaster Risk Reduction Management for Health Plan Implementation",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Barangay counterpart immediate coordination/communication for the specific health emergency concern.",
+      "fee": null,
+      "time": "First 24 hrs."
+    }
+  ],
+  "processingTime": "First 24 hrs.",
+  "whereToGo": "Ubay Municipal Health Office / Barangay Counterpart",
+  "relatedServiceIds": [
+    "emergency-response-and-patient-transport",
+    "other-reportable-diseases-hfmd-measles"
+  ]
+}

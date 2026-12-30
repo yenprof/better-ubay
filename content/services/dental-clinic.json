@@ -1,0 +1,47 @@
+{
+  "id": "dental-clinic",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    151
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Outpatient Care Services — Dental Clinic",
+  "summary": "Seek dental consultation at the Ubay Municipal Health Office Dental Clinic.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Dental Clinic",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Dental Clinic",
+      "amount": "Php 100.00 / copy"
+    }
+  ],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Get Priority Number for Individual TX record retrieval, data taking/interview, vital signs, and vital info.",
+      "fee": "Php 100.00 / copy",
+      "time": "15mins."
+    }
+  ],
+  "processingTime": "15mins.",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "outpatient-consultation",
+    "health-pharmacy"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 151, printed p. 149): prints \"Php 100.00 / copy\" in the Fees column."
+}

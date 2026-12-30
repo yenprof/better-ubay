@@ -1,0 +1,58 @@
+{
+  "id": "sustainable-livelihood-program",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    84,
+    85
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Sustainable Livelihood Program (SLP)",
+  "summary": "Apply for the Sustainable Livelihood Program through MSWDO intake, home validation, orientation, and payout.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Come to the MSWD Office for registration in the logbook.",
+      "fee": "None",
+      "time": "1 minute"
+    },
+    {
+      "action": "Fill up the application form for an initial interview.",
+      "fee": "None",
+      "time": "10 Minutes"
+    },
+    {
+      "action": "Schedule a home visit as needed for home visitation and validation.",
+      "fee": "None",
+      "time": "10 Minutes"
+    },
+    {
+      "action": "Attend the orientation.",
+      "fee": "None",
+      "time": "3 Hours"
+    },
+    {
+      "action": "Receive payout.",
+      "fee": "None",
+      "time": "5 Minutes"
+    }
+  ],
+  "processingTime": "29 Minutes",
+  "whereToGo": "Municipal Social Welfare and Development Office (MSWDO)",
+  "relatedServiceIds": [
+    "technical-assistance-peoples-organization",
+    "balik-probinsya-bagong-pag-asa"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 84–85, printed pp. 82–83): Step 4 prints \"4. rientation\", no checklist table is printed, and step times (1 min + 10 min + 10 min + 3 hrs + 5 min) exceed the printed TOTAL of \"29 Minutes\"."
+}

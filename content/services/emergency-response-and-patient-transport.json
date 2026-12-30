@@ -1,0 +1,65 @@
+{
+  "id": "emergency-response-and-patient-transport",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    51,
+    52
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Emergency Response and Patient Transport",
+  "summary": "24/7 emergency medical and trauma response and patient transport for discharged or referred patients.",
+  "category": "disaster-and-emergency",
+  "officeId": "mdrrmo",
+  "whoCanApply": "All",
+  "requirements": [
+    {
+      "item": "Name of Caller",
+      "whereToGet": "Informant/s, caller/s and walk-in individuals."
+    },
+    {
+      "item": "Location and type of Incident",
+      "whereToGet": "Informant/s, caller/s and walk-in individuals."
+    },
+    {
+      "item": "Number and status of victim/s",
+      "whereToGet": "Informant/s, caller/s and walk-in individuals."
+    },
+    {
+      "item": "Assistance needed",
+      "whereToGet": "Informant/s, caller/s and walk-in individuals."
+    }
+  ],
+  "fees": [],
+  "feesTotal": "NONE",
+  "steps": [
+    {
+      "action": "Report any emergency situation (trauma/medical) to the MDRRMO Operation Center via call or walk-in, and provide caller details, incident location with specific landmark, number of victims, and incident type for Ubay Search and Rescue Team (USART) dispatch.",
+      "fee": "None",
+      "time": "2minutes"
+    },
+    {
+      "action": "On scene, USART collects vital signs, patient status/history, and severity, endorses the patient to the receiving healthcare facility (calling PNP for vehicular incidents or BFP for fire incidents), provides immediate care, and transports the patient to the nearest healthcare facility.",
+      "fee": "none",
+      "time": "4 minutes (2 minutes + 1 minute + 1 minute)"
+    },
+    {
+      "action": "For discharged or referral patients, request transport from MDRRMO with caller/relationship, patient address, status, and date/time of transport, then wait for USART or the assigned ambulance operator to pick up and transport the patient.",
+      "fee": "none",
+      "time": "7 minutes (2 minutes + 1 minute + 2 minutes + 2 minutes)"
+    }
+  ],
+  "processingTime": "13 MINUTES",
+  "whereToGo": "MDRRMO Operation Center",
+  "relatedServiceIds": [
+    "mdrrmo-training-drill-standby-medic",
+    "certification-of-hazardous-trees"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 51–52, printed pp. 49–50): uses \"EMERGENCYRESPONSE\", \"walk-inindividuals\", and \"more advance health facility\"."
+}

@@ -1,0 +1,135 @@
+{
+  "id": "health-laboratory-services",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    152,
+    153
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Outpatient Care Services — Laboratory Services",
+  "summary": "Submit a laboratory request for blood typing, urinalysis, serology, CBC, HbA1c, dengue, or chemistry tests at the Ubay Municipal Health Office.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Dental Clinic",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Blood Typing",
+      "amount": "125"
+    },
+    {
+      "label": "Urinalysis",
+      "amount": "150"
+    },
+    {
+      "label": "HBsAg",
+      "amount": "180"
+    },
+    {
+      "label": "Syphlis",
+      "amount": "250"
+    },
+    {
+      "label": "HIV",
+      "amount": "300"
+    },
+    {
+      "label": "CBC",
+      "amount": "195"
+    },
+    {
+      "label": "HbA1C",
+      "amount": "900"
+    },
+    {
+      "label": "B hcG",
+      "amount": "160"
+    },
+    {
+      "label": "Dengue Duo",
+      "amount": "350"
+    },
+    {
+      "label": "Cholesterol",
+      "amount": "180",
+      "group": "Basic Chemistry Test"
+    },
+    {
+      "label": "Creatinine",
+      "amount": "180",
+      "group": "Basic Chemistry Test"
+    },
+    {
+      "label": "FBS/RBS",
+      "amount": "180",
+      "group": "Basic Chemistry Test"
+    },
+    {
+      "label": "SGOT/AST",
+      "amount": "180",
+      "group": "Basic Chemistry Test"
+    },
+    {
+      "label": "SGPT/ALT",
+      "amount": "180",
+      "group": "Basic Chemistry Test"
+    },
+    {
+      "label": "Triglycerides",
+      "amount": "180",
+      "group": "Basic Chemistry Test"
+    },
+    {
+      "label": "BUA",
+      "amount": "180",
+      "group": "Basic Chemistry Test"
+    },
+    {
+      "label": "BUN",
+      "amount": "180",
+      "group": "Basic Chemistry Test"
+    },
+    {
+      "label": "HDL Cholesterol",
+      "amount": "250",
+      "group": "Basic Chemistry Test"
+    }
+  ],
+  "feesTotal": "Per test (see itemized fees)",
+  "steps": [
+    {
+      "action": "Present Laboratory Request to Staff to check what kind of tests are to be performed.",
+      "fee": "Per test (see Fees)",
+      "time": "5mins."
+    },
+    {
+      "action": "Submit for procedure (blood draw by phlebotomist or urine collection instructions).",
+      "fee": "None",
+      "time": "5mins"
+    },
+    {
+      "action": "Wait for the results to be released according to Turn Around Time (Chemistry Test – 3 HRS; CBC/UA – 1-2 HRS; SEROLOGY – 2 HRS; DENGUE TESTS – 1 HOUR).",
+      "fee": "None",
+      "time": "1–3 hours depending on test"
+    }
+  ],
+  "processingTime": "10 mins. intake/procedure + 1–3 hrs. turnaround time",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "outpatient-consultation",
+    "health-pharmacy"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 152–153, printed pp. 150–151): checklist row repeats \"Dental Clinic\" under Laboratory Services, and writes \"Syphlis\"."
+}

@@ -1,0 +1,75 @@
+{
+  "id": "processing-of-referral-to-other-agencies",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    90,
+    91,
+    92,
+    93
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Processing of Documents for Referral to Other Agencies",
+  "summary": "Process a Case Summary and referral documents for individuals and families in crisis seeking medical, educational, burial, or transportation assistance from other agencies.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": "Residents only",
+  "requirements": [
+    {
+      "item": "Valid ID of the claimant (3 photocopy; Bring original ID for verification)",
+      "whereToGet": "Claimant"
+    },
+    {
+      "item": "Barangay Certificate of Indigency of the Claimant (1 original, 2 photocopy)",
+      "whereToGet": "Barangay Hall"
+    },
+    {
+      "item": "For medical assistance: Medical Certificate or Medical Abstract with date of issuance, complete name, signature and license number of the attending physician; Final Hospital Bill or Statement of Account (Outstanding Balance) with complete name and signature of the Billing Clerk; and Prescription or Laboratory requests (cost/price specified) with date of issuance, complete name, signature and license number of the attending physician (1 original, 2 photocopy); if in case claimant was dog-bitten, client must also submit Barangay Blotter (1 original, 2 photocopy)",
+      "whereToGet": "Hospital or Medical Clinic",
+      "group": "Supporting documents (all of the following, whichever applicable)"
+    },
+    {
+      "item": "For educational assistance: validated School ID of the student-beneficiary (3 copies); Certificate of Enrollment or Registration (1 original, 2 photocopy); and School Assessment or Billing (1 original)",
+      "whereToGet": "School being attended",
+      "group": "Supporting documents (all of the following, whichever applicable)"
+    },
+    {
+      "item": "For burial assistance: Funeral Contract of Service / Final Bill (1 original, 2 photocopy); and Death Certificate (1 original or certified true copy by LCR, 2 photocopy)",
+      "whereToGet": "Municipal Health Office / Funeral Parlor servicing the deceased",
+      "group": "Supporting documents (all of the following, whichever applicable)"
+    },
+    {
+      "item": "For transportation assistance: Police Blotter or Certification (if client is victim of pick-pocket, illegal recruitment, etc.), or other supporting document/s such as, but not limited to, justification of the Social Worker, Medical Certificate, Death Certificate, and/or Court Order or Subpoena",
+      "whereToGet": "Police Station",
+      "group": "Supporting documents (all of the following, whichever applicable)"
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Present the needed requirements for completeness checking, logbook recording, and forwarding to the MSWDO or authorized personnel.",
+      "fee": "None",
+      "time": "10minutes"
+    },
+    {
+      "action": "Undergo interview and assessment for the Case Summary, then receive the signed Case Summary and referral documents with instructions on how to be assisted in the other agency.",
+      "fee": "None",
+      "time": "20minutes"
+    }
+  ],
+  "processingTime": "30minutes",
+  "whereToGo": "Municipal Social Welfare and Development Office (MSWDO)",
+  "relatedServiceIds": [
+    "processing-of-certificate-of-indigency",
+    "social-case-summary-report",
+    "financial-assistance-families-in-crisis"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 90–93, printed pp. 88–91): text writes \"twenty (20) barangays\", \"referral tooth emergency\", and \"which every applicable\"."
+}

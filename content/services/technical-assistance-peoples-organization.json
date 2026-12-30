@@ -1,0 +1,51 @@
+{
+  "id": "technical-assistance-peoples-organization",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    84
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Technical Assistance to Existing Peoples Organization",
+  "summary": "Request technical assistance, consultation, and meeting scheduling for an existing People's Organization.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Come to the MSWDO office for registration in the logbook.",
+      "fee": "None",
+      "time": "1 minute"
+    },
+    {
+      "action": "Give complete details about the issues and concerns for an initial interview.",
+      "fee": "None",
+      "time": "30 minutes (it depends on the issues and concerns)"
+    },
+    {
+      "action": "Schedule a regular People's Organization (PO) meeting.",
+      "fee": "None",
+      "time": "2 Minutes"
+    },
+    {
+      "action": "Set schedule for attendance and agree with the service.",
+      "fee": "None",
+      "time": "2 Minutes"
+    }
+  ],
+  "processingTime": "35 Minutes",
+  "whereToGo": "Municipal Social Welfare and Development Office (MSWDO)",
+  "relatedServiceIds": [
+    "sustainable-livelihood-program"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 84, printed p. 82): no checklist table is printed."
+}

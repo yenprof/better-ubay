@@ -1,0 +1,63 @@
+{
+  "id": "referral-of-pwd-and-solo-parent",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    83,
+    84
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Referral of Persons with Disability (PWD) and Solo Parent",
+  "summary": "Apply for a PWD or Solo Parent ID, learn about available programs, and receive referrals to other agencies for possible assistance.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Come to the MSWDO office for registration in the logbook.",
+      "fee": "None",
+      "time": "1 Minutes"
+    },
+    {
+      "action": "Fill up the Application Form for ID and undergo an initial interview.",
+      "fee": "None",
+      "time": "5 Minutes"
+    },
+    {
+      "action": "Provide background information during the interview for issuance of the Identification Card.",
+      "fee": "None",
+      "time": "5 Minutes"
+    },
+    {
+      "action": "Receive information regarding other programs and services for PWD and Solo Parent.",
+      "fee": "None",
+      "time": "5 Minutes"
+    },
+    {
+      "action": "Agree with the service provider on recommendations or referrals to other agencies for possible assistance.",
+      "fee": "None",
+      "time": "15 Minutes"
+    },
+    {
+      "action": "Wait for further advice from MSWDO staff.",
+      "fee": "None",
+      "time": "1 Minute"
+    }
+  ],
+  "processingTime": "32 Minutes",
+  "whereToGo": "Municipal Social Welfare and Development Office (MSWDO)",
+  "relatedServiceIds": [
+    "senior-citizens-and-pwd-cash-assistance-special-occasion",
+    "processing-of-referral-to-other-agencies"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 83–84, printed pp. 81–82): heading writes \"PERSON'S WITH DISABILITY\" and no checklist table is printed."
+}

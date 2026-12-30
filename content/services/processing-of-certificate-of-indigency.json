@@ -1,0 +1,47 @@
+{
+  "id": "processing-of-certificate-of-indigency",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    89,
+    90
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Processing of Certificate of Indigency",
+  "summary": "Apply for a Municipal Certificate of Indigency at MSWDO for attachment and requirement purposes.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": "Residents only",
+  "requirements": [
+    {
+      "item": "Barangay Certificate of Indigency (1 original)",
+      "whereToGet": "Barangay Hall"
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Submit the needed requirement to the MSWD Office for completeness checking and recording in the logbook.",
+      "fee": "None",
+      "time": "5minutes"
+    },
+    {
+      "action": "Undergo interview and assessment for the Certificate of Indigency, then wait for processing, signing by the MSWDO, and release with additional advice.",
+      "fee": "None",
+      "time": "20minutes"
+    }
+  ],
+  "processingTime": "25 minutes (5 minutes + 20 minutes; TOTAL cell blank)",
+  "whereToGo": "Municipal Social Welfare and Development Office (MSWDO)",
+  "relatedServiceIds": [
+    "processing-of-referral-to-other-agencies"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 89–90, printed pp. 87–88): description writes \"Certificate of Indecency\" and \"twenty(20) barangays\", and the TOTAL processing-time cell is blank."
+}

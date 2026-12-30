@@ -1,0 +1,49 @@
+{
+  "id": "flu-and-pneumococcal-vaccine",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    171
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Flu and Pneumococcal Vaccine",
+  "summary": "Undergo contraindication screening, vaccine administration, and monitoring at the Ubay Municipal Health Office.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": null,
+  "requirements": [
+    {
+      "item": "Prevention Program for Adults and Senior Citizens",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Flu and Pneumococcal Vaccine",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Lifestyle related diseases prevention management through hypertension and diabetes club",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Cooperate during interview to detect contraindication, followed by vaccine administration and monitoring.",
+      "fee": null,
+      "time": "1 to 2 hrs"
+    }
+  ],
+  "processingTime": "1 to 2 hrs",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "prevention-program-adults-and-senior-citizens",
+    "hypertension-and-diabetes-club"
+  ]
+}

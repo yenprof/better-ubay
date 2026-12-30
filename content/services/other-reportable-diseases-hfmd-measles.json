@@ -1,0 +1,58 @@
+{
+  "id": "other-reportable-diseases-hfmd-measles",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    162
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Infectious Medicine Services — Other Reportable Disease Entity (HFMD, Measles)",
+  "summary": "Report suspected HFMD, measles, or other reportable diseases through BHERT for Municipal Epidemiology and Surveillance Unit (MESU) investigation.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "National Tuberculosis Program",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "National Leprosy Control Program",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Pandemic Response COVID-19",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Sexually Transmitted Infection, HIV/AIDS",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Other reportable disease entity such as HFMD, Measles",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Report from BHERT for Municipal Epidemiology and Surveillance Unit (MESU) investigation.",
+      "fee": null,
+      "time": "First 24 hours from reporting"
+    }
+  ],
+  "processingTime": "First 24 hours from reporting",
+  "whereToGo": "Barangay Health Emergency Response Team (BHERT) / Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "food-and-waterborne-diseases-prevention",
+    "disaster-risk-reduction-management-for-health"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 162, printed p. 160): numbered \"1.4 OTHER REPORTABLE DISEASE ENTITY SUCH AS HFMD, MEALES\" (duplicate 1.4)."
+}

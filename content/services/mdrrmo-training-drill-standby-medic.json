@@ -1,0 +1,46 @@
+{
+  "id": "mdrrmo-training-drill-standby-medic",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    53
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Request for Training, Drill, Orientation, Seminar, or Standby Medic",
+  "summary": "Request disaster preparedness training, drills, orientation, seminars, or a standby medic from MDRRMO.",
+  "category": "disaster-and-emergency",
+  "officeId": "mdrrmo",
+  "whoCanApply": "All",
+  "requirements": [
+    {
+      "item": "Letter Request Addressed to the Mayor Thru MDRRMO",
+      "whereToGet": "Requesting Office/ Agency"
+    }
+  ],
+  "fees": [],
+  "feesTotal": "none",
+  "steps": [
+    {
+      "action": "Submit letter request to the Office of the Mayor thru MDRRMO for training, orientation, seminar, drill, or standby medic.",
+      "fee": "none",
+      "time": "2 minutes"
+    },
+    {
+      "action": "Wait for endorsement from the Office of the Mayor, scheduling, and preparation/conduct of the training or standby medic on the scheduled date and time.",
+      "fee": "none",
+      "time": "5 minutes"
+    }
+  ],
+  "processingTime": "7 minutes",
+  "whereToGo": "Office of the Mayor / MDRRMO",
+  "relatedServiceIds": [
+    "emergency-response-and-patient-transport",
+    "certification-of-hazardous-trees"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "balik-probinsya-bagong-pag-asa",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    87,
+    88
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Balik Probinsya Bagong Pag-Asa Program",
+  "summary": "Apply for the Balik Probinsya Bagong Pag-Asa Program through MSWDO intake, home validation, regional proposal submission, and payout.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Come to the MSWDO office for registration in the logbook.",
+      "fee": "None",
+      "time": "10 Minutes"
+    },
+    {
+      "action": "Give initial details for the initial interview and schedule a home visitation for validation.",
+      "fee": "None",
+      "time": "10 Minutes"
+    },
+    {
+      "action": "Undergo home visitation and validation.",
+      "fee": "None",
+      "time": "2 Hours"
+    },
+    {
+      "action": "Give complete details and data for interview, issuance of Social Case Summary Report, and beneficiary listing.",
+      "fee": "None",
+      "time": "12 Minutes"
+    },
+    {
+      "action": "Agree with the service provider and wait for approval after the proposal is submitted to the Regional Office.",
+      "fee": "None",
+      "time": "6 Weeks"
+    },
+    {
+      "action": "Attend scheduled payout.",
+      "fee": "None",
+      "time": "5 Minutes"
+    }
+  ],
+  "processingTime": "6 weeks & 30 Mins.",
+  "whereToGo": "Municipal Social Welfare and Development Office (MSWDO)",
+  "relatedServiceIds": [
+    "sustainable-livelihood-program",
+    "social-case-summary-report"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 87–88, printed pp. 85–86): no checklist table is printed, and step times sum to 6 weeks, 2 hours, and 37 minutes while the printed TOTAL states \"6 weeks & 30 Mins.\"."
+}

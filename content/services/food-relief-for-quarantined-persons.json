@@ -1,0 +1,46 @@
+{
+  "id": "food-relief-for-quarantined-persons",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    89
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Food Relief for Quarantined Persons",
+  "summary": "Request food relief assistance for quarantined persons through MSWDO.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Come to the MSWDO office for registration in the logbook.",
+      "fee": "None",
+      "time": "1 Minute"
+    },
+    {
+      "action": "Give details about your concerns for preparation of food relief for quarantined persons.",
+      "fee": "None",
+      "time": "7 days"
+    },
+    {
+      "action": "Agree with the service providers and receive or have the food relief delivered.",
+      "fee": "None",
+      "time": "1 hour (it depends in the location)"
+    }
+  ],
+  "processingTime": "1 hour & 6 minutes",
+  "whereToGo": "Municipal Social Welfare and Development Office (MSWDO)",
+  "relatedServiceIds": [
+    "financial-assistance-families-in-crisis"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 89, printed p. 87): no checklist table is printed, and the printed total row omits the word \"TOTAL\" and states \"1 hour & 6 minutes\" while Step 2 lists \"7 days\"."
+}

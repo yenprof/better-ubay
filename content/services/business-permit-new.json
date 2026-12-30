@@ -1,0 +1,86 @@
+{
+  "id": "business-permit-new",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    37,
+    38
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Business / Mayor's Permit — New Business (Walk-in)",
+  "summary": "Apply for a new Business/Mayor's Permit in person at the BOSS Building.",
+  "category": "business-permits",
+  "officeId": "bplo",
+  "whoCanApply": "Registered Business Establishments (Single Proprietorship, Partnership, Corporation, Cooperative, Associations)",
+  "requirements": [
+    {
+      "item": "Duly accomplished Unified Application Form (if thru representative, submit SPA with clear photocopy of the IDs - owner & representative)",
+      "whereToGet": "Co-located @ BOSS Building"
+    },
+    {
+      "item": "Letter of Intent (LOI) address to the Mayor - Original copy",
+      "whereToGet": "Client's Copy"
+    },
+    {
+      "item": "Certificate of Registration (1 photocopy): DTI - Sole Proprietorship; SEC - Partnership/Corp (with Art. of Partnership/Corp.); CDA - Cooperatives; DOLE & SB Accreditation - Association",
+      "whereToGet": "Client's Copy"
+    },
+    {
+      "item": "Complete signatories of the checklist attached on the UAF: Barangay Clearance for Business; Building Occupancy Permit; RHU/Health/Sanitary Permit (if applicable, refer to ARTA JMC #1 s. 2021 dtd. 04/13/21 ANNEX 5 on www.lguubay.com); ESWM/Solid Waste Permit; BFP Clearance; Market (Market Area); NGA Clearance (if applicable, refer to ARTA JMC #1 s. 2021 dtd. 04/13/21 ANNEX 4 on www.lguubay.com)",
+      "whereToGet": "Co-located @ BOSS Building"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Regulatory Fees (per line of business: Application Fee, Barangay clearance fee, Mayor's Permit Fee, Special Permit Fee if applicable, Occupancy Fee, ESWM/Garbage/Polluters Fee, Health Fees, Tax Clearance Fees, Sanitary Inspection Fee, Other Reg. Fees)",
+      "amount": "See 2022 Revised Revenue Code (available inside BOSS and MT Offices)",
+      "group": "a. Regulatory Fees"
+    },
+    {
+      "label": "Fire Safety Inspection Fee",
+      "amount": "15% of Reg. Fees but in no case shall be lower than P500.00",
+      "group": "a. Regulatory Fees"
+    },
+    {
+      "label": "Individual CTC/Sedula",
+      "amount": "P5 plus P1 for every P 1,000 but not to exceed P 5,000.00",
+      "group": "b. CTC/Sedula"
+    },
+    {
+      "label": "Corporation CTC/Sedula",
+      "amount": "P500 plus P2 for every P5,000 but not to exceed P10,000",
+      "group": "b. CTC/Sedula"
+    }
+  ],
+  "feesTotal": "See 2022 Revised Revenue Code for the Table of Taxes, Fees and Charges",
+  "steps": [
+    {
+      "action": "Submit the duly accomplished Unified Application Form (UAF) with the listed requirements to the BPLO, then wait for completeness review, BPLA fee and tax assessment, and approval.",
+      "fee": "See Fees",
+      "time": "1 hr. (30 minutes + 30 minutes)"
+    },
+    {
+      "action": "Pay the corresponding assessment (RF, CTC) to the cashier at the Municipal Treasurer's Office (in front of BOSS Bldg) and receive the Official Receipt.",
+      "fee": "See assessment",
+      "time": "30 minutes"
+    },
+    {
+      "action": "Submit all documents with the Official Receipt to the BPLO and claim the Business Permit together with other clearances/permits.",
+      "fee": "None",
+      "time": "30 minutes"
+    }
+  ],
+  "processingTime": "2 hrs.",
+  "whereToGo": "BOSS Building (BPLO and MTO in front of BOSS Bldg)",
+  "relatedServiceIds": [
+    "business-permit-new-online",
+    "business-permit-renewal"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 37–38, printed pp. 35–36): includes \"address to the Mayor\" and \"avai. inside BOSS and MT Offices\"."
+}

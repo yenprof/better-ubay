@@ -1,0 +1,52 @@
+{
+  "id": "senior-citizen-booklet-and-id",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    85,
+    86
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Registration and Issuance of Senior Citizen's Booklet for Medicines and Groceries and Senior Citizen's ID",
+  "summary": "Register with OSCA/MSWDO to receive a Senior Citizen's ID, medicines and groceries purchase booklet, and PhilHealth lifetime membership information.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Come to the MSWDO/OSCA office for registration in the logbook.",
+      "fee": "None",
+      "time": "1 minute"
+    },
+    {
+      "action": "Listen to the instruction and information on the benefits of having an OSCA ID or being a Senior Citizen member.",
+      "fee": "None",
+      "time": "10 Minutes"
+    },
+    {
+      "action": "Fill up the Registration form for encoding in the Senior Citizen masterlist and OSCA ID preparation.",
+      "fee": "None",
+      "time": "7 Minutes"
+    },
+    {
+      "action": "Receive information on Free Lifetime Personal PhilHealth Membership (non-beneficiary) and receive the Booklet for Medicines, Groceries, and OSCA ID.",
+      "fee": "None",
+      "time": "3 Minutes"
+    }
+  ],
+  "processingTime": "21 Minutes",
+  "whereToGo": "MSWDO / Office for Senior Citizens Affairs (OSCA)",
+  "relatedServiceIds": [
+    "senior-citizens-and-pwd-cash-assistance-special-occasion"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 85–86, printed pp. 83–84): writes \"Free Live Time Personal PhilHealth Membership (no beneficiary)\" and omits a checklist table."
+}

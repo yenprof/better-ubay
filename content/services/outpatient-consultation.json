@@ -1,0 +1,84 @@
+{
+  "id": "outpatient-consultation",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    149,
+    150
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Outpatient Care Services — Consultation",
+  "summary": "Seek outpatient medical consultation, medicine dispensing, and medical certificate issuance at the Ubay Municipal Health Office.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Outpatient Care Services (Consultation, Mental Health, Dental Clinic, Pharmacy, Laboratory Services)",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Issuance of Certificate",
+      "amount": "Php 100.00 / copy"
+    }
+  ],
+  "feesTotal": "Php 100.00 / copy",
+  "steps": [
+    {
+      "action": "Get Priority Number and wait for Individual TX record retrieval, data taking, and vital signs.",
+      "fee": "None",
+      "time": "15 mins."
+    },
+    {
+      "action": "Submit for consultation proper.",
+      "fee": "None",
+      "time": "3-5 mins."
+    },
+    {
+      "action": "Receive the medicines (counseling and dispensing of medicines) and sign the log book.",
+      "fee": "None",
+      "time": "5 mins."
+    },
+    {
+      "action": "Get Priority Number for Individual TX record (or new ITR for new clients), data taking, and vital signs.",
+      "fee": "None",
+      "time": "5 mins."
+    },
+    {
+      "action": "Submit for consultation proper.",
+      "fee": "None",
+      "time": "15 mins."
+    },
+    {
+      "action": "Receive the med and sign the log book.",
+      "fee": "None",
+      "time": "5 mins."
+    },
+    {
+      "action": "Proceed to treasury and pay the amount indicated in the order of payment for Issuance of Certificate.",
+      "fee": "Php 100.00 / copy",
+      "time": "10 mins."
+    },
+    {
+      "action": "Affix signature for recording in the log book.",
+      "fee": "None",
+      "time": "3 mins."
+    }
+  ],
+  "processingTime": null,
+  "whereToGo": "Ubay Municipal Health Office and Municipal Treasurer's Office (MTO)",
+  "relatedServiceIds": [
+    "health-pharmacy",
+    "health-laboratory-services",
+    "dental-clinic"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 149–150, printed pp. 147–148): numbered \"16. OUTPATIENT CARE SERVICES / 1.1 CONSULTATION\", omits a total processing time, and prints \"Dispending of medicines\"."
+}

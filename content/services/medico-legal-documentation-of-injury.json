@@ -1,0 +1,41 @@
+{
+  "id": "medico-legal-documentation-of-injury",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    168
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Medico Legal Services — Documentation of Injury, Severity",
+  "summary": "Undergo physical examination for medico-legal documentation of physical injury and severity.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": null,
+  "requirements": [
+    {
+      "item": "Documentation of Injury, Severity",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Cooperate during physical examination for documentation of physical injury/injuries severity.",
+      "fee": null,
+      "time": "15-20mins"
+    }
+  ],
+  "processingTime": "15-20mins",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "medico-legal-post-mortem-examination",
+    "outpatient-consultation"
+  ]
+}

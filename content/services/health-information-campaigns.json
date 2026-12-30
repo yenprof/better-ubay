@@ -1,0 +1,42 @@
+{
+  "id": "health-information-campaigns",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    169,
+    170
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Conduct Health Information Campaigns",
+  "summary": "Coordinate with barangay midwives to schedule health information campaigns on maternal/child care, nutrition, NCD, STI/HIV, smoking cessation, and healthy lifestyle.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": null,
+  "requirements": [
+    {
+      "item": "Conduct Health Information campaigns – Maternal and Child Care, Nutrition, NCD, STI, HIV AIDS, Smoking Cessation, Healthy Lifestyle, & Viral Illnesses",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Coordinate with the assigned Midwife in the corresponding Barangay for scheduling and counselling of updated health information.",
+      "fee": null,
+      "time": "30mins. 1 hr"
+    }
+  ],
+  "processingTime": "30mins. 1 hr",
+  "whereToGo": "Barangay Health Stations / Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "hypertension-and-diabetes-club",
+    "prevention-program-adults-and-senior-citizens"
+  ]
+}

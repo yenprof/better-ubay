@@ -124,7 +124,7 @@ test('services route lists draft services with search, category filters, and unv
   await expect(
     page.getByRole('heading', { name: 'No verified service guides yet' })
   ).toHaveCount(0);
-  await expect(page.locator('.service-list-item')).toHaveCount(16);
+  await expect(page.locator('.service-list-item')).toHaveCount(83);
   await expect(page.locator('.service-list-item').first()).toContainText(
     'Office of the Municipal Civil Registrar'
   );
@@ -136,7 +136,7 @@ test('services route lists draft services with search, category filters, and unv
   await searchInput.fill('delayed');
   await expect(page.locator('.service-list-item')).toHaveCount(3);
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(page.locator('.service-list-item')).toHaveCount(16);
+  await expect(page.locator('.service-list-item')).toHaveCount(83);
 });
 
 test('service detail renders 6-section layout at 360px and 1280px without overflow', async ({
@@ -169,6 +169,7 @@ test('service detail renders 6-section layout at 360px and 1280px without overfl
     await expect(page.locator('.service-guide-footer')).toContainText(
       'PDF pp. 99–101'
     );
+    await expect(page.locator('.service-source-note')).toHaveCount(1);
     await expect(page.locator('.service-guide-footer')).toContainText(
       'Report a correction'
     );
@@ -489,6 +490,11 @@ test('barangay detail displays Punong Barangay, term, and sources', async ({
   await expect(
     page.getByRole('heading', { name: 'Achila', exact: true })
   ).toBeVisible();
+  await expect(page.locator('.service-verification')).toContainText(
+    'Verification status: unverified'
+  );
+  await expect(page.locator('main')).not.toContainText('Reviewed by');
+  await expect(page.locator('main')).not.toContainText('Review cycle');
   const details = page.locator('.barangay-details');
   await expect(details).toContainText('0701246001');
   await expect(details).toContainText('Ruyeras, Gerald Bulabos');
@@ -560,7 +566,7 @@ test('Cebuano routes render reviewed Cebuano interface copy', async ({
   await page.goto('/ceb/services');
   await expect(
     page.getByRole('heading', {
-      name: 'Wala pa napamatud-ang giya sa serbisyo',
+      name: 'Mga lokal nga serbisyo ug adlaw-adlaw nga transaksyon',
     })
   ).toBeVisible();
 });

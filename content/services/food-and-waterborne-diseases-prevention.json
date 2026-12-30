@@ -1,0 +1,42 @@
+{
+  "id": "food-and-waterborne-diseases-prevention",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    166,
+    167
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Implementation of Sanitation Code — Food and Waterborne Diseases Prevention and Control",
+  "summary": "Report food and waterborne health concerns to Barangay Health Workers or RHUs for immediate MESU investigation.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Food and Waterborne Diseases Prevention and Control",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Report the health concern to the Barangay Health Worker or Rural Health Units (RHUs) for immediate investigation through MESU.",
+      "fee": null,
+      "time": "As soon as possible not more than 24hrs"
+    }
+  ],
+  "processingTime": "As soon as possible not more than 24hrs",
+  "whereToGo": "Barangay Health Workers / RHUs / Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "other-reportable-diseases-hfmd-measles",
+    "water-hygiene-sanitation-refilling-station-zod"
+  ]
+}

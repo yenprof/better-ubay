@@ -1,0 +1,46 @@
+{
+  "id": "water-hygiene-sanitation-refilling-station-zod",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    166
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Implementation of Sanitation Code — Water Hygiene, Water Refilling Station Regulation, and Zero Open Defecation",
+  "summary": "Request sanitary inspection and compliance instructions for water hygiene, water refilling station regulation, and Zero Open Defecation.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Implementation of Water Hygiene and Sanitation DOH Policy and Guidelines, Regulation of Water Refiling Station w/in the Municipality AOR, Zero Open Defecation.",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Request the Sanitary Inspector to inspect the establishment.",
+      "fee": null,
+      "time": "Half-day"
+    },
+    {
+      "action": "Comply with the required documents as instructed.",
+      "fee": null,
+      "time": null
+    }
+  ],
+  "processingTime": "Half-day",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "sanitary-permit-and-health-card",
+    "food-and-waterborne-diseases-prevention"
+  ]
+}

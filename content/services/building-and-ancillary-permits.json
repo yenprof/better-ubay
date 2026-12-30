@@ -1,0 +1,71 @@
+{
+  "id": "building-and-ancillary-permits",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    44,
+    45,
+    46,
+    47
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of Building Permits and Other Ancillary Permits",
+  "summary": "Apply for a Building Permit and ancillary permits before constructing or renovating a structure.",
+  "category": "building-permits",
+  "officeId": "engineering",
+  "whoCanApply": "All (individuals who want to build their structures)",
+  "requirements": [
+    {
+      "item": "Certified true copy of Original or Transfer Certificate of Title (OCT/TCT) covering the subject lot (if not the registered owner, add a duly notarized Contract of Lease, Deed of Absolute Sale, Deed of Donation, Assignment of Rights, or any valid proof of land ownership or possession; in lieu of OCT/TCT, a Lot Location Plan generated thru the LRA Parcel Verification Service)",
+      "whereToGet": "Office of the Local Building Official"
+    },
+    {
+      "item": "Four (4) sets of survey plans, design plans, specifications, and other documents prepared, signed, and sealed over the printed names of duly licensed registered professionals (Geodetic Engineer, Architect, Civil Engineer, Professional Electrical Engineer, Professional Mechanical Engineer, Sanitary Engineer, Master Planner for plumbing, Electronics Engineer)",
+      "whereToGet": "Office of the Local Building Official"
+    },
+    {
+      "item": "One (1) copy of valid licenses of all involved professionals (Professional Tax Receipt and PRC ID); valid ID of applicant and lot owner (if not the same); one (1) copy of each technical document (Cost Estimate for labor and materials, Project Specifications, Structural Design and analysis for 2 storeys and above, Geotechnical/Soil-Boring Test for 3 storeys and above, Seismic Analysis, Certificate of Structural Stability for additional floors/storeys, picture of old building for renovation, Community Tax Receipt, and SPA if the processor is not the owner)",
+      "whereToGet": "Office of the Local Building Official"
+    },
+    {
+      "item": "Other clearances from related agencies: Barangay Clearance; Locational clearance; DOLE Construction Safety and Health; BFP Fire Safety Evaluation Clearance; DPWH (if along national road or beside/near waterways); Provincial Engineering Office (if along provincial road); DENR ECC/CNC; CAAP/ATO (if telecommunications site, tower, or antenna); DOH BHDT clearance (for telecommunications structure); HLURB (if townhouses or subdivision); and other regulatory authorities",
+      "whereToGet": null
+    }
+  ],
+  "fees": [
+    {
+      "label": "Building Permit Fees",
+      "amount": "Based on the National Building Code and Local Revenue Code"
+    }
+  ],
+  "feesTotal": "Based on the National Building Code and Local Revenue Code",
+  "steps": [
+    {
+      "action": "Submit complete documentary requirements together with the Application Form, then wait for completeness check, structural/plumbing and electrical plan checks, fee assessment, and Order of Payment.",
+      "fee": "Based on the National Building Code and Local Revenue Code",
+      "time": "2 days (includes 15 minutes receiving and checking completeness)"
+    },
+    {
+      "action": "Pay the fees at the Municipal Treasurer's Office (MTO) and receive the Official Receipt.",
+      "fee": "See Order of Payment",
+      "time": "20 mins"
+    },
+    {
+      "action": "Wait for the Official Receipt to be recorded and the Building Permit to be processed and approved, then receive the approved Building Permit.",
+      "fee": "None",
+      "time": "1 day + 15 min (includes 20 minutes receiving/recording receipt)"
+    }
+  ],
+  "processingTime": "3 DAYS",
+  "whereToGo": null,
+  "relatedServiceIds": [
+    "certificate-of-occupancy"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 44–47, printed pp. 42–45): includes \"in case o Architectural documents\", \"g. Master Planner, in case of plumbing documents\" (for Master Plumber), and \"e, DPWH\"."
+}

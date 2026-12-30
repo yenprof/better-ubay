@@ -1,0 +1,43 @@
+{
+  "id": "medico-legal-post-mortem-examination",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    168,
+    169
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Medico Legal Services — Post Mortem Examination",
+  "summary": "Coordinate with the Ubay Municipal Health Office for external post-mortem examination for evidence of injury.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": null,
+  "requirements": [
+    {
+      "item": "Post Mortem Examination",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Coordination of the nearest of kin for examination of the deceased for external evidence of injury.",
+      "fee": null,
+      "time": "30mins to 1 hr"
+    }
+  ],
+  "processingTime": "30mins to 1 hr",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "medico-legal-documentation-of-injury",
+    "death-certificate-review-and-verbal-autopsy"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 168–169, printed pp. 166–167): writes \"Examination of the decease for external evidence of injury\"."
+}

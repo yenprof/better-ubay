@@ -1,0 +1,54 @@
+{
+  "id": "senior-citizens-and-pwd-cash-assistance-special-occasion",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    94,
+    95,
+    96
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Processing of Senior Citizens and Persons with Disability Cash Assistance During Special Occasion",
+  "summary": "Apply for special-occasion cash assistance for Senior Citizens and Persons with Disability (PWD) through MSWDO, Budget, Accounting, and Treasury.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": "Senior Citizens and Persons with Disability (PWD)",
+  "requirements": [
+    {
+      "item": "Senior Citizen's ID or PWD ID (1 photocopy; bring original ID for verification)",
+      "whereToGet": "Claimant"
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Submit the needed requirement to the Municipal Front Desk Personnel for verification, form encoding, and forwarding to the MSWD Office.",
+      "fee": "None",
+      "time": "10minutes"
+    },
+    {
+      "action": "Proceed to the MSWD Office and submit the noted requirement/s for logbook recording, interview, assessment for Case Summary and Certificate of Eligibility, and forwarding to the Municipal Budget Office (MBO).",
+      "fee": "None",
+      "time": "10minutes"
+    },
+    {
+      "action": "Wait while the voucher is processed in the Municipal Budget Office (15 minutes), Accounting Office (10 minutes), and Municipal Treasurer's Office (15 minutes), then receive the cash assistance from the Treasurer's Office.",
+      "fee": "None",
+      "time": "40 minutes (15minutes + 10minutes + 15minutes)"
+    }
+  ],
+  "processingTime": "1hour",
+  "whereToGo": "Municipal Front Desk, MSWDO, Municipal Budget Office, Accounting Office, and Municipal Treasurer's Office",
+  "relatedServiceIds": [
+    "senior-citizen-booklet-and-id",
+    "referral-of-pwd-and-solo-parent"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 94–96, printed pp. 92–94): text writes \"twenty(20) barangays\" and \"performance Case Summary\"."
+}

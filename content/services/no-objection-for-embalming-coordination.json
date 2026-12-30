@@ -1,0 +1,48 @@
+{
+  "id": "no-objection-for-embalming-coordination",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    163,
+    164
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Implementation of Sanitation Code — No Objection for Embalming Coordination to Funeral Parlor",
+  "summary": "Request sanitary inspection and clearance for embalming coordination with a funeral parlor.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "No objection for Embalming coordination to Funeral Parlor",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Request the Sanitary Inspector to inspect the establishment.",
+      "fee": null,
+      "time": "Half-day"
+    },
+    {
+      "action": "Comply with the required documents as instructed.",
+      "fee": null,
+      "time": null
+    }
+  ],
+  "processingTime": "Half-day",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "transfer-of-cadaver-permit",
+    "exhumation-permit",
+    "death-certificate-review-and-verbal-autopsy"
+  ]
+}

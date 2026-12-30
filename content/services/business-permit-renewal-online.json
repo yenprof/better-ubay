@@ -1,0 +1,123 @@
+{
+  "id": "business-permit-renewal-online",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    42
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Business / Mayor's Permit — Business Renewal (Online)",
+  "summary": "Renew an existing Business/Mayor's Permit online through the LGU website.",
+  "category": "business-permits",
+  "officeId": "bplo",
+  "whoCanApply": "Registered Business Establishments (Single Proprietorship, Partnership, Corporation, Cooperative, Associations)",
+  "requirements": [
+    {
+      "item": "Duly accomplished Unified Application Form (UAF)",
+      "whereToGet": "Access lgu website at www.lguubay.com"
+    },
+    {
+      "item": "If thru representative, SPA with valid IDs of the owner & representative",
+      "whereToGet": "Client's Copy",
+      "group": "Submit/Upload the following documents"
+    },
+    {
+      "item": "Audited FS/ Annual ITR/Sworn Declaration of PY Gross Sales or Receipts",
+      "whereToGet": "Client's Copy",
+      "group": "Submit/Upload the following documents"
+    },
+    {
+      "item": "Certificate of Business Registration: DTI - Sole Proprietorship; SEC - Partnership/Corp (with Art. of Partnership/Corp.); CDA - Cooperatives; DOLE & SB Accreditation - Association",
+      "whereToGet": "Client's Copy",
+      "group": "Submit/Upload the following documents"
+    },
+    {
+      "item": "Annual Building Inspection Clearance",
+      "whereToGet": "LGU website: www.lguubay.com",
+      "group": "Submit/Upload the following documents"
+    },
+    {
+      "item": "RHU/Health/Sanitary Permit - if applicable (refer to ARTA JMC #1 s. 2021 dtd. 04/13/21 ANNEX 5 - List of Sectors/Activities required to secure a Sanitary Permit in the Sanitation Code of the Phils.)",
+      "whereToGet": "LGU website: www.lguubay.com",
+      "group": "Submit/Upload the following documents"
+    },
+    {
+      "item": "ESWM/Solid Waste Permit",
+      "whereToGet": "LGU website: www.lguubay.com",
+      "group": "Submit/Upload the following documents"
+    },
+    {
+      "item": "BFP FSIC Clearance",
+      "whereToGet": "LGU website: www.lguubay.com",
+      "group": "Submit/Upload the following documents"
+    },
+    {
+      "item": "Market Supervisor Clearance (Market Area Only)",
+      "whereToGet": "LGU website: www.lguubay.com",
+      "group": "Submit/Upload the following documents"
+    },
+    {
+      "item": "NGA Clearance - if applicable (refer to ARTA JMC #1 s. 2021 dtd. 04/13/21 ANNEX 4 - List of Permits/Clearances from NGA for Selected Sectors)",
+      "whereToGet": "Client's Copy",
+      "group": "Submit/Upload the following documents"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Business Taxes",
+      "amount": "Based on PY Gross Sales or Receipts (see 2022 Revised Revenue Code of LGU-Ubay)",
+      "group": "a. Business Taxes"
+    },
+    {
+      "label": "Regulatory Fees (per line of business: Application Fee, Barangay clearance fee, Mayor's Permit Fee, Special Permit Fee if applicable, Annual Building Inspection Fee, ESWM/Garbage/Polluters Fee, Health Fees, Tax Clearance Fees, Sanitary Inspection Fee, Other Reg. Fees)",
+      "amount": "See 2022 Revised Revenue Code of LGU-Ubay (available at LGU website)",
+      "group": "b. Regulatory Fees"
+    },
+    {
+      "label": "Fire Safety Inspection Fee",
+      "amount": "15% of Reg. Fees but in no case shall be lower than P500.00",
+      "group": "b. Regulatory Fees"
+    },
+    {
+      "label": "Individual CTC/Sedula",
+      "amount": "P5 plus P1 for every P 1,000 but not to exceed P 5,000.00",
+      "group": "c. CTC/Sedula"
+    },
+    {
+      "label": "Corporation CTC/Sedula",
+      "amount": "P500 plus P2 for every P5,000 but not to exceed P10,000",
+      "group": "c. CTC/Sedula"
+    }
+  ],
+  "feesTotal": "See 2022 Revised Revenue Code for the Table of Taxes, Fees and Charges",
+  "steps": [
+    {
+      "action": "Submit all requirements online and wait for completeness review, fee and tax assessment, and Tax Order of Payment (TOP) sent via text/email.",
+      "fee": "See Fees",
+      "time": "15 minutes"
+    },
+    {
+      "action": "Pay online via GCASH or LBP Linkbys Portal, then receive the Electronic Official Receipt and electronic/scanned copies of permits and clearances.",
+      "fee": "See TOP/Statement of Account",
+      "time": null
+    },
+    {
+      "action": "Print the Business Permit (electronic version) and scanned clearances/permits (Sanitary, Annual Building Inspection, Locational, Fire Safety Inspection, Barangay, and Cedula if not submitted), and answer the feedback mechanism form.",
+      "fee": "None",
+      "time": null
+    }
+  ],
+  "processingTime": "15 mins.",
+  "whereToGo": "Online via www.lguubay.com",
+  "relatedServiceIds": [
+    "business-permit-renewal",
+    "business-permit-new-online"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 42, printed p. 40): subtitle states \"Issues New Business Permits\" under Business Renewal and lists \"LBP Linkbys Portal\"."
+}

@@ -1,0 +1,74 @@
+{
+  "id": "certificate-of-occupancy",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    47,
+    48,
+    49
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of Certificate of Occupancy",
+  "summary": "Apply for a Certificate of Occupancy after completing a structure covered by a Building Permit.",
+  "category": "building-permits",
+  "officeId": "engineering",
+  "whoCanApply": "All",
+  "requirements": [
+    {
+      "item": "Three (3) copies of duly notarized Certificate of Completion signed by the owner/applicant and signed and sealed by the duly licensed Architect or Civil Engineer in-charge of construction, together with the approved plan and specifications and one copy of the construction logbook (if undertaken by contract, signed by the contractor/Authorized Managing Officer)",
+      "whereToGet": "Office of the Local Building Official"
+    },
+    {
+      "item": "Three (3) photocopies of the valid licenses of all involved professionals (e.g. Professional Tax Receipt and PRC Card)",
+      "whereToGet": "Office of the Local Building Official"
+    },
+    {
+      "item": "Photograph of the structure with substantial completion showing front, sides and rear areas",
+      "whereToGet": "Office of the Local Building Official"
+    },
+    {
+      "item": "Four (4) sets of the As-Built Plan reflecting all changes/modifications/alterations/amendments (when there are changes in the building plans covered by the issued Building Permit, subject to NBCP, Zoning Regulations, and Fire Code compliance)",
+      "whereToGet": null
+    },
+    {
+      "item": "One (1) set of Fire Safety Compliance and Commissioning Report (FSCCR)",
+      "whereToGet": null
+    }
+  ],
+  "fees": [
+    {
+      "label": "Occupancy Permit Fees",
+      "amount": "Based on the National Building Code and Local Revenue Code"
+    }
+  ],
+  "feesTotal": "Based on the National Building Code and Local Revenue Code",
+  "steps": [
+    {
+      "action": "Submit complete documentary requirements together with the Application Form, then wait for completeness check, site inspection with the team, and fee assessment / Order of Payment.",
+      "fee": "Based on the National Building Code and Local Revenue Code",
+      "time": "2 days (including 15 minutes receiving/checking completeness)"
+    },
+    {
+      "action": "Pay the fees at the Municipal Treasurer's Office (MTO) and receive the Official Receipt.",
+      "fee": "See Order of Payment",
+      "time": "20 mins"
+    },
+    {
+      "action": "Wait for the Official Receipt to be recorded and the Certificate of Occupancy to be processed and approved, then receive the Certificate of Occupancy.",
+      "fee": "None",
+      "time": "1 day + 15 min (within that day the Official Receipt was received)"
+    }
+  ],
+  "processingTime": "3 DAYS",
+  "whereToGo": null,
+  "relatedServiceIds": [
+    "building-and-ancillary-permits"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 47–49, printed pp. 45–47): subtitle repeats \"The Building Permit is issued to individuals who want to build their structures.\""
+}

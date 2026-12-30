@@ -1,0 +1,57 @@
+{
+  "id": "mental-health-program",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    87
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Mental Health Program",
+  "summary": "Access mental health intake, medical check-ups, prescribed maintenance medicines, limited monthly cash assistance, and referrals.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Be escorted by a family member or endorsed by the Barangay for registration in the logbook.",
+      "fee": "None",
+      "time": "10 Minutes"
+    },
+    {
+      "action": "Provide complete data for the initial interview with the client and applicant for medical check-up.",
+      "fee": "None",
+      "time": "10 Minutes"
+    },
+    {
+      "action": "Undergo medical check-up and receive prescribed maintenance medicines.",
+      "fee": null,
+      "time": "22 Minutes"
+    },
+    {
+      "action": "Be listed for Monthly Medical Checkup and receive limited monthly cash assistance.",
+      "fee": null,
+      "time": "4 Minutes"
+    },
+    {
+      "action": "Agree with the service provider on recommendations or referrals to other agencies for possible assistance.",
+      "fee": null,
+      "time": "5 Minutes"
+    }
+  ],
+  "processingTime": "42 Minutes",
+  "whereToGo": "Municipal Social Welfare and Development Office (MSWDO) / Rural Health Physician",
+  "relatedServiceIds": [
+    "processing-of-referral-to-other-agencies",
+    "financial-assistance-families-in-crisis"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 87, printed p. 85): no checklist table is printed, and step times sum to 51 minutes while the printed TOTAL states \"42 Minutes\"."
+}

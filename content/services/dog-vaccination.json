@@ -1,0 +1,48 @@
+{
+  "id": "dog-vaccination",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    63,
+    64
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Dog Vaccination",
+  "summary": "Avail of free rabies vaccination for dogs through the Municipal Agriculture Office (vaccines provided by the Provincial Veterinary Office).",
+  "category": "agriculture",
+  "officeId": "agriculture",
+  "whoCanApply": "All (dog owners)",
+  "requirements": [
+    {
+      "item": "Dog Card",
+      "whereToGet": null
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Inquire/request for vaccination (dog must be at least 3 months old for rabies vaccination) for client needs assessment.",
+      "fee": "None",
+      "time": "5 minutes"
+    },
+    {
+      "action": "Wait for schedule and conduct of vaccination.",
+      "fee": "None",
+      "time": "10 minutes"
+    }
+  ],
+  "processingTime": "15minutes",
+  "whereToGo": "Municipal Agriculture Office (MAO)",
+  "relatedServiceIds": [
+    "animal-treatment",
+    "quarantine-related-documents-certificates"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 63–64, printed pp. 61–62): step 1 writes \"Dog must at least 3 months old for rabbies vaccination\"."
+}

@@ -1,0 +1,46 @@
+{
+  "id": "exhumation-permit",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    165
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Implementation of Sanitation Code — Exhumation Permit",
+  "summary": "Request sanitary inspection and compliance instructions for an Exhumation Permit.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Exhumation Permit",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Request the Sanitary Inspector to inspect the establishment.",
+      "fee": null,
+      "time": "Half-day"
+    },
+    {
+      "action": "Comply with the required documents as instructed.",
+      "fee": null,
+      "time": null
+    }
+  ],
+  "processingTime": "Half-day",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "transfer-of-cadaver-permit",
+    "no-objection-for-embalming-coordination"
+  ]
+}

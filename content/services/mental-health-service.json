@@ -1,0 +1,41 @@
+{
+  "id": "mental-health-service",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    150
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Outpatient Care Services — Mental Health Service",
+  "summary": "Access the Free Mental Health Clinic, counseling, mental health management, and house-to-house visits for home-restrained patients.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Mental Health Service",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Accompanying guardian/relatives ensure safety of the client en route to consultation venue (may transfer in different brgys.) for Free Mental Health Clinic, counselling and mental health management, or house-to-house visit as necessary for home-restrained patients.",
+      "fee": "None",
+      "time": "Scheduled visits"
+    }
+  ],
+  "processingTime": "Scheduled visits",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "outpatient-consultation",
+    "mental-health-program"
+  ]
+}

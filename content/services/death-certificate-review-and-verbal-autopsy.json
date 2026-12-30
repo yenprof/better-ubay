@@ -1,0 +1,42 @@
+{
+  "id": "death-certificate-review-and-verbal-autopsy",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    167,
+    168
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Implementation of Sanitation Code — Death Certificate Review and Verbal Autopsy",
+  "summary": "Have a death certificate reviewed by RHU doctors (for hospital deaths) or undergo verbal autopsy (for home deaths) prior to civil registry filing.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Death Certificate Review and Verbal Autopsy",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Go to the Local Civil Registry Office for the Death Certificate document for review (hospital deaths) or verbal autopsy (home deaths).",
+      "fee": null,
+      "time": "20mins to 30mins"
+    }
+  ],
+  "processingTime": "20mins to 30mins",
+  "whereToGo": "Local Civil Registry Office / Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "death-registration-timely",
+    "delayed-death-registration"
+  ]
+}

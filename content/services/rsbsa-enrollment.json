@@ -1,0 +1,56 @@
+{
+  "id": "rsbsa-enrollment",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    59,
+    60
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Enrollment to the Registry System for Basic Sectors in Agriculture (RSBSA)",
+  "summary": "Enroll in the RSBSA to qualify for and avail of Department of Agriculture programs and projects through the Municipal Agriculture Office.",
+  "category": "agriculture",
+  "officeId": "agriculture",
+  "whoCanApply": "All (any farmer/fisherfolk)",
+  "requirements": [
+    {
+      "item": "RSBSA Enrollment Form",
+      "whereToGet": "MAO"
+    },
+    {
+      "item": "Complete attachments: Any land ownership document (Title / tax declaration / Deed of Sale); Photocopy valid ID, 2x2 picture, Barangay certification, IA Billing Statement (irrigated rice areas)",
+      "whereToGet": null
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Inquire and request for RSBSA registration, and get the RSBSA enrollment form and necessary documents.",
+      "fee": "None",
+      "time": "5 minutes"
+    },
+    {
+      "action": "Fill out the RSBSA enrollment form, attach complete documentary requirements, and print the signatures of the enrollee and Barangay Chairman.",
+      "fee": null,
+      "time": "30minutes"
+    },
+    {
+      "action": "Submit the completely filled-out form with attachments for review, encoding in the RSBSA masterlist, reference number issuance, and signing by the Municipal Agriculturist and MAFC Chairman.",
+      "fee": "None",
+      "time": "15 minutes"
+    }
+  ],
+  "processingTime": "50minutes",
+  "whereToGo": "Municipal Agriculture Office (MAO)",
+  "relatedServiceIds": [
+    "da-rfo7-philrice-rcef-seeds-fertilizer-distribution",
+    "pcic-crops-livestock-insurance"
+  ]
+}

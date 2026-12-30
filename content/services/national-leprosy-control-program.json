@@ -1,0 +1,73 @@
+{
+  "id": "national-leprosy-control-program",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    159,
+    160
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Infectious Medicine Services — National Leprosy Control Program",
+  "summary": "Undergo case finding, counseling, treatment initiation, and monthly follow-up under the National Leprosy Control Program.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "National Tuberculosis Program",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "National Leprosy Control Program",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Pandemic Response COVID-19",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Sexually Transmitted Infection, HIV/AIDS",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Other reportable disease entity such as HFMD, Measles",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit yourself for examination if symptomatic (or submit positive result from another institution to the MHC) for case finding.",
+      "fee": "None",
+      "time": "5-10 mins."
+    },
+    {
+      "action": "Go to the Main Health Center for counseling and initiation of treatment.",
+      "fee": null,
+      "time": "30 mins."
+    },
+    {
+      "action": "Provide data for FP forms and vital signs.",
+      "fee": null,
+      "time": "15 mins."
+    },
+    {
+      "action": "Go to the MHC monthly for follow-up treatment.",
+      "fee": null,
+      "time": "1 year"
+    }
+  ],
+  "processingTime": "1 year follow-up (50–55 mins. initial intake and treatment initiation)",
+  "whereToGo": "Ubay Municipal Health Office (Main Health Center)",
+  "relatedServiceIds": [
+    "national-tuberculosis-program",
+    "outpatient-consultation"
+  ]
+}

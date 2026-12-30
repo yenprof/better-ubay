@@ -1,0 +1,48 @@
+{
+  "id": "da-rfo7-philrice-rcef-seeds-fertilizer-distribution",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    60,
+    61
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Distribution of Seeds, Planting Materials, and Fertilizer under DA-RFO7 and PhilRice-RCEF Programs",
+  "summary": "Request free seeds, planting materials, fertilizer, or RCEF inbred rice seeds as an RSBSA-registered farmer.",
+  "category": "agriculture",
+  "officeId": "agriculture",
+  "whoCanApply": "All (RSBSA-listed/enrolled farmers)",
+  "requirements": [
+    {
+      "item": "RSBSA Stub",
+      "whereToGet": "MAO"
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Inquire and/or request the availability of seeds, planting material, or fertilizer needed for evaluation and assessment of needs.",
+      "fee": "None",
+      "time": "5 minutes"
+    },
+    {
+      "action": "Sign necessary documents (e.g. masterlist form) and wait for processing, approval, and release.",
+      "fee": "None",
+      "time": "15 minutes"
+    }
+  ],
+  "processingTime": "20minutes",
+  "whereToGo": "Municipal Agriculture Office (MAO)",
+  "relatedServiceIds": [
+    "rsbsa-enrollment",
+    "pcic-crops-livestock-insurance"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 60–61, printed pp. 58–59): text writes \"Department of Agriculture Regional Field Offie 7\"."
+}

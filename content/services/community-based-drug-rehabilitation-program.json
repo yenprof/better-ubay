@@ -1,0 +1,41 @@
+{
+  "id": "community-based-drug-rehabilitation-program",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    169
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Implementation of Community Based Drug Rehabilitation Program",
+  "summary": "Participate in Community Based Drug Rehabilitation Program sessions and drug testing activities at the Rural Health Units.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": null,
+  "requirements": [
+    {
+      "item": "Implementation of Community Based Drug Rehabilitation Program",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Cooperate in sessions and drug testing activities.",
+      "fee": null,
+      "time": "Whole Year – to address relapse"
+    }
+  ],
+  "processingTime": "Whole Year – to address relapse",
+  "whereToGo": "Ubay Municipal Health Office (RHUs)",
+  "relatedServiceIds": [
+    "mental-health-service",
+    "health-information-campaigns"
+  ]
+}

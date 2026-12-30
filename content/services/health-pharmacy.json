@@ -1,0 +1,43 @@
+{
+  "id": "health-pharmacy",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    151,
+    152
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Outpatient Care Services — Pharmacy",
+  "summary": "Receive prescribed medicines with counseling at the Ubay Municipal Health Office Pharmacy, or an Out of Stock slip for AICS availability.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "Dental Clinic",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Present doctor's order/prescription as an individual client; receive available medicines with counseling and reminders (sign logbook), or an \"Out of Stock\" slip attached to the prescription for AICS availability if no stock is available.",
+      "fee": "None",
+      "time": "6 mins. (1min. + 3mins. + 2mins.)"
+    }
+  ],
+  "processingTime": "6 mins.",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "outpatient-consultation",
+    "financial-assistance-families-in-crisis"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 151–152, printed pp. 149–150): checklist row repeats \"Dental Clinic\" under Pharmacy, and \"3mins.\" appears twice across the page break."
+}

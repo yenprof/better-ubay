@@ -5,7 +5,7 @@ import { loadPublishedOfficials } from '../../data/browser/officials';
 import { loadSources } from '../../data/browser/sources';
 import { findPunongBarangay } from '../../data/officials';
 import type { Source } from '../../domain/schemas';
-import { dateLocale, formatMessage } from '../../i18n/locale';
+import { dateLocale } from '../../i18n/locale';
 import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
@@ -146,14 +146,6 @@ export default function BarangayDetailRoute() {
             <dl>
               <dt>{page.lastReviewed}</dt>
               <dd>{reviewDate ?? notYetVerified}</dd>
-              <dt>{page.reviewedBy}</dt>
-              <dd>{barangay.reviewedBy ?? notYetVerified}</dd>
-              <dt>{page.reviewCycle}</dt>
-              <dd>
-                {formatMessage(messages.common.days, {
-                  count: barangay.reviewEveryDays,
-                })}
-              </dd>
             </dl>
             <Link className="text-link" to={to('/corrections')}>
               {page.suggestCorrection}

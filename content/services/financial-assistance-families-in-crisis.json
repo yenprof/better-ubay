@@ -1,0 +1,70 @@
+{
+  "id": "financial-assistance-families-in-crisis",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    78,
+    79
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Processing of Financial Assistance to Families in Crisis Situation",
+  "summary": "Apply for financial assistance for individuals or families in crisis situations (medical, hospital, prescription/laboratory, or burial).",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": "All LGU-Ubay residents",
+  "requirements": [
+    {
+      "item": "Medical certificate or medical abstract with date of issuance, complete name, signature and license number of the attending physician (1 photocopy, bring one original for verification)",
+      "whereToGet": "Hospital or Medical Clinic"
+    },
+    {
+      "item": "Hospital bill or Statement of Account (outstanding balance) with complete name and signature of the billing clerk (1 photocopy, bring original for verification)",
+      "whereToGet": "Hospital or Medical Clinic"
+    },
+    {
+      "item": "Prescription or laboratory request (cost/price specified) with date of issuance, complete name, signature and license number of the attending physician (1 photocopy, bring original for verification)",
+      "whereToGet": "Hospital or Medical Clinic"
+    },
+    {
+      "item": "Death Certificate / Funeral Contract of Service duly signed (1 photocopy, bring original for verification)",
+      "whereToGet": "Municipal Health Office / Funeral Parlor servicing the deceased / Municipal Civil Registrar"
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Personal appearance or authorized person; register in the logbook and wait for logbook verification of any assistance previously availed.",
+      "fee": "None",
+      "time": "1 minute"
+    },
+    {
+      "action": "Submit requirements for review according to the needed type of assistance.",
+      "fee": "None",
+      "time": "1 Minute"
+    },
+    {
+      "action": "Sign documents while MSWD prepares the Obligation Request (OR), Disbursement Voucher (DV), and Social Case Summary Report.",
+      "fee": "None",
+      "time": "5 Minutes"
+    },
+    {
+      "action": "Referred to the Budget Office, Accounting Office, and Treasurer's Office for signing of OBR/DV and processing.",
+      "fee": "None",
+      "time": "20 Minutes"
+    }
+  ],
+  "processingTime": "17 minutes",
+  "whereToGo": "MSWDO, Budget Office, Accounting Office, and Municipal Treasurer's Office",
+  "relatedServiceIds": [
+    "educational-assistance",
+    "special-social-services-women-marital-conflict"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 78–79, printed pp. 76–77): header table lists \"OFFICEOFTHEMUNICIPALMAYOR\" under the MSWDO section, and step times sum to 27 minutes while the printed TOTAL states \"17 minutes\"."
+}

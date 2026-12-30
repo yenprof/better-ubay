@@ -1,0 +1,58 @@
+{
+  "id": "sexually-transmitted-infection-hiv-aids",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    161,
+    162
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Infectious Medicine Services — Sexually Transmitted Infection, HIV/AIDS",
+  "summary": "Receive confidential STI and HIV/AIDS interview, management, and contact tracing through the Ubay Municipal Health Office.",
+  "category": "health",
+  "officeId": "health",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
+  "requirements": [
+    {
+      "item": "National Tuberculosis Program",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "National Leprosy Control Program",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Pandemic Response COVID-19",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Sexually Transmitted Infection, HIV/AIDS",
+      "whereToGet": "Ubay Municipal Health Office"
+    },
+    {
+      "item": "Other reportable disease entity such as HFMD, Measles",
+      "whereToGet": "Ubay Municipal Health Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Cooperate during the interview for provision of management and contact tracing.",
+      "fee": null,
+      "time": "20-30mins"
+    }
+  ],
+  "processingTime": "20-30mins",
+  "whereToGo": "Ubay Municipal Health Office",
+  "relatedServiceIds": [
+    "health-laboratory-services",
+    "health-information-campaigns"
+  ]
+}

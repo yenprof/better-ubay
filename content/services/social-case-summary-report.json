@@ -1,0 +1,47 @@
+{
+  "id": "social-case-summary-report",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    88
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Social Case Summary Report",
+  "summary": "Request a Social Case Summary Report and endorsement to concerned agencies from MSWDO.",
+  "category": "social-welfare",
+  "officeId": "mswdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Come to the MSWDO office for registration in the logbook.",
+      "fee": "None",
+      "time": "1 minute"
+    },
+    {
+      "action": "Give details about your concerns for an interview, General Intake Sheet completion, and issuance of the Social Case Summary Report.",
+      "fee": "None",
+      "time": "25 Minutes"
+    },
+    {
+      "action": "Agree with the service providers for endorsement to the concerned agencies.",
+      "fee": "None",
+      "time": "1 Minute"
+    }
+  ],
+  "processingTime": "27 Minutes",
+  "whereToGo": "Municipal Social Welfare and Development Office (MSWDO)",
+  "relatedServiceIds": [
+    "processing-of-referral-to-other-agencies",
+    "financial-assistance-families-in-crisis"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 88, printed p. 86): no checklist table is printed."
+}

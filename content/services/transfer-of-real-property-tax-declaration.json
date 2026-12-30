@@ -1,0 +1,112 @@
+{
+  "id": "transfer-of-real-property-tax-declaration",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    72,
+    73,
+    74,
+    75,
+    76
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of Tax Declaration for the Transfer of Real Property Ownership (Land, Building, and Machinery)",
+  "summary": "Request a new Tax Declaration for land, buildings, or machinery involving transfer of ownership.",
+  "category": "tax-and-assessment",
+  "officeId": "assessor",
+  "whoCanApply": "All",
+  "requirements": [
+    {
+      "item": "Current tax receipt / Tax Clearance",
+      "whereToGet": "Municipal Assessor's Office"
+    },
+    {
+      "item": "ID of the Property Declarant and or SPA, if Representative or any valid evidentiary documents",
+      "whereToGet": "Municipal Assessor's Office"
+    },
+    {
+      "item": "Billing Statement",
+      "whereToGet": "Municipal Treasurer's Office"
+    },
+    {
+      "item": "Official Receipt/s",
+      "whereToGet": "Municipal Assessor's Office"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Payment (Step 2)",
+      "amount": "P 100"
+    },
+    {
+      "label": "Payment (Step 5)",
+      "amount": "P 100"
+    },
+    {
+      "label": "Payment (Step 8 / printed 4.)",
+      "amount": "P 100"
+    }
+  ],
+  "feesTotal": "100",
+  "steps": [
+    {
+      "action": "Submit the Request Form together with other evidentiary documents (e.g. SPA, IDs, Deed of Conveyance, etc.), provide the Lot No. or Tax Declaration Number, and wait for printing, authentication, and billing statement issuance.",
+      "fee": "None",
+      "time": "15 Minutes"
+    },
+    {
+      "action": "Proceed to the Municipal Treasurer's Office (MTO) for payment and receive the Official Receipt/s.",
+      "fee": "P 100",
+      "time": "15minutes"
+    },
+    {
+      "action": "Present the Official Receipt/s to release the Certified Copy.",
+      "fee": "None",
+      "time": "15minutes"
+    },
+    {
+      "action": "Submit the Request Form together with other evidentiary documents, provide property documents and information, and wait for printing, authentication, and billing statement issuance.",
+      "fee": "None",
+      "time": "15 min"
+    },
+    {
+      "action": "Proceed to the Municipal Treasurer's Office (MTO) for payment and receive the Official Receipt/s.",
+      "fee": "P 100",
+      "time": "15 min"
+    },
+    {
+      "action": "Present the Official Receipt/s to release the Certificate/s.",
+      "fee": "None",
+      "time": "15min"
+    },
+    {
+      "action": "Submit the Request Form together with other evidentiary documents, provide the Lot No. or Tax Declaration Number, and wait for drawing/sketching, printing, authentication, and billing statement issuance.",
+      "fee": "None",
+      "time": "30 Minutes"
+    },
+    {
+      "action": "Proceed to the Municipal Treasurer's Office (MTO) for payment and receive the Official Receipt/s.",
+      "fee": "P 100",
+      "time": "30min."
+    },
+    {
+      "action": "Present the Official Receipt/s to release the Vicinity Map / Sketch Map.",
+      "fee": "None",
+      "time": "30minutes"
+    }
+  ],
+  "processingTime": "180minutes",
+  "whereToGo": "Municipal Assessor's Office and Municipal Treasurer's Office (MTO)",
+  "relatedServiceIds": [
+    "certified-true-copy-of-tax-declaration",
+    "certification-of-land-holdings-and-improvements",
+    "sketch-plan-and-vicinity-plan"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 72–76, printed pp. 70–74): checklist and steps repeat/merge items from services 1, 2, and 4 (numbered 1, 2, 3, 4, 5, 6, 7, 4, 9), three steps list P 100 each while the printed TOTAL states \"100\", and Step 7 places agency text in the Processing Time column."
+}

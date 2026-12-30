@@ -1,0 +1,43 @@
+{
+  "id": "animal-treatment",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    64,
+    65
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Animal Treatment",
+  "summary": "Request assistance from the Municipal Agriculture Office to assess and provide appropriate treatment for sick farm animals.",
+  "category": "agriculture",
+  "officeId": "agriculture",
+  "whoCanApply": "All (animal raisers)",
+  "requirements": [],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Inquire/request for animal treatment for client needs assessment through interview.",
+      "fee": "None",
+      "time": "5 minutes"
+    },
+    {
+      "action": "Wait for schedule and conduct of animal treatment.",
+      "fee": "None",
+      "time": "15 minutes"
+    }
+  ],
+  "processingTime": "20minutes",
+  "whereToGo": "Municipal Agriculture Office (MAO)",
+  "relatedServiceIds": [
+    "dog-vaccination",
+    "quarantine-related-documents-certificates"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 64–65, printed pp. 62–63): checklist table has no listed items."
+}
