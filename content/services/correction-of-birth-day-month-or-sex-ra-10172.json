@@ -1,0 +1,127 @@
+{
+  "id": "correction-of-birth-day-month-or-sex-ra-10172",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    120,
+    121,
+    122
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Correction of birth day, month or sex (RA 10172)",
+  "summary": "File a petition under RA 10172 to correct the day or month of birth, or the entry of sex, on a Certificate of Live Birth.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "For Correction in the Date/Month of Birth: Parents/document owners/ Attorneys-in-Fact who have discrepancies in the Certificate of Birth. For Correction in the Entry of Sex: Personal appearance of document owner",
+  "requirements": [
+    {
+      "item": "Certified True Copy / Local Copy of the certificate sought to be corrected/changed (3 original)",
+      "whereToGet": "Municipal Civil Registrar's Office"
+    },
+    {
+      "item": "Latest PSA Copy of the certificate sought to be corrected/changed",
+      "whereToGet": "PSA"
+    },
+    {
+      "item": "Certification of Employment with no pending case (if employed)",
+      "whereToGet": "Employer of Client",
+      "group": "Mandatory requirements"
+    },
+    {
+      "item": "Affidavit of Non-Employment (If not employed)",
+      "whereToGet": "Public Attorney's Office, Law Offices, Hall of Justice",
+      "group": "Mandatory requirements"
+    },
+    {
+      "item": "NBI Clearance (latest) purpose: Petition to correct Date of Birth/Sex",
+      "whereToGet": "NBI",
+      "group": "Mandatory requirements"
+    },
+    {
+      "item": "Police Clearance (latest with 6 months validity) purpose:",
+      "whereToGet": "Police District Office",
+      "group": "Mandatory requirements"
+    },
+    {
+      "item": "Baptismal Certificate",
+      "whereToGet": "Place of baptismal",
+      "group": "Mandatory requirements"
+    },
+    {
+      "item": "Elementary School Record",
+      "whereToGet": "School of Client",
+      "group": "Mandatory requirements"
+    },
+    {
+      "item": "(2) Government-issued / Valid Identification Card or CEDULA",
+      "whereToGet": "Company; BIR, SSS, GSIS, PAG-IBIG, LTO, PRC, DFA, Company ID, Post Office",
+      "group": "Mandatory requirements"
+    },
+    {
+      "item": "Medical Record",
+      "whereToGet": "Hospital or Clinic",
+      "group": "Mandatory requirements"
+    },
+    {
+      "item": "Affidavit of non-submission of medical records (if no medical record)",
+      "whereToGet": "Public Attorney's Office, Law Offices, Hall of Justice",
+      "group": "Mandatory requirements"
+    },
+    {
+      "item": "Medical Certification (for a petition to correct entry of sex) issued by an accredited government physician that the petitioner did not undergone sex change or sex transplant with the following required information: Full name of government physician with valid medical/PRC license; Name of hospital, designation, and contact number",
+      "whereToGet": "Government Hospitals or Rural Health Unit",
+      "group": "Mandatory requirements"
+    },
+    {
+      "item": "Affidavit of Publication & Clippings",
+      "whereToGet": "Publication Office (Newspaper)",
+      "group": "Mandatory requirements"
+    },
+    {
+      "item": "Other relevant documents the Civil Registrar may require for the approval of the Petition",
+      "whereToGet": "Depends on the documents required"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Filing fee",
+      "amount": "PHP 3,000.00"
+    }
+  ],
+  "feesTotal": "Php 3,000.00",
+  "steps": [
+    {
+      "action": "Present the document sought for correction (Birth/Mar./Death) and get the list of applicable requirements.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Submit the requirements during the interview and get the order of payment.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Pay the filing fee at the Treasury and get the Official Receipt. Wait for petition processing and numbering.",
+      "fee": "Filing fee - PHP 3,000.00",
+      "time": "5 mins."
+    },
+    {
+      "action": "Receive the claim slip and wait 10 days for mandatory posting plus 5 days for the MCR's Decision.",
+      "fee": "None",
+      "time": "10 Days mandatory posting period and 5 days MCR's Decision"
+    },
+    {
+      "action": "Return to the MCR's Office after 15 days to mail the approved petition to OCRG (PSA Legal Department) via LBC or Post Office, then follow up after 2-3 months.",
+      "fee": "None",
+      "time": "10 mins."
+    }
+  ],
+  "processingTime": "15 days & 35 mins.",
+  "whereToGo": null
+}

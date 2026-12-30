@@ -90,6 +90,7 @@ export const serviceSchema = publishedRecordSchema.extend({
   processingTime: z.string().nullable(),
   whereToGo: z.string().min(1).nullable().optional(),
   relatedServiceIds: z.array(z.string().min(1)).optional(),
+  sourceNote: z.string().min(1).nullable().optional(),
 });
 
 export const officeSchema = publishedRecordSchema.extend({

@@ -331,6 +331,7 @@ export const cebMessages: Messages = {
     place: 'Opisina',
     relatedServices: 'May kalabotan nga mga serbisyo',
     sources: 'Mga tinubdan',
+    sourceNoteLabel: 'Nota sa tinubdan',
     pdfPageSingular: 'PDF p. {pages}',
     pdfPagePlural: 'PDF pp. {pages}',
     review: 'Pagsusi',

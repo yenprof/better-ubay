@@ -1,0 +1,99 @@
+{
+  "id": "acknowledgment-of-paternity-ra-9255",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    123,
+    124
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Acknowledgment of paternity (RA 9255)",
+  "summary": "Allow a non-marital child born from March 19, 2004 onwards to use the father's surname under RA 9255.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Parents of Ubay-born non-marital children",
+  "requirements": [
+    {
+      "item": "Certified True Copy of Child's Certificate of Live Birth, back-to-back, if with Admission of Paternity",
+      "whereToGet": "Municipal Civil Registrar's Office"
+    },
+    {
+      "item": "Government-issued / Valid Identification Card",
+      "whereToGet": "BIR, SSS, GSIS, Pag-ibig, PRC, DFA, Post Office, Company Id"
+    },
+    {
+      "item": "Affidavit of Admission Paternity",
+      "whereToGet": "Public Attorney's Office, Law Offices, Hall of Justice",
+      "group": "If not Acknowledged by the father at the back of the COLB (Personal appearance of both parents is required)"
+    },
+    {
+      "item": "If child is 0-6 yrs. old: Affidavit to Use the Surname of the Father (AUSF) shall be executed by the mother",
+      "whereToGet": "Public Attorney's Office, Law Offices, Hall of Justice",
+      "group": "If not Acknowledged by the father at the back of the COLB (Personal appearance of both parents is required)"
+    },
+    {
+      "item": "If child is 7–17 yrs. old: Affidavit to Use the Surname of the Father (AUSF) shall be executed by the child with mother's attestation",
+      "whereToGet": "Public Attorney's Office, Law Offices, Hall of Justice",
+      "group": "If not Acknowledged by the father at the back of the COLB (Personal appearance of both parents is required)"
+    },
+    {
+      "item": "If child is above 18 yrs. old: Affidavit to Use the Surname of the Father (AUSF) shall be executed by the child without mother's attestation",
+      "whereToGet": "Public Attorney's Office, Law Offices, Hall of Justice",
+      "group": "If not Acknowledged by the father at the back of the COLB (Personal appearance of both parents is required)"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Certified True Copy / Photocopy (4 copies)",
+      "amount": "Php 100.00/copy"
+    },
+    {
+      "label": "Legal Instrument Cert",
+      "amount": "Php 100.00/copy"
+    },
+    {
+      "label": "Elec. End.",
+      "amount": "200.00"
+    },
+    {
+      "label": "Per annotation Fee",
+      "amount": "200.00"
+    },
+    {
+      "label": "Reg. of Legal Ins.",
+      "amount": "300.00"
+    }
+  ],
+  "feesTotal": "W/ Admission of Paternity – 1,200.00; W/out Admission or Paternity – 1,500.00",
+  "steps": [
+    {
+      "action": "Submit the required documents for registration and get the order of payment.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Pay the fees at the Treasury and get the Official Receipt.",
+      "fee": "See Fees",
+      "time": null
+    },
+    {
+      "action": "Return to the MCR Office, present the Official Receipt, and wait for registry numbering and preparation of the certified copy, certificate of registration, and endorsement letter.",
+      "fee": "None",
+      "time": "10 mins. + 30 mins."
+    },
+    {
+      "action": "Receive the certified copy.",
+      "fee": "None",
+      "time": "2 mins."
+    }
+  ],
+  "processingTime": "52 minutes",
+  "whereToGo": null,
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 123–124): \"W/out Admission or Paternity – 1,500.00\" (including the \"or\" wording and the +300.00 difference from the itemized 1,200.00)."
+}

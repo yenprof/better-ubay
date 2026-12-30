@@ -312,6 +312,7 @@ export const enMessages = {
     place: 'Office',
     relatedServices: 'Related services',
     sources: 'Sources',
+    sourceNoteLabel: 'Source note',
     pdfPageSingular: 'PDF p. {pages}',
     pdfPagePlural: 'PDF pp. {pages}',
     review: 'Review',

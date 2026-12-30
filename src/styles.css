@@ -2274,6 +2274,18 @@ main {
   line-height: 1.4;
 }
 
+.service-source-note {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--navy);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .service-footer-block .text-link {
   display: inline-block;
   margin-top: 12px;

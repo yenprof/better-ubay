@@ -108,6 +108,7 @@ describe('civic schemas', () => {
         processingTime: '5 minutes',
         whereToGo: 'Ground Floor, Fake Hall',
         relatedServiceIds: ['fake-other-service'],
+        sourceNote: 'Exact wording from fake source PDF.',
       }).success
     ).toBe(true);
   });

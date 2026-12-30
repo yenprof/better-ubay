@@ -124,7 +124,7 @@ test('services route lists draft services with search, category filters, and unv
   await expect(
     page.getByRole('heading', { name: 'No verified service guides yet' })
   ).toHaveCount(0);
-  await expect(page.locator('.service-list-item')).toHaveCount(10);
+  await expect(page.locator('.service-list-item')).toHaveCount(16);
   await expect(page.locator('.service-list-item').first()).toContainText(
     'Office of the Municipal Civil Registrar'
   );
@@ -136,7 +136,7 @@ test('services route lists draft services with search, category filters, and unv
   await searchInput.fill('delayed');
   await expect(page.locator('.service-list-item')).toHaveCount(3);
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(page.locator('.service-list-item')).toHaveCount(10);
+  await expect(page.locator('.service-list-item')).toHaveCount(16);
 });
 
 test('service detail renders 6-section layout at 360px and 1280px without overflow', async ({

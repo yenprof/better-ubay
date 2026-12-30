@@ -1,0 +1,93 @@
+{
+  "id": "electronic-endorsement-to-psa",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    130,
+    131,
+    132
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Electronic endorsement to PSA",
+  "summary": "Request piecemeal electronic endorsement of a civil registry document to PSA-OCRG when PSA has no record on file.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born, married and died in Ubay)",
+  "requirements": [
+    {
+      "item": "Negative Certification from PSA",
+      "whereToGet": "PSA"
+    },
+    {
+      "item": "Government-issued/Valid Identification Card of the Parents, Couple and Nearest Kin",
+      "whereToGet": "BIR, SSS, GSIS, Pag-ibig, PRC, DFA, Post Office, Company Id"
+    },
+    {
+      "item": "Authorization Letter or Special Power (one original)",
+      "whereToGet": "Client / Document Owner",
+      "group": "For the representative of the document owner"
+    },
+    {
+      "item": "Photocopy of Government Issued ID with a signature of the document Owner",
+      "whereToGet": null,
+      "group": "For the representative of the document owner"
+    },
+    {
+      "item": "Photocopy of the Government Issued ID of the representative",
+      "whereToGet": null,
+      "group": "For the representative of the document owner"
+    },
+    {
+      "item": "In case of Death Certification an \"Affidavit of Kinship\" if the spouse, children, parent's is already dead",
+      "whereToGet": null,
+      "group": "For the representative of the document owner"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Certified True Copy / Photocopy (2 copies)",
+      "amount": "Php 100.00/copy"
+    },
+    {
+      "label": "Elec. End.",
+      "amount": "200.00"
+    }
+  ],
+  "feesTotal": "Php 400.00",
+  "steps": [
+    {
+      "action": "Submit the requirements for record verification and get the order of payment.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Pay the fees at the Treasury and get the Official Receipt.",
+      "fee": "See Fees",
+      "time": null
+    },
+    {
+      "action": "Return to the MCR Office, present the Official Receipt, and wait for preparation, printing, and signing of the document.",
+      "fee": "None",
+      "time": "15 mins. + 5 mins."
+    },
+    {
+      "action": "Mail the segregated documents to PSA via LBC.",
+      "fee": "None",
+      "time": "5 mins."
+    },
+    {
+      "action": "Present the copy of the LBC official receipt, receive the endorsed document, and request your PSA copy after 3 or 4 months.",
+      "fee": "None",
+      "time": "5 mins."
+    }
+  ],
+  "processingTime": "40mins.",
+  "whereToGo": null,
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 131): \"Special Power\" wording."
+}

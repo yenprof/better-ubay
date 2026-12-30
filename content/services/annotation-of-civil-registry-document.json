@@ -1,0 +1,100 @@
+{
+  "id": "annotation-of-civil-registry-document",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    129,
+    130
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Annotation of civil registry document",
+  "summary": "Annotate a birth, marriage, or death certificate in Ubay based on a court decree or administrative decision.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born, married and died in Ubay)",
+  "requirements": [
+    {
+      "item": "Negative Certification from PSA",
+      "whereToGet": "PSA"
+    },
+    {
+      "item": "Government-issued/Valid Identification Card of the Parents, Couple and Nearest Kin",
+      "whereToGet": "BIR, SSS, GSIS, Pag-ibig, PRC, DFA, Post Office, Company Id"
+    },
+    {
+      "item": "Authorization Letter or Special Power (one original)",
+      "whereToGet": "Client / Document Owner",
+      "group": "For the representative of the document owner"
+    },
+    {
+      "item": "Photocopy of Government Issued ID with a signature of the document Owner",
+      "whereToGet": null,
+      "group": "For the representative of the document owner"
+    },
+    {
+      "item": "Photocopy of the Government Issued ID of the representative",
+      "whereToGet": null,
+      "group": "For the representative of the document owner"
+    },
+    {
+      "item": "In case of Death Certification an \"Affidavit of Kinship\" if the spouse, children, parent's is",
+      "whereToGet": null,
+      "group": "For the representative of the document owner"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Certified True Copy / Photocopy (3 copies)",
+      "amount": "Php 100.00/copy"
+    },
+    {
+      "label": "Elec. End.",
+      "amount": "200.00"
+    },
+    {
+      "label": "Per annotation Fee",
+      "amount": "200.00"
+    },
+    {
+      "label": "Cert. of Finality",
+      "amount": "100.00"
+    }
+  ],
+  "feesTotal": "Php800.00",
+  "steps": [
+    {
+      "action": "Submit the requirements for record verification and get the order of payment.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Pay the fees at the Treasury and get the Official Receipt.",
+      "fee": "See Fees",
+      "time": null
+    },
+    {
+      "action": "Return to the MCR Office, present the Official Receipt, and wait for preparation and signing of the document.",
+      "fee": "None",
+      "time": "15 mins."
+    },
+    {
+      "action": "Mail the segregated documents to PSA via LBC.",
+      "fee": "None",
+      "time": "5 mins."
+    },
+    {
+      "action": "Present the copy of the LBC official receipt, receive the endorsed document, and request your PSA copy after 3 or 4 months.",
+      "fee": "None",
+      "time": "5 mins."
+    }
+  ],
+  "processingTime": "35 mins.",
+  "whereToGo": null,
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 129–130): \"Special Power\" wording and the truncated \"parent's is\" line."
+}

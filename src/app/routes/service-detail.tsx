@@ -392,6 +392,11 @@ export default function ServiceDetailRoute() {
             ) : (
               <p className="service-empty-value">{notYetVerified}</p>
             )}
+            {service.sourceNote && (
+              <p className="service-source-note" role="note">
+                <strong>{page.sourceNoteLabel}:</strong> {service.sourceNote}
+              </p>
+            )}
           </section>
 
           {relatedServices.length > 0 && (
@@ -438,6 +443,11 @@ export default function ServiceDetailRoute() {
               </ul>
             ) : (
               <p className="service-empty-value">{notYetVerified}</p>
+            )}
+            {service.sourceNote && (
+              <p className="service-source-note" role="note">
+                <strong>{page.sourceNoteLabel}:</strong> {service.sourceNote}
+              </p>
             )}
           </section>
 

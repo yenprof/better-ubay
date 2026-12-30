@@ -1,0 +1,115 @@
+{
+  "id": "legitimation",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    125,
+    126,
+    127
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Legitimation",
+  "summary": "Register legitimation by subsequent marriage of parents (including RA 9858) so the child may use the father's surname.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Parents/minor parents of Ubay-born illegitimate children who eventually married each other (Personal appearance of both parents is required; not applicable to parents who have legal impediments to marry)",
+  "requirements": [
+    {
+      "item": "Child's Certificate of Live Birth (PSA & Local)",
+      "whereToGet": "PSA and Municipal Civil Registrar's Office"
+    },
+    {
+      "item": "Certificate of No Previous Marriage (CENOMAR) of both parents",
+      "whereToGet": "PSA"
+    },
+    {
+      "item": "Certificate of Marriage of parents (PSA & Local Copy – Cert.)",
+      "whereToGet": "PSA and Municipal Civil Registrar's Office"
+    },
+    {
+      "item": "Government-issued/Valid Identification Card of the Parents",
+      "whereToGet": null
+    },
+    {
+      "item": "Signed Affidavit of Admission of Paternity (w/out Admission of Paternity at the back of the COLB)",
+      "whereToGet": "Public Attorney's Office; law Offices"
+    },
+    {
+      "item": "Signed Joint Affidavit of Legitimation (parents who have no legal impediment to marry)",
+      "whereToGet": "Public Attorney's Office; law Offices"
+    },
+    {
+      "item": "Joint Affidavit of Legitimation under R.A 9858 (parents who were disqualified to marry each other due to minority)",
+      "whereToGet": "Public Attorney's Office; law Offices"
+    },
+    {
+      "item": "PSA copy of Death Certificate (if any or both parents are dead)",
+      "whereToGet": "PSA",
+      "group": "Additional requirements"
+    },
+    {
+      "item": "Certified True Copy of the Decision and Certificate of Finality of Annulment/Divorce (if any or both parents are annulled or divorced from the first marriage)",
+      "whereToGet": "Court",
+      "group": "Additional requirements"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Certified True Copy / Photocopy (4 copies)",
+      "amount": "Php 100.00/copy"
+    },
+    {
+      "label": "Legal Instrument Cert",
+      "amount": "Php 100.00/copy"
+    },
+    {
+      "label": "Elec. End.",
+      "amount": "200.00"
+    },
+    {
+      "label": "Per annotation Fee",
+      "amount": "200.00"
+    },
+    {
+      "label": "Reg. of Legal Ins.",
+      "amount": "300.00"
+    }
+  ],
+  "feesTotal": "W/ Admission of Paternity – 1,200.00; W/out Admission or Paternity – 1,500.00",
+  "steps": [
+    {
+      "action": "Submit the complete requirements for registration and get the order of payment.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Pay the fees at the Treasury and get the Official Receipt.",
+      "fee": "See Fees",
+      "time": null
+    },
+    {
+      "action": "Return to the MCR Office, present the Official Receipt, and wait for preparation, annotation, endorsement, and signing of the documents.",
+      "fee": "None",
+      "time": "30 mins. + 5 mins."
+    },
+    {
+      "action": "Mail the segregated documents to PSA Quezon City via LBC.",
+      "fee": "None",
+      "time": "5 mins."
+    },
+    {
+      "action": "Present the copy of the LBC official receipt, receive the endorsed document, and request your PSA copy after 3 or 4 months.",
+      "fee": "None",
+      "time": "5 mins."
+    }
+  ],
+  "processingTime": "55 mins.",
+  "whereToGo": null,
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 125–127): \"W/out Admission or Paternity – 1,500.00\" (including the \"or\" wording and the +300.00 difference from the itemized 1,200.00)."
+}

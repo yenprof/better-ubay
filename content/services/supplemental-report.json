@@ -1,0 +1,92 @@
+{
+  "id": "supplemental-report",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    127,
+    128
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Supplemental report",
+  "summary": "File a supplemental report to supply omitted information on a registered birth, marriage, or death certificate in Ubay.",
+  "category": "civil-registry",
+  "officeId": "civil-registrar",
+  "whoCanApply": "Document owner with missing entry in the COLB (supplemental), Husband and Wife (COM), nearest kin (Death) – born, married and died in Ubay",
+  "requirements": [
+    {
+      "item": "PSA Copy of the COLB, COM, COD",
+      "whereToGet": "PSA and Municipal Civil Registrar's Office"
+    },
+    {
+      "item": "Local Copy of the COLB, COM, COLD",
+      "whereToGet": "Municipal Civil Registrar's Office"
+    },
+    {
+      "item": "Government-issued/Valid Identification Card of the Parents, Couple and Nearest Kin",
+      "whereToGet": null
+    },
+    {
+      "item": "Affidavit of Supplemental Report",
+      "whereToGet": "Public Attorney's Office; law Offices"
+    },
+    {
+      "item": "Documents that the processor may require depending on the omitted entries (example: Bapt. Cert., Voter's Cert., School Records, Birth Cert. of Parents, Marriage Cert.)",
+      "whereToGet": null
+    }
+  ],
+  "fees": [
+    {
+      "label": "Certified True Copy / Photocopy (4 copies)",
+      "amount": "Php 100.00/copy"
+    },
+    {
+      "label": "Elec. End.",
+      "amount": "200.00"
+    },
+    {
+      "label": "Per annotation Fee",
+      "amount": "200.00"
+    },
+    {
+      "label": "Supplemental Report",
+      "amount": "200.00"
+    }
+  ],
+  "feesTotal": "Php 1,000.00",
+  "steps": [
+    {
+      "action": "Submit the complete requirements for registration and get the order of payment.",
+      "fee": "None",
+      "time": "10 mins."
+    },
+    {
+      "action": "Pay the fees at the Treasury and get the Official Receipt.",
+      "fee": "See Fees",
+      "time": null
+    },
+    {
+      "action": "Return to the MCR Office, present the Official Receipt, and wait for preparation and signing of the supplemental report, annotation, and endorsement.",
+      "fee": "None",
+      "time": "30 mins. + 5 mins."
+    },
+    {
+      "action": "Mail the segregated documents to PSA via LBC.",
+      "fee": "None",
+      "time": "5 mins."
+    },
+    {
+      "action": "Present the copy of the LBC official receipt, receive the endorsed document, and request your PSA copy after 3 or 4 months.",
+      "fee": "None",
+      "time": "5 mins."
+    }
+  ],
+  "processingTime": "45 mins.",
+  "whereToGo": null,
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 127–128): \"COLD\" (likely a typo for COD) and the printed total time of \"45 mins.\" (while step times sum to 55 mins.)."
+}
