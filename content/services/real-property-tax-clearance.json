@@ -1,0 +1,71 @@
+{
+  "id": "real-property-tax-clearance",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    32,
+    33
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of Real Property Tax Clearance or Certificate of Payment",
+  "summary": "Request a Real Property Tax Clearance (annual mode) or Real Property Tax Payment Certificate (quarterly mode) when current-year taxes are paid and there are no prior-year delinquencies.",
+  "category": "tax-and-assessment",
+  "officeId": "treasurer",
+  "whoCanApply": "All Real Property Tax payers",
+  "requirements": [
+    {
+      "item": "Original/photocopy of latest RPT OR",
+      "whereToGet": "Client's copy"
+    },
+    {
+      "item": "If requested by declared owner/administrator, present 1 valid I.D.",
+      "whereToGet": null
+    },
+    {
+      "item": "If the property is not yet transferred to its new owner, submit photocopy of deed of sale and photocopy of 1 valid ID; otherwise if requested thru representative, submit SPA and photocopies of 1 valid IDs of the declared owner/administrator and its representative",
+      "whereToGet": null
+    }
+  ],
+  "fees": [
+    {
+      "label": "Tax Clearance Fee",
+      "amount": "P200.00"
+    },
+    {
+      "label": "Doc Stamp Tax",
+      "amount": "P 30.00"
+    }
+  ],
+  "feesTotal": "P230.00",
+  "steps": [
+    {
+      "action": "Submit the requirements to the RPT Assessment In-Charge for payment verification and printing of the tax clearance.",
+      "fee": "None",
+      "time": "12 minutes"
+    },
+    {
+      "action": "Pay the Tax Clearance Fee for issuance of the Official Receipt for the Tax Clearance and Documentary Stamp Tax, and signing by the Municipal Treasurer.",
+      "fee": "Tax Clearance Fee: P200.00; Doc Stamp Tax - P 30.00",
+      "time": "5 minutes"
+    },
+    {
+      "action": "Receive the RP Tax Clearance.",
+      "fee": "None",
+      "time": "3 mins."
+    }
+  ],
+  "processingTime": "20 minutes",
+  "whereToGo": "Municipal Treasurer's Office, Ground Floor, Municipal Hall Main Building",
+  "relatedServiceIds": [
+    "real-property-tax-receipts",
+    "documentary-stamp-constructive-affixture",
+    "transfer-of-real-property-tax-declaration"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 32–33, printed pp. 30–31): writes \"paid thru quarterly mode of payment\", \"FEES TOBE PAID\", and \"Groud Floor\"."
+}

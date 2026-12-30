@@ -1,0 +1,53 @@
+{
+  "id": "accounting-bir-form-2307",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    147
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Certification / Certified True Copy — BIR Form 2307",
+  "summary": "Request a prepared BIR Form 2307 (Certificate of Creditable Tax Withheld at Source) for suppliers and contractors.",
+  "category": "budget-and-accounting",
+  "officeId": "accounting",
+  "whoCanApply": "Suppliers/Contractors",
+  "requirements": [
+    {
+      "item": "Duly Accomplished Requisition Form",
+      "whereToGet": "Accounting office",
+      "group": "Submit B50the following"
+    },
+    {
+      "item": "Tax Identification Number",
+      "whereToGet": "BIR",
+      "group": "Submit B50the following"
+    },
+    {
+      "item": "Letter Request",
+      "whereToGet": null,
+      "group": "Submit B50the following"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit all the documents to retrieve and release the prepared BIR Form 2307.",
+      "fee": "none",
+      "time": "20 minutes"
+    }
+  ],
+  "processingTime": "20 minutes",
+  "whereToGo": "Municipal Accounting Office",
+  "relatedServiceIds": [
+    "accounting-bir-form-2316",
+    "pre-audit-supplier-claims"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 147, printed p. 145): checklist subheader prints \"Submit B50the following:\"."
+}

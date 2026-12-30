@@ -1,0 +1,67 @@
+{
+  "id": "cattle-registration-ownership-and-transfer",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    34
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Cattle Registration: Issuance of Ownership and Transfer of Cattle",
+  "summary": "Register ownership or transfer of ownership of large cattle and receive the corresponding Certificate (AF 51 / AF 52 / AF 53).",
+  "category": "agriculture",
+  "officeId": "treasurer",
+  "whoCanApply": "All",
+  "requirements": [
+    {
+      "item": "Cattle Registration: Brgy. Certification as proof of ownership (Orig. copy)",
+      "whereToGet": "Barangay where the large cattle is located"
+    },
+    {
+      "item": "Transfer of Ownership: Previously issued Brgy. Certification as proof of ownership (1- Orig.)",
+      "whereToGet": "Client's copy"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Ownership — AF 53",
+      "amount": "P 5.00/head"
+    },
+    {
+      "label": "Ownership — AF 51",
+      "amount": "P 23.00 /head"
+    },
+    {
+      "label": "Transfer — AF 52",
+      "amount": "P 10.00/head"
+    }
+  ],
+  "feesTotal": "Ownership: Total P 28.00/head; Transfer: P 10.00/head",
+  "steps": [
+    {
+      "action": "Request for Registration or Transfer of Ownership and wait for fee computation.",
+      "fee": "Ownership: AF 53 - P 5.00/head, AF 51 - P 23.00/head; Transfer: AF 52 - P 10.00/head",
+      "time": "5 minutes"
+    },
+    {
+      "action": "Proceed to payment for issuance of OR (AF 51 and AF 53 / AF 52).",
+      "fee": "Ownership: Total P 28.00/head; Transfer: P 10.00/head",
+      "time": "15 minutes"
+    },
+    {
+      "action": "Receive the OR/s (AF 51 & AF #52/53).",
+      "fee": "None",
+      "time": "5 minutes"
+    }
+  ],
+  "processingTime": "25 minutes",
+  "whereToGo": "Municipal Treasurer's Office, Ground Floor, Municipal Hall Main Building",
+  "relatedServiceIds": [
+    "quarantine-related-documents-certificates"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "accounting-payroll-copy",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    147
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Certification / Certified True Copy — Payroll Copy",
+  "summary": "Request a copy of a payroll file from the Municipal Accounting Office for LGU personnel.",
+  "category": "budget-and-accounting",
+  "officeId": "accounting",
+  "whoCanApply": "LGU Personnel",
+  "requirements": [
+    {
+      "item": "Duly Accomplished Requisition Form",
+      "whereToGet": "Accounting office",
+      "group": "Submit the following"
+    },
+    {
+      "item": "Letter Request",
+      "whereToGet": null,
+      "group": "Submit the following"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit all the documents to retrieve and release the payroll file.",
+      "fee": "none",
+      "time": "20 minutes"
+    }
+  ],
+  "processingTime": "20 minutes",
+  "whereToGo": "Municipal Accounting Office",
+  "relatedServiceIds": [
+    "accounting-bir-form-2316",
+    "pre-audit-honorarium-payroll-claims"
+  ]
+}

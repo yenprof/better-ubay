@@ -1,0 +1,46 @@
+{
+  "id": "medical-and-financial-assistance",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    11
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Medical and Financial Assistance",
+  "summary": "Request medical or financial assistance from the Office of the Mayor, then proceed to MSWDO.",
+  "category": "social-welfare",
+  "officeId": "mayor",
+  "whoCanApply": "All LGU-Ubay residents",
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "NONE",
+  "steps": [
+    {
+      "action": "Submit the requirements to the receiving clerk for recording in the logbook.",
+      "fee": "None",
+      "time": "2 minutes"
+    },
+    {
+      "action": "Speak to the Mayor for approval.",
+      "fee": "None",
+      "time": "5 minutes"
+    },
+    {
+      "action": "Proceed to MSWDO for assistance and forwarding.",
+      "fee": "None",
+      "time": "5 minutes"
+    }
+  ],
+  "processingTime": "12 minutes",
+  "whereToGo": "Office of the Municipal Mayor and Municipal Social Welfare and Development Office (MSWDO)",
+  "relatedServiceIds": [
+    "financial-assistance-families-in-crisis"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 11, printed p. 9): no requirements/checklist table is printed and the TOTAL fee cell reads \"NONE\"."
+}

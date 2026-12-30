@@ -1,0 +1,51 @@
+{
+  "id": "documentary-stamp-constructive-affixture",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    33
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of Official Receipt on the Use of Constructive Affixture of Documentary Stamp",
+  "summary": "Pay Documentary Stamp Tax (DST) and receive an Official Receipt as proof of constructive affixture on certificates.",
+  "category": "tax-and-assessment",
+  "officeId": "treasurer",
+  "whoCanApply": "All",
+  "requirements": null,
+  "fees": [
+    {
+      "label": "Constructive Affixture of Documentary Stamp",
+      "amount": "Based on client's request, minimum of P30.00 per request / per OR"
+    }
+  ],
+  "feesTotal": "based on Client's request but min. of P 30.00 per OR",
+  "steps": [
+    {
+      "action": "Request for Documentary Stamp.",
+      "fee": "None",
+      "time": "1 minutes"
+    },
+    {
+      "action": "Proceed to payment for issuance of Official Receipt.",
+      "fee": "Based on client's request but minimum of P30.00 per request/ per OR",
+      "time": null
+    },
+    {
+      "action": "Receive the OR for Doc Stamp.",
+      "fee": "None",
+      "time": "4 minutes"
+    }
+  ],
+  "processingTime": "5 minutes",
+  "whereToGo": "Municipal Treasurer's Office, Ground Floor, Municipal Hall Main Building",
+  "relatedServiceIds": [
+    "real-property-tax-clearance",
+    "community-tax-certificate-cedula"
+  ]
+}

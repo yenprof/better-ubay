@@ -1,0 +1,71 @@
+{
+  "id": "community-tax-certificate-cedula",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    33,
+    34
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of CTC or Cedula",
+  "summary": "Apply and pay for an individual or corporate Community Tax Certificate (CTC / Cedula).",
+  "category": "tax-and-assessment",
+  "officeId": "treasurer",
+  "whoCanApply": "Individuals who are 18 years old and above as well as business entities",
+  "requirements": [
+    {
+      "item": "Request Form / Information Sheet (Name, address, date and place of birth, etc.)",
+      "whereToGet": "Mun. Treasurer's Office"
+    },
+    {
+      "item": "For employed individual: Proof of Income on Compensation",
+      "whereToGet": null
+    },
+    {
+      "item": "For businesses: ITR / Audited FS / Sworn Stmt. Of PY Gross Sales / Receipts",
+      "whereToGet": null
+    }
+  ],
+  "fees": [
+    {
+      "label": "Individual CTC/Cedula",
+      "amount": "P5 plus P1 for every P1,000 but not to exceed P 5,000.00"
+    },
+    {
+      "label": "Corporation CTC/Cedula",
+      "amount": "P500 plus P2 for every P5,000 but not to exceed P 10,000.00"
+    }
+  ],
+  "feesTotal": "depends on Client's declared gross receipts/compensation",
+  "steps": [
+    {
+      "action": "Fill up and submit the Request form, then wait for the CTC computation.",
+      "fee": "Based on clients Gross Receipts/Compensation",
+      "time": "10 minutes"
+    },
+    {
+      "action": "Proceed to payment for issuance of the CTC / CEDULA.",
+      "fee": "Based on the above computation",
+      "time": "8 minutes"
+    },
+    {
+      "action": "Receive the CTC / CEDULA.",
+      "fee": "None",
+      "time": "2 minutes"
+    }
+  ],
+  "processingTime": "20 minutes",
+  "whereToGo": "Municipal Treasurer's Office, Ground Floor, Municipal Hall Main Building",
+  "relatedServiceIds": [
+    "business-permit-new",
+    "business-permit-renewal",
+    "documentary-stamp-constructive-affixture"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 33–34, printed pp. 31–32): writes \"Governemnet to Business Entity\"."
+}

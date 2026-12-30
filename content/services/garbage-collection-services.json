@@ -1,0 +1,58 @@
+{
+  "id": "garbage-collection-services",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    138,
+    139,
+    140
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Garbage Collection Services for Business/Industrial Establishments & Households",
+  "summary": "Enroll business/industrial establishments for regular garbage collection or present household garbage with official garbage stickers under the no-segregation, no-collection policy.",
+  "category": "environment",
+  "officeId": "menro",
+  "whoCanApply": null,
+  "requirements": [
+    {
+      "item": "Business Permit (for paying business/industrial establishments)",
+      "whereToGet": null
+    },
+    {
+      "item": "Garbage sticker attached on the garbage bag/container (for households)",
+      "whereToGet": null
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "For paying business/industrial establishments, show Business Permit for entry into the regular garbage collection schedule and reminder on the strict \"no segregation, no collection\" policy.",
+      "fee": null,
+      "time": "4 minutes (1 minute + 3 minutes)"
+    },
+    {
+      "action": "For households, attach garbage sticker on the garbage bag/container for sticker inspection and recording of owner name, serial number, and segregated/mixed content.",
+      "fee": null,
+      "time": "3 minutes (1 minute + 2 minutes)"
+    },
+    {
+      "action": "For renewing applicants, update logbook record, attend Refresher Orientation on ESWM (special orientation fee P250 outside Jan–Feb), and wait for Certificate of Completion preparation.",
+      "fee": null,
+      "time": "13 minutes (1 minute + 10 minutes + 2 minutes)"
+    }
+  ],
+  "processingTime": "20 minutes",
+  "whereToGo": "Municipal Environment and Natural Resources Office (MENRO)",
+  "relatedServiceIds": [
+    "eswm-certificate-of-completion-new",
+    "eswm-certificate-of-completion-renewal"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 138–140, printed pp. 136–138): PDF pp. 138–139 list 20 minutes with ESWM refresher steps, while p. 140 repeats the same title with 10 minutes followed by an unrelated MTO payment row (\"For Plants: Php 150.00 / For animals...\")."
+}

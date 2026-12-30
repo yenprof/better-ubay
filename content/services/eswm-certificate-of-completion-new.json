@@ -1,0 +1,54 @@
+{
+  "id": "eswm-certificate-of-completion-new",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    134,
+    135
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of Certificate of Completion (Environmental Certificate) — New Applicants",
+  "summary": "Attend Ecological Solid Waste Management (ESWM) orientation and obtain an Environmental Certificate for a new business permit.",
+  "category": "environment",
+  "officeId": "menro",
+  "whoCanApply": null,
+  "requirements": [
+    {
+      "item": "Duly filled up Business Permit Application Form together with the checklist for all agencies concerned",
+      "whereToGet": null
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None (printed total; P250 special orientation fee applies outside Jan–Feb)",
+  "steps": [
+    {
+      "action": "Submit duly filled up Business Permit Application Form together with the checklist for all agencies concerned for number assignment and logbook recording (name, address, and cell phone number).",
+      "fee": null,
+      "time": "2 minutes (1 minute + 1 minute)"
+    },
+    {
+      "action": "Attend Orientation on Ecological Solid Waste Management (ESWM) for new applicants (conducted once a week between January and February; beyond this period, request special orientation with a fee of P250).",
+      "fee": "None (Jan–Feb) / P250 (special orientation beyond Jan–Feb)",
+      "time": "10 minutes"
+    },
+    {
+      "action": "Wait for preparation and signing of the Certificate of Completion / Environmental Certificate, then claim the Certificate.",
+      "fee": "None",
+      "time": "3 minutes (2 minutes + 1 minute)"
+    }
+  ],
+  "processingTime": "15 minutes",
+  "whereToGo": "Municipal Environment and Natural Resources Office (MENRO)",
+  "relatedServiceIds": [
+    "eswm-certificate-of-completion-renewal",
+    "business-permit-new",
+    "garbage-collection-services"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 134–135, printed pp. 132–133): writes \"OFFICE OF THE MUNICIPAL & NATURAL RESOURCES OFFICE\" and \"G2C-GovernmenttoCitizen\"."
+}

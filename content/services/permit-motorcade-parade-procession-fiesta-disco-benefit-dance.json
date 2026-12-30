@@ -1,0 +1,55 @@
+{
+  "id": "permit-motorcade-parade-procession-fiesta-disco-benefit-dance",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    11,
+    12
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Securing Permit to Conduct Motorcade, Parade or Procession & Fiesta, Disco or Benefit Dance",
+  "summary": "Request a permit from the Office of the Mayor for a motorcade, parade, procession, fiesta, disco, or benefit dance.",
+  "category": "permits-and-clearances",
+  "officeId": "mayor",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [
+    {
+      "label": "Payment (Step 2)",
+      "amount": "P150.00"
+    }
+  ],
+  "feesTotal": "150.00",
+  "steps": [
+    {
+      "action": "Submit the request letter and wait for checking, recording, issuance of the order of payment, and interview.",
+      "fee": "None",
+      "time": "7 minutes (2 minutes + 5 minutes)"
+    },
+    {
+      "action": "Proceed to the Municipal Treasurer for payment and receive the Official Receipt.",
+      "fee": "P150.00",
+      "time": "5 minutes"
+    },
+    {
+      "action": "Return to the Office of the Mayor, present the Official Receipt, and wait for the permit to be prepared, approved, and signed.",
+      "fee": "Official Receipt",
+      "time": "7 minutes (5 minutes + 2 minutes)"
+    },
+    {
+      "action": "Claim the permit; one copy is left for filing.",
+      "fee": "None",
+      "time": "1 minute"
+    }
+  ],
+  "processingTime": "20 minutes",
+  "whereToGo": "Office of the Municipal Mayor and Municipal Treasurer's Office",
+  "relatedServiceIds": [],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 11–12, printed pp. 9–10): no requirements/checklist table, office/classification block, or Who may avail row is printed; the Step 3 fee column prints \"Official Receipt\" and the TOTAL row prints \"150.00\" and \"20minutes\"."
+}

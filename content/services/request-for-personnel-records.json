@@ -1,0 +1,48 @@
+{
+  "id": "request-for-personnel-records",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    20
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Request for Personnel Records",
+  "summary": "Request personnel records for an LGU-Ubay employee by submitting the authorization letter (if not personally requesting) and accomplished Request Form, then wait for the record to be prepared and released.",
+  "category": "human-resources",
+  "officeId": "hrmdo",
+  "whoCanApply": "All LGU-Ubay residents",
+  "requirements": [
+    {
+      "item": "Authorization letter from the employee concerned (existing and separated) if he/she is not personally requesting the document, 1 original copy",
+      "whereToGet": "Requesting party concerned"
+    },
+    {
+      "item": "Accomplished Request Form, 1 original copy",
+      "whereToGet": "MHRMD Office"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Request a Service Record; wait for the office to interview the officials or employees, prepare and print the service record, and record it in the logbook.",
+      "fee": "None",
+      "time": "15 minutes"
+    },
+    {
+      "action": "Clients receive the service record; the office releases the service records.",
+      "fee": "None",
+      "time": "10 minutes"
+    }
+  ],
+  "processingTime": "70 minutes",
+  "whereToGo": "Office of the Human Resource Management and Development (HRMD)",
+  "relatedServiceIds": [],
+  "sourceNote": "Printed from the Citizen's Charter PDF (p. 20, printed p. 18): heading is \"REQUEST FOR PERSONNEL RECORDS\" while the steps say \"Service Record\"/\"service record\"; the description prints \"related to concern records and detained\" and \"to kept\"; the TOTAL row prints \"70minutes\" and leaves the fee cell blank while the two step times sum to 25 minutes."
+}

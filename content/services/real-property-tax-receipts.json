@@ -1,0 +1,67 @@
+{
+  "id": "real-property-tax-receipts",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    32
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of Real Property Tax Receipts",
+  "summary": "Pay real property taxes (1% Basic Tax and 1% Special Education Fund Tax) and receive an Official Receipt (AF 56).",
+  "category": "tax-and-assessment",
+  "officeId": "treasurer",
+  "whoCanApply": "All Real Property Tax payers",
+  "requirements": [
+    {
+      "item": "Photocopy of Latest Tax Declaration (1 copy)",
+      "whereToGet": "Municipal Assessor's Office",
+      "group": "Submit any of the following"
+    },
+    {
+      "item": "Photocopy of Latest RPT OR (1 copy)",
+      "whereToGet": "Client's copy",
+      "group": "Submit any of the following"
+    }
+  ],
+  "fees": [
+    {
+      "label": "Basic Tax",
+      "amount": "Assessed Value * 1% Basic Tax Rate (-20% Disc. for advance payment if paid on or before Jan. 20 of CY, or +2% Interest per month up to 36 mos.)"
+    },
+    {
+      "label": "SEF Tax",
+      "amount": "Assessed Value * 1% SEF Tax Rate (-20% Disc. for advance payment, or +2% Interest per month up to 36 mos.)"
+    }
+  ],
+  "feesTotal": "Based on Taxpayer's Stmt. of Account",
+  "steps": [
+    {
+      "action": "Present the latest Tax Declaration or Latest RPT OR for interview and printing of the RPT Due / Statement of Account.",
+      "fee": "See Fees",
+      "time": "15 minutes"
+    },
+    {
+      "action": "Pay the RP Tax Due to receive the Official Receipt (AF 56).",
+      "fee": "Base on Total Tax Due computation in the Stmt. of Account",
+      "time": "14 minutes"
+    },
+    {
+      "action": "Receive the RPT OR.",
+      "fee": "None",
+      "time": "1 minute"
+    }
+  ],
+  "processingTime": "30 minutes",
+  "whereToGo": "Municipal Treasurer's Office, Ground Floor, Municipal Hall Main Building",
+  "relatedServiceIds": [
+    "real-property-tax-clearance",
+    "certified-true-copy-of-tax-declaration"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 32, printed p. 30): writes \"MUNICIPALTREASURER'SOFFICE\", \"Assesed Value\", and \"Groud Floor\"."
+}

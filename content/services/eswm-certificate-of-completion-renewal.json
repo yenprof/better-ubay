@@ -1,0 +1,53 @@
+{
+  "id": "eswm-certificate-of-completion-renewal",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    136,
+    137
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of Certificate of Completion (Environmental Certificate) — Renewing Applicants",
+  "summary": "Undergo solid waste segregation compliance check, attend ESWM refresher orientation, and obtain an Environmental Certificate for business permit renewal.",
+  "category": "environment",
+  "officeId": "menro",
+  "whoCanApply": null,
+  "requirements": [
+    {
+      "item": "Duly filled up Business Permit Application Form together with the checklist for all agencies concerned",
+      "whereToGet": null
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None (printed total; P250 special orientation fee applies outside Jan–Feb)",
+  "steps": [
+    {
+      "action": "Submit duly filled up Business Permit Application Form together with the checklist for compliance checking on Segregation at Source (4 properly labelled garbage receptacles: Biodegradable, Recyclable, Residual, and Special Wastes) and settlement of any fines/penalties, number assignment, and logbook update.",
+      "fee": null,
+      "time": "3 minutes (1 minute + 1 minute + 1 minute)"
+    },
+    {
+      "action": "Attend Refresher Orientation on Ecological Solid Waste Management (ESWM) for renewing applicants (conducted once a week between January and February; beyond this period, request special orientation with a fee of P250).",
+      "fee": "None (Jan–Feb) / P250 (special orientation beyond Jan–Feb)",
+      "time": "10 minutes"
+    },
+    {
+      "action": "Wait for preparation and signing of the Certificate of Completion and logbook update.",
+      "fee": null,
+      "time": "2 minutes (1 minute + 1 minute)"
+    }
+  ],
+  "processingTime": "15 minutes",
+  "whereToGo": "Municipal Environment and Natural Resources Office (MENRO)",
+  "relatedServiceIds": [
+    "eswm-certificate-of-completion-new",
+    "business-permit-renewal",
+    "garbage-collection-services"
+  ]
+}

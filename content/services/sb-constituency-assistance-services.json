@@ -1,0 +1,56 @@
+{
+  "id": "sb-constituency-assistance-services",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    15
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "SB Constituency Assistance Services",
+  "summary": "Request the Vice Mayor's endorsement or recommendation, referrals for cash, medical, burial, or other constituency assistance, and PPA implementation coordination; the same page also lists steps for proposed legislations, complaints for investigation, and signing documents.",
+  "category": "legislative-and-constituency",
+  "officeId": "vice-mayor",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Request endorsement and recommendation, then wait for supporting documents to be received and the needed documents to be prepared and signed.",
+      "fee": "None",
+      "time": "10 minutes (5 minutes + 5 minutes)"
+    },
+    {
+      "action": "Request referrals for cash, medical, burial, and other constituency assistance services, then wait for required supporting documents to be received and checked, referrals prepared for signing, and the referrals signed.",
+      "fee": "None",
+      "time": "10 minutes (5 minutes + 5 minutes)"
+    },
+    {
+      "action": "For agencies or offices coordinating with the office for PPA implementation: submit the coordination and wait for the PPA implementation to be accepted and facilitated.",
+      "fee": "None",
+      "time": "5 minutes"
+    },
+    {
+      "action": "Submit proposed legislations for review and wait for documents to be received for review and meetings or review conducted.",
+      "fee": "None",
+      "time": "2-3 days"
+    },
+    {
+      "action": "Submit complaints for investigation and wait for complaints to be received, a committee meeting and review conducted, and documents signed for appropriate action.",
+      "fee": "None",
+      "time": "4-7 days + 2 - 3 days"
+    }
+  ],
+  "processingTime": "25 minutes (printed TOTAL; overlapping second table lists no TOTAL time)",
+  "whereToGo": "Office of the Municipal Vice Mayor",
+  "relatedServiceIds": [
+    "financial-assistance-families-in-crisis"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 15, printed p. 13): no office/classification block, Who may avail row, or checklist table is printed; a second table overlaps the first without a separate printed heading and with its first row partly obscured, so its steps are kept under this same printed heading; the first table's TOTAL prints \"None\" and \"25 minutes\" while the overlapping table's TOTAL leaves processing time blank; agency actions are numbered 5, 1, 2, and 3 across the two tables."
+}

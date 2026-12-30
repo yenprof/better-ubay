@@ -1,0 +1,83 @@
+{
+  "id": "pre-audit-honorarium-payroll-claims",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    144,
+    145
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Pre-Audit and Certification on Claims — Honorarium/Payroll",
+  "summary": "Submit honorarium and payroll claim documents for COS/Job Order Casuals for pre-audit and certification at the Municipal Accounting Office.",
+  "category": "budget-and-accounting",
+  "officeId": "accounting",
+  "whoCanApply": "All COS/Job Order Casuals",
+  "requirements": [
+    {
+      "item": "Job Order",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Contract of Services",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "SB Resolution",
+      "whereToGet": "SB",
+      "group": "Submit the following"
+    },
+    {
+      "item": "Executive Order",
+      "whereToGet": "MO",
+      "group": "Submit the following"
+    },
+    {
+      "item": "Augmentation if any",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Daily Time Record or Accomplishment Report",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Locator/Travel Order/Appearance",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Disbursement Voucher",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "OBR",
+      "whereToGet": "MBO",
+      "group": "Submit the following"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit all the supporting documents for review.",
+      "fee": "none",
+      "time": "10 minutes"
+    }
+  ],
+  "processingTime": "10 minutes",
+  "whereToGo": "Municipal Accounting Office",
+  "relatedServiceIds": [
+    "accounting-payroll-copy",
+    "pre-audit-monetization-claims"
+  ]
+}

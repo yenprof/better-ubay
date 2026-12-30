@@ -1,0 +1,88 @@
+{
+  "id": "pre-audit-petty-cash-fund-cash-advances",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    145,
+    146
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Pre-Audit and Certification on Claims — Petty Cash Fund/Cash Advances",
+  "summary": "Submit petty cash replenishment and cash advance supporting documents for pre-audit and certification at the Municipal Accounting Office.",
+  "category": "budget-and-accounting",
+  "officeId": "accounting",
+  "whoCanApply": "Designated Officers as Fund Custodian",
+  "requirements": [
+    {
+      "item": "Petty Cash Fund Replenishment Report",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Bills, Receipts, Sales Invoices",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Certificate of Inspection and Acceptance",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Report of Waste Materials in case of replacement/repair",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Approved trip ticket for gasoline expenses",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Canvass from at least three suppliers",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Summary/Abstract of Canvass",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Petty Cash Voucher duly accomplished and signed.",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Copy of Cashbook of previous Cash Advance",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "OBR",
+      "whereToGet": "MBO",
+      "group": "Submit the following"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit all the supporting documents for review.",
+      "fee": "none",
+      "time": "10 minutes"
+    }
+  ],
+  "processingTime": "10 minutes",
+  "whereToGo": "Municipal Accounting Office",
+  "relatedServiceIds": [
+    "pre-audit-supplier-claims"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 145–146, printed pp. 143–144): checklist repeats letter \"i.\" for the last two items."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "review-of-barangay-ordinances",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    18
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Review of Barangay Ordinances",
+  "summary": "Submit barangay ordinances and supporting documents for review and calendaring, then pay for and receive the results of the review.",
+  "category": "legislative-and-constituency",
+  "officeId": "sanggunian",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [
+    {
+      "label": "Release of the review result (Step 2)",
+      "amount": "P100 with or w/out seal"
+    }
+  ],
+  "feesTotal": "P100.00",
+  "steps": [
+    {
+      "action": "Submit barangay ordinances and supporting documents; wait for the office to review and calendar the ordinance and supporting documents, search for the needed information, and retrieve and print copies or photocopy ordinance and resolutions.",
+      "fee": "None",
+      "time": "5 minutes + Depending on the deliberations"
+    },
+    {
+      "action": "Receive the results of the review of the barangay ordinance and wait for the result of the review to be released.",
+      "fee": "P100 with or w/out seal",
+      "time": "5 minutes"
+    }
+  ],
+  "processingTime": "10 minutes",
+  "whereToGo": "Office of the Sangguniang Bayan",
+  "relatedServiceIds": [],
+  "sourceNote": "Printed from the Citizen's Charter PDF (p. 18, printed p. 16): no office/classification/type block, Who may avail row, or requirements/checklist table is printed; the fee is printed as \"P100 with or w/out seal\" with TOTAL \"P100.00\"; Step 1 lists \"Depending on the deliberations\" while the TOTAL row states \"10 minutes\"; source abbreviates barangay as \"Brgy.\" in the agency-action column."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "pre-audit-communication-claims",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    143
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Pre-Audit and Certification on Claims — Communication",
+  "summary": "Submit communication billing statements, disbursement vouchers, and OBRs for pre-audit and certification at the Municipal Accounting Office.",
+  "category": "budget-and-accounting",
+  "officeId": "accounting",
+  "whoCanApply": "All government employees",
+  "requirements": [
+    {
+      "item": "Billing Statement",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Disbursement Voucher",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "OBR",
+      "whereToGet": null,
+      "group": "Submit the following"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit all the supporting documents for review.",
+      "fee": "none",
+      "time": "5 minutes"
+    }
+  ],
+  "processingTime": "5 minutes",
+  "whereToGo": "Municipal Accounting Office",
+  "relatedServiceIds": [
+    "pre-audit-travel-claims"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 143, printed p. 141): checklist items are lettered a, f, g."
+}

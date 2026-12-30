@@ -1,0 +1,44 @@
+{
+  "id": "issuance-of-provision-of-information-on-legislative-measures",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    17
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of Provision of Information on Legislative Measures",
+  "summary": "Inquire about legislative ordinances, resolutions, and SB legal opinions on ordinance-related issues, then pay for and receive certified true copies, printouts, and/or photocopies.",
+  "category": "legislative-and-constituency",
+  "officeId": "sanggunian",
+  "whoCanApply": "All LGU-Ubay residents",
+  "requirements": null,
+  "fees": [
+    {
+      "label": "Certified true copy/printing and/or photocopying (Step 2)",
+      "amount": "P100 with or w/out seal"
+    }
+  ],
+  "feesTotal": "P100.00",
+  "steps": [
+    {
+      "action": "Inquire about legislative ordinances, resolutions, and SB legal opinion on ordinance-related issues; wait for the office to entertain and interview the client, read the request letter if there is any, search for the needed information, and retrieve and print copies or photocopy ordinances and resolutions.",
+      "fee": "None",
+      "time": "15 minutes (5minutes + 10 minutes)"
+    },
+    {
+      "action": "Pay the requirements for a certified true copy, printing, and/or photocopying, then wait for the copy of the ordinances, resolutions, and/or legal document to be released.",
+      "fee": "P100 with or w/out seal",
+      "time": "5 minutes"
+    }
+  ],
+  "processingTime": "15 minutes",
+  "whereToGo": "Office of the Sangguniang Bayan",
+  "relatedServiceIds": [],
+  "sourceNote": "Printed from the Citizen's Charter PDF (p. 17, printed p. 15): heading prints \"1. FRONTLINE SERVICES\", step time prints \"5minutes\", and the fee is printed as \"P100 with or w/out seal\" with TOTAL \"P100.00\"; no requirements/checklist table is printed; the printed step times sum to 20 minutes while the TOTAL row states \"15 minutes\"."
+}

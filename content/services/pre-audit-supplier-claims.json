@@ -1,0 +1,123 @@
+{
+  "id": "pre-audit-supplier-claims",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    146
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Pre-Audit and Certification on Claims — Supplier",
+  "summary": "Submit supplier/contractor procurement, inspection, and billing documents for pre-audit and certification at the Municipal Accounting Office.",
+  "category": "budget-and-accounting",
+  "officeId": "accounting",
+  "whoCanApply": "Suppliers/contractors",
+  "requirements": [
+    {
+      "item": "Complete BAC Documents",
+      "whereToGet": "BAC",
+      "group": "Submit the following"
+    },
+    {
+      "item": "Purchase Request",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Purchase Order / Contract",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Program of Work (if infra)",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Statement of Work Accomplished",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Picture, Attendance, Activity design - if meals",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Inspection Report / Acceptance Report",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Billing Statement / Charged Invoice",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Summary of Fuel Consumption if gasoline",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "BFAD Certificate for medicines",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Waste Material Report/ Pre-Post Inspection for Repair/Replacement",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Warranty / Surety Bond",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Performance Bond",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Liquidating Damages if any.",
+      "whereToGet": "ME",
+      "group": "Submit the following"
+    },
+    {
+      "item": "Sketch plan (specification)",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Disbursement Voucher",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "OBR",
+      "whereToGet": "MBO",
+      "group": "Submit the following"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit all the supporting documents for review.",
+      "fee": "none",
+      "time": "20 minutes"
+    }
+  ],
+  "processingTime": "20 minutes",
+  "whereToGo": "Municipal Accounting Office",
+  "relatedServiceIds": [
+    "accounting-bir-form-2307",
+    "pre-audit-petty-cash-fund-cash-advances"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 146, printed p. 144): checklist jumps from \"p.\" to \"l. OBR\"."
+}

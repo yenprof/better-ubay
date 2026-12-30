@@ -1,0 +1,68 @@
+{
+  "id": "pre-audit-financial-assistance-to-barangays",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    143,
+    144
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Pre-Audit and Certification on Claims — Financial Assistance to Barangays",
+  "summary": "Submit barangay financial assistance claim documents for pre-audit and certification at the Municipal Accounting Office.",
+  "category": "budget-and-accounting",
+  "officeId": "accounting",
+  "whoCanApply": "44 Barangays",
+  "requirements": [
+    {
+      "item": "Barangay Resolution",
+      "whereToGet": "Barangay Concerned",
+      "group": "Submit B77 the following"
+    },
+    {
+      "item": "Program of Work (for Infrastructure)",
+      "whereToGet": "ME",
+      "group": "Submit B77 the following"
+    },
+    {
+      "item": "MOU",
+      "whereToGet": "MO",
+      "group": "Submit B77 the following"
+    },
+    {
+      "item": "Certificate of No Unliquidated FA",
+      "whereToGet": "Barangay Bookkeeper",
+      "group": "Submit B77 the following"
+    },
+    {
+      "item": "Disbursement Voucher",
+      "whereToGet": null,
+      "group": "Submit B77 the following"
+    },
+    {
+      "item": "OBR",
+      "whereToGet": "MBO",
+      "group": "Submit B77 the following"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit all the supporting documents for review.",
+      "fee": "none",
+      "time": "5 minutes"
+    }
+  ],
+  "processingTime": "5 minutes",
+  "whereToGo": "Municipal Accounting Office",
+  "relatedServiceIds": [
+    "pre-audit-aid-to-individuals-families-in-crisis"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 143–144, printed pp. 141–142): checklist subheader prints \"Submit B77 the following:\"."
+}

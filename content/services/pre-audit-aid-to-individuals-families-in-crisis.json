@@ -1,0 +1,72 @@
+{
+  "id": "pre-audit-aid-to-individuals-families-in-crisis",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    142
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Pre-Audit and Certification on Claims — Aid to Individual/Families in Crisis Situation",
+  "summary": "Submit supporting documents for pre-audit and certification of Aid to Individual/Families in Crisis Situation claims at the Municipal Accounting Office.",
+  "category": "budget-and-accounting",
+  "officeId": "accounting",
+  "whoCanApply": "All Tax payers - Indigent",
+  "requirements": [
+    {
+      "item": "Certificate of Indigency",
+      "whereToGet": "Barangay Concerned",
+      "group": "Submit the following"
+    },
+    {
+      "item": "Valid ID",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Case Summary",
+      "whereToGet": "MSWD Office",
+      "group": "Submit the following"
+    },
+    {
+      "item": "Death Certificate",
+      "whereToGet": "LCR",
+      "group": "Submit the following"
+    },
+    {
+      "item": "Medical Abstract or Certificate",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Disbursement Voucher",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "OBR",
+      "whereToGet": "MBO",
+      "group": "Submit the following"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit all the supporting documents for review.",
+      "fee": "none",
+      "time": "5 minutes"
+    }
+  ],
+  "processingTime": "5 minutes",
+  "whereToGo": "Municipal Accounting Office",
+  "relatedServiceIds": [
+    "financial-assistance-families-in-crisis",
+    "pre-audit-financial-assistance-to-barangays"
+  ]
+}

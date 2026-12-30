@@ -1,0 +1,41 @@
+{
+  "id": "sign-all-ordinances-resolutions-final-minutes-orders-issuance-warrants-ordered-disbursement",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    14
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Sign All Ordinances, Resolutions, Final Minutes, Orders, Issuance, Warrants, Ordered, Disbursement of the Sangguniang Bayan",
+  "summary": "Submit approved Sangguniang Bayan ordinances, resolutions, final minutes, orders, issuances, warrants, and disbursement documents for the Vice Mayor's signature; SB members may also request preparation and release of documents.",
+  "category": "legislative-and-constituency",
+  "officeId": "vice-mayor",
+  "whoCanApply": "All LGU-UBAY",
+  "requirements": null,
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit approved ordinances, resolutions, final minutes, and issuances for signature, then wait for the document to be received and recorded, checked and reviewed, signed, and released.",
+      "fee": "None",
+      "time": "16 minutes (3 minutes + 5 minutes + 5 minutes + 3 minutes)"
+    },
+    {
+      "action": "For SB members: request preparation of correspondence, disbursing documents, and similar documents, then wait for drafts and final copies to be prepared and the requested documents to be released or distributed.",
+      "fee": "None",
+      "time": "20 mins or more / depending on the scope of request (listed for both preparation and release/distribution)"
+    }
+  ],
+  "processingTime": "56 minutes",
+  "whereToGo": "Office of the Municipal Vice Mayor",
+  "relatedServiceIds": [
+    "sb-constituency-assistance-services"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 14, printed p. 12): heading writes \"1. FRONTLINE SERVICE\", \"Issuance\", and \"Ordered\"; header prints \"OFFICEOFTHEMUNICIPAL VICEMAYOR\"; no requirements/checklist table is printed; the TOTAL row leaves the fee cell blank and prints \"56 minutes\"."
+}

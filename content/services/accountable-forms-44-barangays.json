@@ -1,0 +1,63 @@
+{
+  "id": "accountable-forms-44-barangays",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    34,
+    35
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of Accountable Forms to 44 Barangays",
+  "summary": "Sale and issuance of Accountable Forms 51 & 55 (Cash Tickets) to Barangay LGUs after remittance verification.",
+  "category": "tax-and-assessment",
+  "officeId": "treasurer",
+  "whoCanApply": "44 barangays of LGU-Ubay",
+  "requirements": [
+    {
+      "item": "Validated Deposit Slip with used ORs",
+      "whereToGet": "Barangay LGU"
+    },
+    {
+      "item": "Brgy. Treasurer's Remittance Report with the used CTC stubs/booklet",
+      "whereToGet": "Barangay LGU"
+    }
+  ],
+  "fees": [
+    {
+      "label": "AF # 51",
+      "amount": "P 105.00 (Step 1 prints P 155.00)"
+    },
+    {
+      "label": "Cash Tickets at P5",
+      "amount": "P 305.00 (Step 1 prints P 300)"
+    }
+  ],
+  "feesTotal": "AF # 51 - P 105.00; Cash Tickets at P5- P 305.00",
+  "steps": [
+    {
+      "action": "Fill up Request for Accountable Forms and wait for the Barangay Treasurer interview, remittance verification against used CTCs and ORs, and fee computation.",
+      "fee": "AF 51 - P 155.00; Cash Tickets at P5- P 300; CTC - None; Addt'l: P5/stub for the incidental expenses",
+      "time": "12 minutes (2 minutes + 10 minutes)"
+    },
+    {
+      "action": "Proceed to payment for issuance of Official Receipt.",
+      "fee": "AF # 51 - P 105.00; Cash Tickets at P5- P 305.00",
+      "time": "3 minutes"
+    },
+    {
+      "action": "Receive OR with the Accountable Forms and sign received in the logbook.",
+      "fee": "None",
+      "time": "5 minutes"
+    }
+  ],
+  "processingTime": "20 minutes",
+  "whereToGo": "Municipal Treasurer's Office, Ground Floor, Municipal Hall Main Building",
+  "relatedServiceIds": [],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 34–35, printed pp. 32–33): numbered VII (skipping VI), and Step 1 lists AF 51 P 155.00 / Cash Tickets P 300 (+ P5/stub incidental expenses) while Step 2 and Total state AF # 51 - P 105.00 and Cash Tickets at P5- P 305.00."
+}

@@ -1,0 +1,146 @@
+{
+  "id": "annual-budget-preparation-and-submission",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    25,
+    26,
+    27
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Annual Budget Preparation and Submission",
+  "summary": "Prepare, submit, consolidate, and defend annual department budget proposals for the Executive Budget submission to the Sangguniang Bayan.",
+  "category": "budget-and-accounting",
+  "officeId": "budget",
+  "whoCanApply": "All LGU-Ubay Department Heads, NGAs personnel assigned, And Civil Society Organization(CSO's)",
+  "requirements": [
+    {
+      "item": "Local Budget Preparation Form 1 (2 original copies)",
+      "whereToGet": "Municipal Budget Office / Municipal Treasurer / Municipal Accountant"
+    },
+    {
+      "item": "Local Budget Preparation Form 2 (2 original copies)",
+      "whereToGet": "All LGU department Heads"
+    },
+    {
+      "item": "Local Budget Preparation Form 2a (2 Original copies)",
+      "whereToGet": "All LGU department Heads"
+    },
+    {
+      "item": "Local Budget Preparation Form 3 (2 original copies)",
+      "whereToGet": "All LGU department Heads"
+    },
+    {
+      "item": "Local Budget Preparation Form 3a (2 original copies)",
+      "whereToGet": "All LGU department Heads"
+    },
+    {
+      "item": "Local Budget Preparation Form 4 (2 original copies)",
+      "whereToGet": "All LGU department Heads"
+    },
+    {
+      "item": "Local Budget Preparation Form 5 (2 original copies)",
+      "whereToGet": "Municipal Budget Office"
+    },
+    {
+      "item": "Local Budget Preparation Form 6 (2 original copies)",
+      "whereToGet": "Municipal Budget Office"
+    },
+    {
+      "item": "Local Budget Preparation Form 7 (2 original copies)",
+      "whereToGet": "Municipal Budget Office"
+    },
+    {
+      "item": "Project Procurement Management Plan (PPMP) (2 original copies)",
+      "whereToGet": "All LGU department Heads"
+    },
+    {
+      "item": "Project Proposal / POW / Cost Estimates (2 Original copies)",
+      "whereToGet": "Municipal Engineering's Office / All LGU Offices/Department"
+    },
+    {
+      "item": "Work and Financial Plan (2 original copies)",
+      "whereToGet": "All LGU department Heads"
+    },
+    {
+      "item": "Gender and Development Plan (1 original copy)",
+      "whereToGet": "GAD Focal Point"
+    },
+    {
+      "item": "Local Disaster Risk Reduction Management Plan (1 original copy)",
+      "whereToGet": "MDRRM Office"
+    },
+    {
+      "item": "Local Climate Change Action Plan (1 original copy)",
+      "whereToGet": "MPDC / MDRRMO"
+    },
+    {
+      "item": "Peace and Order Plan (1 original copy)",
+      "whereToGet": "MLGOO / MPOC"
+    },
+    {
+      "item": "Local Nutrition Action Plan (1 original copy)",
+      "whereToGet": "Mun. Health Office"
+    },
+    {
+      "item": "Annual Cultural Development Plan (1 original copy)",
+      "whereToGet": "Culture and Arts Council"
+    },
+    {
+      "item": "Indicative Annual Procurement Plan (1 original copy)",
+      "whereToGet": "BAC Secretariat"
+    },
+    {
+      "item": "List of PPAs for Senior Citizens and Person with Disabilities (1 original copy)",
+      "whereToGet": "MSWD Office"
+    },
+    {
+      "item": "List of PPAs for the Local Council for the Protection of Children (1 original copy)",
+      "whereToGet": "MSWD Office"
+    },
+    {
+      "item": "List of PPAs to Combat Acquired Immune Deficiency Syndrome (AIDS) (1 original Copy)",
+      "whereToGet": "Mun. Health Office"
+    },
+    {
+      "item": "List of PPAs to Address the Problem of Illegal Drugs (1 original copy)",
+      "whereToGet": "Mun. Anti-Drugs Council / MADAC"
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Receive the issuance of the Budget Call of the Local Chief Executive (LCE).",
+      "fee": "None",
+      "time": "1day"
+    },
+    {
+      "action": "Prepare budget proposals using the different Local Budget Preparation Forms with technical assistance from the Municipal Budget Office.",
+      "fee": "None",
+      "time": "30days"
+    },
+    {
+      "action": "Submit the Budget Proposal to the Municipal Budget Office with required attachments for receiving, review, and consolidation.",
+      "fee": "None",
+      "time": "31 days (1day + 30days)"
+    },
+    {
+      "action": "Attend, participate, and defend the concerned department's budget proposal at the Technical Budget Hearing, followed by preparation of LEP/BESF, LCE Budget Message, finalization of forms, and submission of the Executive Budget to the Sangguniang Bayan.",
+      "fee": "None",
+      "time": "48 days (15days + 15days + 2days + 15days + 1day)"
+    }
+  ],
+  "processingTime": "110days",
+  "whereToGo": "Municipal Budget Office",
+  "relatedServiceIds": [
+    "review-of-barangay-annual-supplemental-budget"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 25–27, printed pp. 23–25): writes \"MUNICIPALBUDGETOFFICE\" and omits spaces in several checklist and step headings."
+}

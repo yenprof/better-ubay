@@ -1,0 +1,49 @@
+{
+  "id": "mayors-clearance",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    12
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Securing Mayor's Clearance",
+  "summary": "Request a Mayor's Clearance by submitting the requirements, paying the fee at the Municipal Treasurer's Office, and obtaining the Mayor's approval and signature.",
+  "category": "permits-and-clearances",
+  "officeId": "mayor",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [
+    {
+      "label": "Payment (Step 2)",
+      "amount": "100"
+    }
+  ],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit the requirements to the receiving clerk for checking of records and issuance of the order of payment.",
+      "fee": "None",
+      "time": "2 minutes"
+    },
+    {
+      "action": "Proceed to the Municipal Treasurer's Office for payment and receive the Official Receipt.",
+      "fee": "100",
+      "time": "2 minutes"
+    },
+    {
+      "action": "Speak to the Mayor for approval and wait for the clearance to be prepared, approved, and signed.",
+      "fee": "None",
+      "time": "9 minutes (5 minutes + 2 minutes + 2 minutes)"
+    }
+  ],
+  "processingTime": null,
+  "whereToGo": "Office of the Municipal Mayor and Municipal Treasurer's Office",
+  "relatedServiceIds": [],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 12, printed p. 10): no requirements/checklist table, Who may avail row, claim step, or TOTAL row is printed; Step 2 fee is printed as \"100\" and processing time as \"2 minute\"; the sum of printed step times is 13 minutes."
+}

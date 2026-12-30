@@ -1,0 +1,67 @@
+{
+  "id": "pre-audit-monetization-claims",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    144
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Pre-Audit and Certification on Claims — Monetization",
+  "summary": "Submit leave monetization claim documents for pre-audit and certification at the Municipal Accounting Office.",
+  "category": "budget-and-accounting",
+  "officeId": "accounting",
+  "whoCanApply": "LGU Personnel",
+  "requirements": [
+    {
+      "item": "Leave Application form",
+      "whereToGet": "HRMO",
+      "group": "Submit the following"
+    },
+    {
+      "item": "Letter Request for monetization",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Certification from HR",
+      "whereToGet": "HRMO",
+      "group": "Submit the following"
+    },
+    {
+      "item": "Medical Certificate - sick leave",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Disbursement Voucher",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "OBR",
+      "whereToGet": "MBO",
+      "group": "Submit the following"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit all the supporting documents for review.",
+      "fee": "none",
+      "time": "5 minutes"
+    }
+  ],
+  "processingTime": "5 minutes",
+  "whereToGo": "Municipal Accounting Office",
+  "relatedServiceIds": [
+    "issuance-of-cs-form-no-6-application-of-leave-through-hris",
+    "pre-audit-honorarium-payroll-claims"
+  ]
+}

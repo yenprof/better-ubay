@@ -1,0 +1,39 @@
+{
+  "id": "issuance-of-certifications-employment-annual-salary-accumulated-leave-credits-awol",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    23
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of Certifications (Employment/ Annual Salary, Accumulated Leave Credits/AWOL)",
+  "summary": "Request certifications such as employment, annual salary, or accumulated leave credits/AWOL, then wait for the certification to be printed, reviewed and signed by the HRMO, and released.",
+  "category": "human-resources",
+  "officeId": "hrmdo",
+  "whoCanApply": null,
+  "requirements": null,
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Request certification of employment or another listed certification; wait for the office to interview the official or employee, print the certification as requested for checking by the concerned official or employee, submit the application to the HRMO for review and signature, and record it in the logbook.",
+      "fee": "None",
+      "time": "30 minutes (5 minutes + 10 minutes + 15 minutes)"
+    },
+    {
+      "action": "Receive the duly signed certification; the office releases the certification and records it in the logbook.",
+      "fee": "None",
+      "time": "5 minutes"
+    }
+  ],
+  "processingTime": "35 minutes",
+  "whereToGo": "Office of the Human Resource Management and Development (HRMD)",
+  "relatedServiceIds": [],
+  "sourceNote": "Printed from the Citizen's Charter PDF (p. 23, printed p. 21): no office/classification/type block, Who may avail row, or requirements/checklist table is printed; heading prints \"Employment/ Annual Salary\" with a space after the slash and \"Accumulated Leave Credits/AWOL\"; the printed TOTAL row reads \"None\" and \"35 minutes\"."
+}

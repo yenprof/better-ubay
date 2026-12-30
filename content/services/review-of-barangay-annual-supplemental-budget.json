@@ -1,0 +1,126 @@
+{
+  "id": "review-of-barangay-annual-supplemental-budget",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    28,
+    29,
+    30
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Review of Barangay Annual / Supplemental Budget",
+  "summary": "Submit a Barangay Annual or Supplemental Budget to the Municipal Budget Office for review and endorsement to the Sangguniang Bayan.",
+  "category": "budget-and-accounting",
+  "officeId": "budget",
+  "whoCanApply": "Barangay Officials",
+  "requirements": [
+    {
+      "item": "Transmittal Letter (3 Sets: 1 original copy, 2 Certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "Appropriation Ordinance (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "Brgy Budget Pre Form 01 (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "Brgy Budget Pre Form 02 (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "Brgy Budget Pre Form 2a (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "Brgy Budget Pre Form 03 (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "Brgy Budget Pre Form 04 (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "Annual Investment Plan (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "BDC Resolution (AIP) (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "Brgy Council Resolution (AIP) (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "ABYIP - SK (3 Sets: 1 original copy, 2 Certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "SK Resolution (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "SK Annual Budget (3 Sets: 1 original copy, 2 Certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "5% BDRRM Fund Work & Financial Plan (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "Financial Plan (3 Sets: 1 original copy, 2 Certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "BDRRMC resolution (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "BDC Resolution (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "Brgy Council Resolution (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    },
+    {
+      "item": "GAD PLAN (3 Sets: 1 original copy, 2 certified photocopies)",
+      "whereToGet": "Barangay Government concerned"
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "action": "Submit the 3 sets of Barangay Annual / Supplemental Budget for receiving, preliminary review, Review Letter preparation, and forwarding to the Office of the Sangguniang Bayan Secretary (or notice of deficiency if incomplete).",
+      "fee": "None",
+      "time": "28 days and 3 minutes (3minutes + 20days + 3days + 1day + 1day)"
+    },
+    {
+      "action": "If there are deficiencies, report to the Office of the Municipal Budget Officer to verify and comply with the deficiency/ies while the review day count is paused.",
+      "fee": "None",
+      "time": "1day"
+    },
+    {
+      "action": "Resubmit the 3 sets of Barangay Annual / Supplemental Budget for final review, Review Letter preparation, and forwarding to the Office of the Sangguniang Bayan Secretary.",
+      "fee": "None",
+      "time": "24 days (20days + 3days + 1day)"
+    }
+  ],
+  "processingTime": "50 days and 3minutes",
+  "whereToGo": "Municipal Budget Office and Office of the Sangguniang Bayan Secretary",
+  "relatedServiceIds": [
+    "annual-budget-preparation-and-submission",
+    "review-of-barangay-ordinances"
+  ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 28–30, printed pp. 26–28): heading writes \"2. REVIEWTHEBARANGAYANNUAL/SUPPLEMENTALBUDGET\", item 14 prints \"5%BDRRMFund Work&,\", and step times sum to 53 days and 3 minutes while the printed Total states \"50 days and 3minutes\"."
+}

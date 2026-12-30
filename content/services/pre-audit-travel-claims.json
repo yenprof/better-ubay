@@ -1,0 +1,71 @@
+{
+  "id": "pre-audit-travel-claims",
+  "status": "draft",
+  "verification": "unverified",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    142
+  ],
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Pre-Audit and Certification on Claims — Travel",
+  "summary": "Submit travel claim supporting documents for pre-audit and certification at the Municipal Accounting Office.",
+  "category": "budget-and-accounting",
+  "officeId": "accounting",
+  "whoCanApply": "All government employees",
+  "requirements": [
+    {
+      "item": "Travel Order",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Communication",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Appearance",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Certificate of travel completed Appendix A & B",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Tickets/Receipts",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "Disbursement Voucher",
+      "whereToGet": null,
+      "group": "Submit the following"
+    },
+    {
+      "item": "OBR",
+      "whereToGet": null,
+      "group": "Submit the following"
+    }
+  ],
+  "fees": [],
+  "feesTotal": null,
+  "steps": [
+    {
+      "action": "Submit all the supporting documents for review.",
+      "fee": "none",
+      "time": "5 minutes"
+    }
+  ],
+  "processingTime": "5 minutes",
+  "whereToGo": "Municipal Accounting Office",
+  "relatedServiceIds": [
+    "pre-audit-communication-claims"
+  ]
+}
