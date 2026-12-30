@@ -10,7 +10,7 @@ import {
 import { Form, Link } from '../components/RouteTransition';
 import EmergencyStrip from '../components/EmergencyStrip';
 import UbayMark from '../components/UbayMark';
-import { loadPublishedServices } from '../data/browser/services';
+import { popularServices } from '../data/browser/popularServices';
 import { useI18n } from '../i18n/useI18n';
 
 const CivicMap = lazy(() => import('../components/CivicMap'));
@@ -42,10 +42,6 @@ export default function Home() {
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
-
-  const popularServices = loadPublishedServices()
-    .sort((first, second) => first.title.localeCompare(second.title))
-    .slice(0, 4);
 
   const publicAreas = [
     {
