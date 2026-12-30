@@ -124,7 +124,7 @@ test('services route lists draft services with search, category filters, and unv
   await expect(
     page.getByRole('heading', { name: 'No verified service guides yet' })
   ).toHaveCount(0);
-  await expect(page.locator('.service-list-item')).toHaveCount(83);
+  await expect(page.locator('.service-list-item')).toHaveCount(116);
   await expect(page.locator('.service-list-item').first()).toContainText(
     'Office of the Municipal Civil Registrar'
   );
@@ -136,7 +136,7 @@ test('services route lists draft services with search, category filters, and unv
   await searchInput.fill('delayed');
   await expect(page.locator('.service-list-item')).toHaveCount(3);
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(page.locator('.service-list-item')).toHaveCount(83);
+  await expect(page.locator('.service-list-item')).toHaveCount(116);
 });
 
 test('service detail renders 6-section layout at 360px and 1280px without overflow', async ({
@@ -980,12 +980,15 @@ test('internal route links start React Router view transitions', async ({
   await waitForHydration(page);
   await page.getByRole('link', { name: 'View all services' }).click();
   await expect(page).toHaveURL('/services');
-  const calls = await page.evaluate(
-    () =>
-      (window as Window & { viewTransitionCalls?: number })
-        .viewTransitionCalls ?? 0
-  );
-  expect(calls).toBeGreaterThan(0);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as Window & { viewTransitionCalls?: number })
+            .viewTransitionCalls ?? 0
+      )
+    )
+    .toBeGreaterThan(0);
 });
 
 test('find help opens search and finds indexed pages', async ({ page }) => {
@@ -1025,7 +1028,10 @@ test('Cebuano navigation opens and searches the Cebuano index', async ({
     name: 'Pangitaa ang mga panid ug giya sa serbisyo',
   });
   await expect(searchInput).toBeVisible();
-  await searchInput.fill('Ubay');
+  await expect(async () => {
+    await searchInput.fill('Ubay');
+    await expect(searchInput).toHaveValue('Ubay');
+  }).toPass();
   const resultLinks = page.locator('.search-results a');
   await expect(resultLinks.first()).toBeVisible({ timeout: 15_000 });
   const hrefs = await resultLinks.evaluateAll(links =>

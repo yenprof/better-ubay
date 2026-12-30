@@ -3504,9 +3504,41 @@ main {
   .official-details dd,
   .official-list-item,
   .official-list-entry,
+  .official-sources,
+  .official-sources li,
+  .official-sources a,
+  .directory-card h2,
+  .directory-card span,
   .trust-section h2,
   .trust-section > div {
     overflow-wrap: anywhere;
+  }
+
+  .directory-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .directory-card {
+    min-width: 0;
+    padding: 16px 14px;
+    gap: 10px;
+  }
+
+  .directory-card > div,
+  .official-list-entry > div,
+  .official-details dd,
+  .official-sources,
+  .official-sources li {
+    min-width: 0;
+  }
+
+  .directory-card svg {
+    flex: none;
+  }
+
+  .official-list-entry,
+  .official-details {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .trust-section h2 {
