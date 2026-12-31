@@ -1174,9 +1174,7 @@ test('homepage shows only published services and keeps the search in the mobile 
   await expect(page.locator('.hero-services-empty')).toContainText(
     'No verified service guides yet'
   );
-  await expect(page.locator('.home-fact-strip')).toContainText(
-    'Not yet verified'
-  );
+  await expect(page.locator('.municipality-overview')).toContainText('82,179');
   await expect(page.locator('.hero-mark')).toBeHidden();
 
   await page.goto('/ceb');
@@ -1185,9 +1183,7 @@ test('homepage shows only published services and keeps the search in the mobile 
   await expect(page.locator('.hero-services-empty')).toContainText(
     'Wala pa napamatud-ang giya sa serbisyo'
   );
-  await expect(page.locator('.home-fact-strip')).toContainText(
-    'Wala pa mapamatud-i'
-  );
+  await expect(page.locator('.municipality-overview')).toContainText('82,179');
   await expect(page.locator('.emergency-strip')).toBeInViewport();
 
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -1216,6 +1212,39 @@ test('homepage defers the map until it approaches the viewport', async ({
 
   await page.locator('.map-loading').scrollIntoViewIfNeeded();
   await expect(page.locator('.civic-live')).toBeVisible();
+});
+
+test('homepage shows four sourced municipal statistics', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+
+  const overview = page.locator('.municipality-overview');
+  await expect(
+    overview.getByRole('heading', { name: 'Ubay at a Glance' })
+  ).toBeVisible();
+  await expect(overview.locator('.stat-card')).toHaveCount(4);
+  await expect(overview).toContainText('82,179');
+  await expect(overview).toContainText('44');
+  await expect(overview).toContainText('1st Class');
+  await expect(overview).toContainText('335.06 km²');
+  await expect(overview).toContainText('July 1, 2024');
+  await expect(overview.locator('.stat-card-reference')).toHaveCount(4);
+  await expect(overview.locator('.stat-card-reference').nth(0)).toHaveAttribute(
+    'href',
+    'https://psa.gov.ph/classification/psgc/barangays/0701246000'
+  );
+  await expect(overview.locator('.stat-card-reference').nth(3)).toHaveAttribute(
+    'href',
+    'https://rsso07.psa.gov.ph/content/highlights-population-municipality-ubay-based-results-2020-census-population-and-housing'
+  );
+  await expect(overview.locator('.population-comparison')).toHaveCount(0);
+  await expect(overview.locator('.municipality-map-figure')).toHaveCount(0);
+  await expect(overview.locator('.stat-card-grid')).toHaveCSS(
+    'grid-template-columns',
+    /.+ .+/
+  );
 });
 
 test('homepage motion respects reduced-motion preferences', async ({ page }) => {

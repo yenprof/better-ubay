@@ -2,9 +2,10 @@
 
 Missing or unverified civic facts. Add a source, then have a human review before publishing.
 
-## Homepage fact strip
+## Homepage municipal statistics
 
-- No source-backed municipal facts have been selected for the homepage yet. Keep the strip at "Not yet verified" until the maintainer supplies values and source links and a human review is complete.
+- The homepage overview uses source-backed totals: 2024 population 82,179, 44 barangays, and income class 1st from the [PSA PSGC Ubay profile](https://psa.gov.ph/classification/psgc/barangays/0701246000) (updated 2025-07-31); approximate land area 335.06 km² from the [PSA 2020 CPH highlights for Ubay](https://rsso07.psa.gov.ph/content/highlights-population-municipality-ubay-based-results-2020-census-population-and-housing) (published 2022-10-04; area based on the 2013 LMB masterlist). The population card gives the July 1, 2024 census reference date. Direct fetches of both PSA pages returned HTTP 403 on 2027-01-01; values were cross-checked against the indexed official page results.
+- Do not reuse the previous 25,306.331-hectare PPDO land-classification figure as total municipal area; it differs from PSA's approximate 335.06 km² figure and its scope needs reconciliation before precision is claimed.
 
 ## Barangays
 
@@ -12,7 +13,7 @@ Missing or unverified civic facts. Add a source, then have a human review before
 - Barangay names and PSGC codes cite `psa-psgc-ubay-barangays` ([PSA PSGC barangays of Ubay](https://psa.gov.ph/classification/psgc/barangays/0701246000), retrieved 2026-12-28). The official PSA page returned HTTP 403 during collection; all 44 codes were cross-checked through a PSA-derived API mirror (`https://psgc.billyjamesramos.com/api/v1/barangays?cityMunicipality=0701246000&limit=100`). Confirm against the official PSA publication before the next review.
 - Punong Barangay names, term labels, and known phone numbers cite `dilg-barangay-officials-directory` ([DILG Barangay Officials Directory](https://dilg.gov.ph/barangay-officials-directory), retrieved 2026-12-28) using the maintainer-supplied export `official-list_07_2026-12-28.xlsx` (44 Ubay Punong Barangay rows; not committed to the repository). Only Punong Barangay rows are recorded; term-in-position data (`1ST`/`2ND`/`3RD`) and all non-captain rows were excluded. The export's `BARANGAY TEL NO.` column contains distinct per-official contact values despite its header: 11 captain rows have valid 11-digit numbers (formatted `09XX XXX XXXX`) and 33 are blank, `0`, or `N/A` and stored as `phone: null` (shown as "Not yet verified"). Non-captain phone numbers were excluded.
 - Names keep source spellings (`Amora, Franciso Boybanting`; `Sarabosing, Benjamen Jr. Boybanting`) and terms show only the first-to-last year text (`2023 - 2028`). Captains set `officeId: null`, `barangayId`, `phone` (11 known, 33 null), `termStart: null`, `termEnd: null`, `termText: "2023 - 2028"`, and `holdover: true`.
-- Cebuano interface copy through 2026-12-29 was approved by the maintainer (`reviewedBy: "@yenprof"`, `reviewedAt: "2026-12-29"`). New Cebuano strings added on 2026-12-31 (office directory groups, feedback/complaints page, category labels, extended service/office labels) reset `cebCopyReview` to `unreviewed`; draft labels remain visible until a human re-approves the catalog.
+- Cebuano interface copy through 2026-12-29 was approved by the maintainer (`reviewedBy: "@yenprof"`, `reviewedAt: "2026-12-29"`). New Cebuano strings added on 2026-12-31 (office directory groups, feedback/complaints page, category labels, extended service/office labels) and 2027-01-01 (municipal statistics overview) reset `cebCopyReview` to `unreviewed`; draft labels remain visible until a human re-approves the catalog.
 
 ## Municipal officials
 

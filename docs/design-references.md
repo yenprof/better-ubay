@@ -4,6 +4,17 @@ Checked 2026-12-27. References inform principles only; no page text, code,
 layout, images, or branding are copied. The logo palette comes from the
 user-supplied Better Ubay assets, not these references.
 
+## Homepage statistical overview — 2027-01-01
+
+### Better Marikina — Marikina at a Glance
+
+- URL: https://www.bettermarikina.org/
+- Observed: The text view presents a short “Marikina at a Glance” section with four statistics; each figure has a concise category and source/year context.
+- Principle: Keep the overview to a small set of prominent figures, with provenance visible next to each value.
+- Why it suits Ubay: Residents can scan municipality-wide population, barangay count, income class, and land area without opening a separate data page.
+- Rejected: Marikina-specific values, destinations, icons, wording, layout details, and branding; the existing Ubay map remains separate and unchanged.
+- License/use: No content, code, images, or branding reused; reference used for information hierarchy only.
+
 The browser renderer opened GOV.UK but returned `ERR_FAILED` for USA.gov, the
 National Museum, and USWDS. Their text was readable through page fetches, so
 the notes below are limited to retrieved content and component examples, not

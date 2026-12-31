@@ -987,6 +987,99 @@ main {
   gap: 16px;
 }
 
+.municipality-overview .section-lede {
+  max-width: 420px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.stat-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stat-card {
+  min-width: 0;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--blue);
+  background: #fff;
+}
+
+.stat-card-icon {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 14px;
+  color: var(--blue);
+}
+
+.stat-card-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.stat-card-value {
+  margin-top: 7px;
+  color: var(--navy-deep);
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 40px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.stat-card-value small {
+  font-family: var(--font-body);
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.stat-card-reference {
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--navy);
+  font-size: 12px;
+  line-height: 1.4;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+
+.stat-card-reference:hover {
+  text-decoration-color: currentColor;
+}
+
+.stat-card-reference:focus-visible {
+  border-radius: 2px;
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.municipality-overview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.municipality-overview-footer p {
+  margin: 0;
+}
+
 .public-card {
   min-height: 280px;
   display: flex;
@@ -3552,6 +3645,21 @@ main {
     align-items: start;
   }
 
+  .municipality-overview .section-heading {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stat-card {
+    min-height: 176px;
+    padding: 18px;
+  }
+
+  .municipality-overview-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .section-heading h2,
   .notice-section h2 {
     font-size: 32px;
@@ -3583,6 +3691,10 @@ main {
 
   .notice-inner .button {
     grid-row: auto;
+  }
+
+  .stat-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .public-grid,
@@ -3623,6 +3735,10 @@ main {
 }
 
 @media (max-width: 320px) {
+  .stat-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .button {
     white-space: normal;
   }

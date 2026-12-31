@@ -1,10 +1,8 @@
 export const MUNICIPALITY_POPULATION_2024 = 82_179;
 export const MUNICIPALITY_POPULATION_2020 = 81_799;
 export const MUNICIPALITY_BARANGAY_COUNT = 44;
-export const MUNICIPALITY_LAND_AREA_HECTARES = 25_306.331;
+export const MUNICIPALITY_LAND_AREA_SQUARE_KILOMETERS = 335.06;
 export const MUNICIPALITY_INCOME_CLASS = '1st Class';
-export const MUNICIPALITY_PROVINCE = 'Bohol';
-export const MUNICIPALITY_REGION = 'Central Visayas';
 export const CENSUS_REFERENCE_DATE = '2024-07-01';
 
 export function populationChange(
