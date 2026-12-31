@@ -92,9 +92,6 @@ export default function MunicipalityOverview({
             </article>
           );
         })}
-      </div>
-
-      <div className="municipality-overview-footer">
         <Link className="text-link" to={to('/barangays')}>
           {municipality.viewBarangays}
         </Link>
