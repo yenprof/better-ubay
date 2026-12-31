@@ -498,6 +498,10 @@ export const enMessages = {
   population2024: '2024 population',
   population2020: '2020 population',
   populationChange: 'Change, 2020–2024',
+  populationCardReference: 'PSA 2024 POPCEN · July 1, 2024',
+  population2020CardReference: 'PSA 2020 CPH',
+  populationChangeCardReference: 'PSA 2020 CPH & 2024 POPCEN',
+  landAreaCardReference: 'Bohol PPDO · Land Classification – Ubay',
   censusReferenceDate: 'Census reference date',
   urbanRural: 'Urban/rural',
   urban: 'Urban',
@@ -529,9 +533,7 @@ export const enMessages = {
   mapGeometryUnavailable:
     'No verified geographic boundary is available for {barangayName} yet.',
   mapFallbackCaption:
-    'The interactive boundary map is unavailable for this barangay. The reference details below come from the barangay record.',
-  mapFactsTitle: 'Barangay reference',
-  barangayName: 'Barangay',
+    'The interactive boundary map is unavailable for this barangay. The barangay details on this page come from the barangay record.',
   suggestCorrection: 'Suggest a correction',
 },
   directory: {

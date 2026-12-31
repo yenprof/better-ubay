@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n/useI18n';
 import { formatMessage } from '../i18n/locale';
-import { hectaresToSquareKilometers } from '../domain/barangayStats';
 import {
   findUbayBarangayBoundary,
   type UbayBarangayBoundaryCollection,
@@ -18,7 +17,6 @@ const BarangayBoundaryMap = lazy(loadBoundaryMapModule);
 export default function BarangayMap({ barangay }: { barangay: Barangay }) {
   const { messages } = useI18n();
   const page = messages.barangayDetail;
-  const numberFormat = new Intl.NumberFormat('en-PH');
   const [shouldLoadMap, setShouldLoadMap] = useState(false);
   const [boundaries, setBoundaries] =
     useState<UbayBarangayBoundaryCollection | null>(null);
@@ -188,29 +186,6 @@ export default function BarangayMap({ barangay }: { barangay: Barangay }) {
         </figcaption>
       </figure>
       <p className="map-note">{page.mapNote}</p>
-      <div className="barangay-map-facts">
-        <h3>{page.mapFactsTitle}</h3>
-        <dl>
-          <dt>{page.barangayName}</dt>
-          <dd>{barangay.name}</dd>
-          <dt>{page.psgcCode}</dt>
-          <dd>{barangay.psgcCode}</dd>
-          <dt>{page.correspondenceCode}</dt>
-          <dd>{barangay.correspondenceCode}</dd>
-          <dt>{page.population2024}</dt>
-          <dd>{numberFormat.format(barangay.population2024)}</dd>
-          <dt>{page.landArea}</dt>
-          <dd>
-            {numberFormat.format(barangay.landAreaHectares)} ha (
-            {hectaresToSquareKilometers(barangay.landAreaHectares).toFixed(5)}{' '}
-            km²)
-          </dd>
-          <dt>{page.urbanRural}</dt>
-          <dd>
-            {barangay.urbanRural === 'urban' ? page.urban : page.rural}
-          </dd>
-        </dl>
-      </div>
     </section>
   );
 }

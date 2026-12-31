@@ -850,6 +850,63 @@ test('barangay detail displays Punong Barangay, term, and sources', async ({
   await expect(sources).toContainText('DILG Barangay Officials Directory');
   await expect(sources).toContainText('PSGC');
 
+  const demography = page.locator('.barangay-demography');
+  await expect(
+    demography.getByRole('heading', { name: 'Population and land' })
+  ).toBeVisible();
+  const cards = demography.locator('.barangay-stat-card');
+  await expect(cards).toHaveCount(4);
+  await expect(cards.nth(0)).toContainText('2024 population');
+  await expect(cards.nth(0)).toContainText('1,794');
+  await expect(
+    cards.nth(0).getByRole('link', { name: /PSA 2024 POPCEN/ })
+  ).toHaveAttribute(
+    'href',
+    'https://statistics.bettergov.ph/datasets/2c23084fb2da9a5c6c62'
+  );
+  await expect(cards.nth(1)).toContainText('2020 population');
+  await expect(cards.nth(1)).toContainText('1,746');
+  await expect(cards.nth(1)).toContainText('PSA 2020 CPH');
+  await expect(cards.nth(1).getByRole('link')).toHaveCount(0);
+  await expect(cards.nth(2)).toContainText('Change, 2020–2024');
+  await expect(cards.nth(2)).toContainText('+48');
+  await expect(cards.nth(2)).toContainText('+2.75%');
+  await expect(cards.nth(2).getByRole('link')).toHaveCount(0);
+  await expect(cards.nth(3)).toContainText('Land area');
+  await expect(cards.nth(3)).toContainText('368.967');
+  await expect(cards.nth(3)).toContainText('ha');
+  await expect(cards.nth(3)).toContainText('3.68967 km²');
+  await expect(
+    cards.nth(3).getByRole('link', { name: /Bohol PPDO/ })
+  ).toHaveAttribute(
+    'href',
+    'https://ppdo.bohol.gov.ph/maps/municipal-maps/2nd-district/ubay/thematic-maps/land-classification-map/'
+  );
+  await expect(demography).toContainText('Census reference date');
+  await expect(demography).toContainText('July 1, 2024');
+  await expect(demography).toContainText('Rural');
+  await expect(demography).toContainText('071246001');
+  await expect(page.locator('.service-detail-main .barangay-map-section')).toHaveCount(
+    1
+  );
+  const layoutOrder = await page.evaluate(() => {
+    const demographyNode = document.querySelector('.barangay-demography');
+    const mapNode = document.querySelector('.barangay-map-section');
+    const detailsNode = document.querySelector('.barangay-details');
+    if (!demographyNode || !mapNode || !detailsNode) return null;
+    return {
+      statsBeforeMap: Boolean(
+        demographyNode.compareDocumentPosition(mapNode) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      ),
+      mapBeforeDetails: Boolean(
+        mapNode.compareDocumentPosition(detailsNode) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      ),
+    };
+  });
+  expect(layoutOrder).toEqual({ statsBeforeMap: true, mapBeforeDetails: true });
+
   await page.goto('/barangays/benliw');
   const benliwDetails = page.locator('.barangay-details');
   await expect(benliwDetails).toContainText('Vallecera, Jaylord Laguerta');
@@ -932,11 +989,6 @@ test('barangay boundary map lazy-loads only the Ubay dataset and supports zoom a
     attribution.getByRole('link', { name: 'OpenStreetMap' })
   ).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright');
 
-  const facts = section.locator('.barangay-map-facts');
-  await expect(facts).toContainText('Achila');
-  await expect(facts).toContainText('0701246001');
-  await expect(facts).toContainText('1,794');
-  await expect(facts).toContainText('368.967 ha (3.68967 km²)');
   await expect(page.locator('.barangay-demography')).toBeVisible();
   await expect(page.locator('.service-detail-aside')).toContainText(
     'DILG Barangay Officials Directory'
@@ -1152,9 +1204,7 @@ test('barangay boundary map falls back cleanly when data fails', async ({
   await expect(section.locator('.barangay-map-caption')).toContainText(
     'interactive boundary map is unavailable'
   );
-  await expect(section.locator('.barangay-map-facts')).toContainText(
-    '0701246001'
-  );
+  await expect(page.locator('.barangay-demography')).toContainText('368.967');
   await expect(page.locator('.barangay-details')).toContainText('0701246001');
 });
 

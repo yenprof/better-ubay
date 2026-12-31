@@ -517,6 +517,10 @@ export const cebMessages: Messages = {
   population2024: 'Populasyon 2024',
   population2020: 'Populasyon 2020',
   populationChange: 'Pagbag-o, 2020–2024',
+  populationCardReference: 'PSA 2024 POPCEN · 1 Hulyo 2024',
+  population2020CardReference: 'PSA 2020 CPH',
+  populationChangeCardReference: 'PSA 2020 CPH ug 2024 POPCEN',
+  landAreaCardReference: 'Bohol PPDO · Land Classification – Ubay',
   censusReferenceDate: 'Petsa sa reperensya sa census',
   urbanRural: 'Urban/rural',
   urban: 'Urban',
@@ -548,9 +552,7 @@ export const cebMessages: Messages = {
   mapGeometryUnavailable:
     'Wala pa napamatud-i nga geograpikong utlanan para sa {barangayName}.',
   mapFallbackCaption:
-    'Wala available ang interaktibo nga mapa sa utlanan para niini nga barangay. Ang mga detalye sa reperensya sa ubos gikan sa rekord sa barangay.',
-  mapFactsTitle: 'Reperensya sa barangay',
-  barangayName: 'Barangay',
+    'Wala available ang interaktibo nga mapa sa utlanan para niini nga barangay. Ang mga detalye sa barangay niini nga panid gikan sa rekord sa barangay.',
   suggestCorrection: 'Magsugyot og koreksyon',
 },
   directory: {

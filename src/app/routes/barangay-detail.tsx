@@ -66,6 +66,12 @@ export default function BarangayDetailRoute() {
   const sources: Source[] = loadSources().filter(source =>
     sourceIds.has(source.id)
   );
+  const populationSource = sources.find(
+    source => source.id === 'psa-2024-census-ubay-barangays'
+  );
+  const landSource = sources.find(
+    source => source.id === 'ppdo-bohol-land-classification-ubay'
+  );
   const reviewDate = barangay.lastReviewed
     ? new Date(barangay.lastReviewed).toLocaleDateString(dateLocale(locale))
     : null;
@@ -84,8 +90,16 @@ export default function BarangayDetailRoute() {
         </p>
       </div>
 
-      <div className="service-detail-grid">
+      <BarangayDemography
+        barangay={barangay}
+        populationSourceUrl={populationSource?.url ?? null}
+        landSourceUrl={landSource?.url ?? null}
+      />
+
+      <div className="service-detail-grid barangay-detail-grid">
         <div className="service-detail-main">
+          <BarangayMap barangay={barangay} />
+
           <section className="service-detail-section">
             <h2>{page.detailsHeading}</h2>
             <dl className="barangay-details">
@@ -115,8 +129,6 @@ export default function BarangayDetailRoute() {
               <dd>{captain?.termText ?? notYetVerified}</dd>
             </dl>
           </section>
-
-          <BarangayDemography barangay={barangay} />
         </div>
 
         <aside className="service-detail-aside">
@@ -156,8 +168,6 @@ export default function BarangayDetailRoute() {
             </Link>
           </section>
         </aside>
-
-        <BarangayMap barangay={barangay} />
       </div>
     </article>
   );
