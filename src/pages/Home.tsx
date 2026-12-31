@@ -3,12 +3,12 @@ import {
   ArrowRight,
   Building2,
   Landmark,
-  Search,
   Scale,
   ShieldAlert,
 } from 'lucide-react';
-import { Form, Link } from '../components/RouteTransition';
+import { Link } from '../components/RouteTransition';
 import EmergencyStrip from '../components/EmergencyStrip';
+import SearchBox from '../components/SearchBox';
 import UbayMark from '../components/UbayMark';
 import { popularServices } from '../data/browser/popularServices';
 import { useI18n } from '../i18n/useI18n';
@@ -17,7 +17,6 @@ const CivicMap = lazy(() => import('../components/CivicMap'));
 
 export default function Home() {
   const { messages, to } = useI18n();
-  const searchId = useId();
   const taskHeadingId = useId();
   const [shouldLoadMap, setShouldLoadMap] = useState(false);
   const mapSectionRef = useRef<HTMLDivElement>(null);
@@ -99,27 +98,11 @@ export default function Home() {
             <p className="hero-description">
               {messages.home.hero.description}
             </p>
-            <Form
-              className="home-search"
-              action={to('/search')}
-              method="get"
-              role="search"
-            >
-              <label htmlFor={searchId}>{messages.searchPage.formLabel}</label>
-              <div className="home-search-control">
-                <input
-                  id={searchId}
-                  type="search"
-                  name="q"
-                  placeholder={messages.searchPage.placeholder}
-                  autoComplete="off"
-                />
-                <button type="submit">
-                  <Search aria-hidden />
-                  <span>{messages.searchPage.kicker}</span>
-                </button>
-              </div>
-            </Form>
+            <SearchBox
+              variant="hero"
+              label={messages.searchPage.formLabel}
+              placeholder={messages.searchPage.placeholder}
+            />
 
             <section
               className="hero-services"

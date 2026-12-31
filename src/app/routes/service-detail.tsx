@@ -50,6 +50,18 @@ function normalizeStep(entry: string | ServiceStep): ServiceStep {
   return entry;
 }
 
+function formatPageLabel(
+  pages: number[] | null | undefined,
+  singular: string,
+  plural: string
+): string | null {
+  const range = formatPdfPages(pages);
+  if (!range || !pages) return null;
+  return formatMessage(pages.length === 1 ? singular : plural, {
+    pages: range,
+  });
+}
+
 function normalizeFee(entry: string | ServiceFee): ServiceFee {
   if (typeof entry === 'string') {
     return { label: entry };
@@ -136,16 +148,16 @@ export default function ServiceDetailRoute() {
   const reviewDate = service.lastReviewed
     ? new Date(service.lastReviewed).toLocaleDateString(dateLocale(locale))
     : null;
-  const pdfPageRange = formatPdfPages(service.sourcePdfPages);
-  const pdfPageLabel =
-    pdfPageRange && service.sourcePdfPages
-      ? formatMessage(
-          service.sourcePdfPages.length === 1
-            ? page.pdfPageSingular
-            : page.pdfPagePlural,
-          { pages: pdfPageRange }
-        )
-      : null;
+  const pdfPageLabel = formatPageLabel(
+    service.sourcePdfPages,
+    page.pdfPageSingular,
+    page.pdfPagePlural
+  );
+  const printedPageLabel = formatPageLabel(
+    service.printedCharterPages,
+    page.printedCharterPageSingular,
+    page.printedCharterPagePlural
+  );
 
   const keyFee =
     service.feesTotal ??
@@ -209,6 +221,18 @@ export default function ServiceDetailRoute() {
             {page.keyFacts}
           </h2>
           <dl className="service-key-facts">
+            {service.classification && (
+              <div>
+                <dt>{page.classification}</dt>
+                <dd>{service.classification}</dd>
+              </div>
+            )}
+            {service.transactionType && (
+              <div>
+                <dt>{page.transactionType}</dt>
+                <dd>{service.transactionType}</dd>
+              </div>
+            )}
             <div>
               <dt>{page.fee}</dt>
               <dd>{keyFee ?? notYetVerified}</dd>
@@ -256,6 +280,34 @@ export default function ServiceDetailRoute() {
                         <span className="service-check-item">
                           {requirement.item}
                         </span>
+                        {requirement.description && (
+                          <span className="service-check-where">
+                            {requirement.description}
+                          </span>
+                        )}
+                        {requirement.copies && (
+                          <span className="service-check-where">
+                            {page.requirementCopies}: {requirement.copies}
+                          </span>
+                        )}
+                        {requirement.originalOrPhotocopy && (
+                          <span className="service-check-where">
+                            {page.requirementOriginalOrPhotocopy}:{' '}
+                            {requirement.originalOrPhotocopy}
+                          </span>
+                        )}
+                        {requirement.conditions && (
+                          <span className="service-check-where">
+                            {page.requirementConditions}:{' '}
+                            {requirement.conditions}
+                          </span>
+                        )}
+                        {requirement.issuingAuthority && (
+                          <span className="service-check-where">
+                            {page.requirementIssuingAuthority}:{' '}
+                            {requirement.issuingAuthority}
+                          </span>
+                        )}
                         <span className="service-check-where">
                           {page.whereToGet}:{' '}
                           {requirement.whereToGet ?? notYetVerified}
@@ -280,12 +332,86 @@ export default function ServiceDetailRoute() {
           ) : (
             <ol className="service-steps">
               {steps.map((step, index) => (
-                <li key={`${step.action}-${index}`}>
+                <li key={`${step.clientAction ?? step.action ?? step.agencyAction}-${index}`}>
                   <span className="service-step-number" aria-hidden>
                     {index + 1}
                   </span>
                   <div className="service-step-body">
-                    <p className="service-step-action">{step.action}</p>
+                    {step.clientAction && (
+                      <div className="service-step-block">
+                        <p className="service-step-label">
+                          {page.clientAction}
+                        </p>
+                        <p className="service-step-action">
+                          {step.clientAction}
+                        </p>
+                      </div>
+                    )}
+                    {!step.clientAction && step.action && (
+                      <p className="service-step-action">{step.action}</p>
+                    )}
+                    {(step.agencyAction ||
+                      (step.agencyActions &&
+                        step.agencyActions.length > 0)) && (
+                      <div className="service-step-block">
+                        <p className="service-step-label">
+                          {page.agencyAction}
+                        </p>
+                        {step.agencyAction && (
+                          <p className="service-step-action">
+                            {step.agencyAction}
+                          </p>
+                        )}
+                        {step.agencyActions &&
+                          step.agencyActions.length > 0 && (
+                            <ol className="service-agency-actions">
+                              {step.agencyActions.map((agencyAction, actionIndex) => (
+                                <li
+                                  key={`${agencyAction.action}-${actionIndex}`}
+                                >
+                                  <p className="service-step-action">
+                                    {agencyAction.action}
+                                  </p>
+                                  {(agencyAction.fee ||
+                                    agencyAction.time ||
+                                    agencyAction.responsible) && (
+                                    <p className="service-step-meta">
+                                      {agencyAction.fee && (
+                                        <span>
+                                          <strong>{page.stepFee}:</strong>{' '}
+                                          {agencyAction.fee}
+                                        </span>
+                                      )}
+                                      {agencyAction.time && (
+                                        <span>
+                                          <strong>{page.stepTime}:</strong>{' '}
+                                          {agencyAction.time}
+                                        </span>
+                                      )}
+                                      {agencyAction.responsible && (
+                                        <span>
+                                          <strong>
+                                            {page.responsiblePersonnelShort}:
+                                          </strong>{' '}
+                                          {agencyAction.responsible}
+                                        </span>
+                                      )}
+                                    </p>
+                                  )}
+                                </li>
+                              ))}
+                            </ol>
+                          )}
+                      </div>
+                    )}
+                    {step.responsible && (
+                      <p className="service-step-meta">
+                        <span>
+                          <strong>{page.responsiblePersonnel}:</strong>{' '}
+                          {step.responsible}
+                        </span>
+                      </p>
+                    )}
                     {(step.fee || step.time) && (
                       <p className="service-step-meta">
                         {step.fee && (
@@ -432,6 +558,7 @@ export default function ServiceDetailRoute() {
                       {source.publisher}
                       {source.documentDate && ` — ${source.documentDate}`}
                       {pdfPageLabel && ` · ${pdfPageLabel}`}
+                      {printedPageLabel && ` · ${printedPageLabel}`}
                     </small>
                   </li>
                 ))}
@@ -452,9 +579,39 @@ export default function ServiceDetailRoute() {
           >
             <h2 id="review-heading">{page.review}</h2>
             <dl className="service-contact-list">
+              <dt>{page.verificationStatus}</dt>
+              <dd>{service.verification.replaceAll('-', ' ')}</dd>
+              {service.verificationStatus && (
+                <>
+                  <dt>{page.officeConfirmation}</dt>
+                  <dd>
+                    {
+                      messages.common.confirmationStatusLabels[
+                        service.verificationStatus
+                      ]
+                    }
+                  </dd>
+                </>
+              )}
+              {service.extractionDate && (
+                <>
+                  <dt>{page.extractionDate}</dt>
+                  <dd>
+                    <time dateTime={service.extractionDate}>
+                      {service.extractionDate}
+                    </time>
+                  </dd>
+                </>
+              )}
               <dt>{page.lastReviewed}</dt>
               <dd>{reviewDate ?? notYetVerified}</dd>
             </dl>
+            {service.verificationNote && (
+              <p className="service-source-note" role="note">
+                <strong>{page.verificationNote}:</strong>{' '}
+                {service.verificationNote}
+              </p>
+            )}
             <Link className="text-link" to={to('/corrections')}>
               {page.reportCorrection}
             </Link>

@@ -13,10 +13,18 @@
   "reviewEveryDays": 180,
   "supersededBy": null,
   "name": "General Services Office",
-  "address": "2nd Floor, Municipal Hall, Poblacion, Ubay, Bohol",
+  "address": "2nd Floor, Municipal Hall",
   "phone": "09688816917",
   "email": null,
   "website": null,
   "parentOfficeId": null,
-  "barangayIds": []
+  "barangayIds": [],
+  "directoryListing": "charter-directory",
+  "verificationStatus": "needs_office_confirmation",
+  "verificationNote": "Address standardized for directory consistency. The Citizen's Charter office directory (PDF p. 175, printed p. 173) prints a different locality for this office. Confirm the correct address with the General Services Office.",
+  "printedCharterPages": [
+    173
+  ],
+  "extractionDate": "2026-12-31",
+  "sourceAddress": "2nd Floor, Municipal Hall, Poblacion, Trinidad, Bohol"
 }

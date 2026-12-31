@@ -2,12 +2,15 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from '../../components/RouteTransition';
 import { loadPublishedOfficials } from '../../data/browser/officials';
 import { loadListedOffices } from '../../data/browser/offices';
+import { loadListedServices } from '../../data/browser/services';
 import { loadSources } from '../../data/browser/sources';
 import {
   formatPublicOfficialName,
   isMunicipalOfficial,
 } from '../../data/officials';
-import type { Source } from '../../domain/schemas';
+import type { Office, Source } from '../../domain/schemas';
+import { countServicesByOffice } from '../../domain/serviceGroups';
+import { formatMessage } from '../../i18n/locale';
 import { buildPageMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
@@ -43,8 +46,10 @@ export function meta({
 export default function GovernmentRoute() {
   const { messages, to } = useI18n();
   const page = messages.governmentPage;
-  const notYetVerified = messages.common.notYetVerified;
+  const common = messages.common;
+  const notYetVerified = common.notYetVerified;
   const offices = loadListedOffices();
+  const serviceCountByOffice = countServicesByOffice(loadListedServices());
   const officeById = new Map(offices.map(office => [office.id, office]));
   const officials = loadPublishedOfficials().filter(isMunicipalOfficial);
   const officialsByPosition = new Map<string, typeof officials>();
@@ -67,6 +72,46 @@ export default function GovernmentRoute() {
     }
   );
   const sourceById = new Map(loadSources().map(source => [source.id, source]));
+  const charterDirectoryOffices = offices.filter(
+    office =>
+      (office.directoryListing ?? 'charter-directory') === 'charter-directory'
+  );
+  const additionalOffices = offices.filter(
+    office =>
+      (office.directoryListing ?? 'charter-directory') !== 'charter-directory'
+  );
+  const renderOfficeCard = (office: Office) => {
+    const serviceCount = serviceCountByOffice.get(office.id) ?? 0;
+    const serviceCountLabel = formatMessage(
+      serviceCount === 1
+        ? common.serviceCountSingular
+        : common.serviceCountPlural,
+      { count: serviceCount }
+    );
+
+    return (
+      <Link
+        key={office.id}
+        className="directory-card"
+        to={to(`/government/offices/${office.id}`)}
+      >
+        <div>
+          <h2>{office.name}</h2>
+          <span>
+            {office.address ?? notYetVerified}
+            {(office.status === 'draft' ||
+              office.verification === 'unverified') &&
+              office.address !== null &&
+              ` · ${notYetVerified}`}
+          </span>
+          <span className="directory-card-service-count">
+            {serviceCountLabel}
+          </span>
+        </div>
+        <ArrowRight aria-hidden />
+      </Link>
+    );
+  };
 
   return (
     <section className="directory-page">
@@ -90,26 +135,36 @@ export default function GovernmentRoute() {
             <p>{page.officesEmptyDescription}</p>
           </div>
         ) : (
-          <div className="directory-grid">
-            {offices.map(office => (
-              <Link
-                key={office.id}
-                className="directory-card"
-                to={to(`/government/offices/${office.id}`)}
+          <div className="office-directory-groups">
+            {charterDirectoryOffices.length > 0 && (
+              <div
+                className="office-directory-group"
+                aria-labelledby="charter-offices-heading"
               >
-                <div>
-                  <h2>{office.name}</h2>
-                  <span>
-                    {office.address ?? notYetVerified}
-                    {(office.status === 'draft' ||
-                      office.verification === 'unverified') &&
-                      office.address !== null &&
-                      ` · ${notYetVerified}`}
-                  </span>
+                <h3 id="charter-offices-heading">
+                  {page.charterOfficesHeading}
+                </h3>
+                <div className="directory-grid">
+                  {charterDirectoryOffices.map(renderOfficeCard)}
                 </div>
-                <ArrowRight aria-hidden />
-              </Link>
-            ))}
+              </div>
+            )}
+            {additionalOffices.length > 0 && (
+              <div
+                className="office-directory-group"
+                aria-labelledby="additional-offices-heading"
+              >
+                <h3 id="additional-offices-heading">
+                  {page.additionalOfficesHeading}
+                </h3>
+                <p className="office-directory-description">
+                  {page.additionalOfficesDescription}
+                </p>
+                <div className="directory-grid">
+                  {additionalOffices.map(renderOfficeCard)}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </section>

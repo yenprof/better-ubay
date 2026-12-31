@@ -7,12 +7,28 @@ export const verificationSchema = z.enum([
   'unverified',
 ]);
 
+export const confirmationStatusSchema = z.enum([
+  'needs_office_confirmation',
+  'office_confirmed',
+  'outdated',
+  'archived',
+]);
+
+export const serviceAudienceSchema = z.enum(['public', 'staff', 'barangay']);
+
 export const sharedRecordSchema = z.object({
   id: z.string().min(1),
   status: statusSchema,
   verification: verificationSchema,
+  verificationStatus: confirmationStatusSchema.nullable().optional(),
+  verificationNote: z.string().min(1).nullable().optional(),
   sourceIds: z.array(z.string().min(1)),
   sourcePdfPages: z.array(z.number().int().positive()).nullable().optional(),
+  printedCharterPages: z
+    .array(z.number().int().positive())
+    .nullable()
+    .optional(),
+  extractionDate: z.string().date().nullable().optional(),
   lastReviewed: z.string().datetime().nullable(),
   reviewedBy: z.string().min(1).nullable(),
   reviewEveryDays: z.number().int().positive(),
@@ -61,12 +77,28 @@ export const requirementItemSchema = z.object({
   item: z.string().min(1),
   whereToGet: z.string().min(1).nullable().optional(),
   group: z.string().min(1).nullable().optional(),
+  description: z.string().min(1).nullable().optional(),
+  copies: z.string().min(1).nullable().optional(),
+  originalOrPhotocopy: z.string().min(1).nullable().optional(),
+  conditions: z.string().min(1).nullable().optional(),
+  issuingAuthority: z.string().min(1).nullable().optional(),
 });
 
-export const serviceStepSchema = z.object({
+export const agencyActionSchema = z.object({
   action: z.string().min(1),
   fee: z.string().min(1).nullable().optional(),
   time: z.string().min(1).nullable().optional(),
+  responsible: z.string().min(1).nullable().optional(),
+});
+
+export const serviceStepSchema = z.object({
+  action: z.string().min(1).optional(),
+  clientAction: z.string().min(1).nullable().optional(),
+  agencyAction: z.string().min(1).nullable().optional(),
+  agencyActions: z.array(agencyActionSchema).optional(),
+  fee: z.string().min(1).nullable().optional(),
+  time: z.string().min(1).nullable().optional(),
+  responsible: z.string().min(1).nullable().optional(),
 });
 
 export const serviceFeeSchema = z.object({
@@ -80,6 +112,9 @@ export const serviceSchema = publishedRecordSchema.extend({
   summary: z.string().min(1).nullable().optional(),
   category: z.string().min(1),
   officeId: z.string().min(1),
+  audience: serviceAudienceSchema.default('public'),
+  classification: z.string().min(1).nullable().optional(),
+  transactionType: z.string().min(1).nullable().optional(),
   whoCanApply: z.string().nullable(),
   requirements: z
     .array(z.union([z.string(), requirementItemSchema]))
@@ -93,9 +128,17 @@ export const serviceSchema = publishedRecordSchema.extend({
   sourceNote: z.string().min(1).nullable().optional(),
 });
 
+export const officeDirectoryListingSchema = z.enum([
+  'charter-directory',
+  'charter-service-section',
+  'independent',
+]);
+
 export const officeSchema = publishedRecordSchema.extend({
   name: z.string().min(1),
   address: z.string().min(1).nullable(),
+  sourceAddress: z.string().min(1).nullable().optional(),
+  directoryListing: officeDirectoryListingSchema.nullable().optional(),
   phone: z.string().min(1).nullable(),
   email: z.string().email().nullable(),
   website: z.url().nullable(),
@@ -168,8 +211,14 @@ export const emergencyContactSchema = publishedRecordSchema.extend({
 
 export type Source = z.infer<typeof sourceSchema>;
 export type RequirementItem = z.infer<typeof requirementItemSchema>;
+export type AgencyAction = z.infer<typeof agencyActionSchema>;
 export type ServiceStep = z.infer<typeof serviceStepSchema>;
 export type ServiceFee = z.infer<typeof serviceFeeSchema>;
+export type ConfirmationStatus = z.infer<typeof confirmationStatusSchema>;
+export type ServiceAudience = z.infer<typeof serviceAudienceSchema>;
+export type OfficeDirectoryListing = z.infer<
+  typeof officeDirectoryListingSchema
+>;
 export type Service = z.infer<typeof serviceSchema>;
 export type Office = z.infer<typeof officeSchema>;
 export type Official = z.infer<typeof officialSchema>;

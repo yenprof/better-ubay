@@ -17,6 +17,7 @@ export const staticSitePaths = [
   '/about',
   '/sources',
   '/corrections',
+  '/feedback-and-complaints',
   '/privacy',
   '/accessibility',
   '/emergency',

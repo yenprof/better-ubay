@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Menu, Search, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Link, NavLink } from './RouteTransition';
 import { useI18n } from '../i18n/useI18n';
 import LanguageSwitcher from './LanguageSwitcher';
+import SearchBox from './SearchBox';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -51,14 +52,11 @@ export default function Header() {
 
         <div className="header-actions">
           <LanguageSwitcher />
-          <Link
-            className="header-search"
-            to={to('/search')}
-            aria-label={messages.header.findHelpAriaLabel}
-          >
-            <Search aria-hidden />
-            <span>{messages.header.findHelp}</span>
-          </Link>
+          <SearchBox
+            variant="header"
+            label={messages.header.findHelpAriaLabel}
+            placeholder={messages.header.findHelp}
+          />
           <button
             className="menu-button"
             type="button"

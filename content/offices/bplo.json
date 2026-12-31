@@ -16,5 +16,9 @@
   "email": null,
   "website": null,
   "parentOfficeId": null,
-  "barangayIds": []
+  "barangayIds": [],
+  "directoryListing": "charter-service-section",
+  "verificationStatus": "needs_office_confirmation",
+  "verificationNote": "Appears in the Citizen's Charter service sections but is not a separate entry in the final office directory (PDF p. 175, printed p. 173); address and phone require confirmation with the office.",
+  "extractionDate": "2026-12-31"
 }

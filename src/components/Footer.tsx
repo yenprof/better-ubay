@@ -42,6 +42,9 @@ export default function Footer({
             <Link to={to('/about')}>{messages.footer.aboutPortal}</Link>
             <Link to={to('/sources')}>{messages.footer.sources}</Link>
             <Link to={to('/corrections')}>{messages.footer.corrections}</Link>
+            <Link to={to('/feedback-and-complaints')}>
+              {messages.footer.feedbackAndComplaints}
+            </Link>
             <Link to={to('/privacy')}>{messages.footer.privacy}</Link>
             <Link to={to('/accessibility')}>
               {messages.footer.accessibility}

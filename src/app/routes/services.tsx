@@ -1,9 +1,11 @@
-import { ArrowRight, RotateCcw, Search } from 'lucide-react';
+import { ArrowRight, RotateCcw } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 import { Link } from '../../components/RouteTransition';
+import SearchBox from '../../components/SearchBox';
 import ServiceDirectoryList from '../../components/ServiceDirectoryList';
 import { loadListedOffices } from '../../data/browser/offices';
 import { loadListedServices } from '../../data/browser/services';
+import { searchServices } from '../../domain/search';
 import { formatMessage } from '../../i18n/locale';
 import { buildPageMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
@@ -36,23 +38,29 @@ export default function ServicesRoute() {
   const selectedCategory = categories.includes(requestedCategory)
     ? requestedCategory
     : 'all';
+  const categoryLabels: Readonly<Record<string, string>> = page.categoryLabels;
+  const categoryLabel = (category: string) =>
+    categoryLabels[category] ?? category;
 
-  const visibleServices = services.filter(service => {
-    if (selectedCategory !== 'all' && service.category !== selectedCategory) {
-      return false;
-    }
-    if (normalizedQuery === '') return true;
-    const officeName = officeNames.get(service.officeId) ?? '';
-    const searchable = [
-      service.title,
-      service.summary ?? '',
-      service.category,
-      officeName,
-    ]
-      .join(' ')
-      .toLowerCase();
-    return searchable.includes(normalizedQuery);
-  });
+  const categoryServices = services.filter(
+    service =>
+      selectedCategory === 'all' || service.category === selectedCategory
+  );
+  const visibleServices =
+    normalizedQuery === ''
+      ? categoryServices
+      : searchServices(categoryServices, { officeNames, categoryLabels }, query);
+  const directoryOfficeNames =
+    normalizedQuery === ''
+      ? officeNames
+      : new Map(
+          Array.from(
+            new Set(visibleServices.map(service => service.officeId))
+          ).map(
+            officeId =>
+              [officeId, officeNames.get(officeId) ?? officeId] as const
+          )
+        );
 
   const updateParams = (nextCategory: string, nextQuery: string) => {
     const nextParams = new URLSearchParams();
@@ -90,21 +98,16 @@ export default function ServicesRoute() {
       ) : (
         <>
           <div className="service-controls">
-            <div className="service-search-field">
-              <label htmlFor="service-search-input">{page.searchLabel}</label>
-              <div className="service-search-box">
-                <Search aria-hidden />
-                <input
-                  id="service-search-input"
-                  type="search"
-                  value={query}
-                  placeholder={page.searchPlaceholder}
-                  onChange={event =>
-                    updateParams(selectedCategory, event.target.value)
-                  }
-                />
-              </div>
-            </div>
+            <SearchBox
+              variant="directory"
+              label={page.searchLabel}
+              placeholder={page.searchPlaceholder}
+              value={query}
+              onValueChange={nextQuery =>
+                updateParams(selectedCategory, nextQuery)
+              }
+              inputId="service-search-input"
+            />
 
             <div
               className="service-category-filters"
@@ -118,7 +121,9 @@ export default function ServicesRoute() {
                   aria-pressed={selectedCategory === category}
                   onClick={() => updateParams(category, query)}
                 >
-                  {category === 'all' ? page.allServices : category}
+                  {category === 'all'
+                    ? page.allServices
+                    : categoryLabel(category)}
                 </button>
               ))}
             </div>
@@ -160,7 +165,8 @@ export default function ServicesRoute() {
           ) : (
             <ServiceDirectoryList
               services={visibleServices}
-              officeNames={officeNames}
+              officeNames={directoryOfficeNames}
+              includeEmptyOffices={!hasActiveFilters}
             />
           )}
         </>

@@ -18,6 +18,7 @@ export default [
   route('about', './routes/about.tsx'),
   route('sources', './routes/sources.tsx'),
   route('corrections', './routes/corrections.tsx'),
+  route('feedback-and-complaints', './routes/feedback.tsx'),
   route('privacy', './routes/privacy.tsx'),
   route('accessibility', './routes/accessibility.tsx'),
   route('emergency', './routes/emergency.tsx'),
@@ -50,6 +51,9 @@ export default [
   route('ceb/sources', './routes/sources.tsx', { id: 'ceb-sources' }),
   route('ceb/corrections', './routes/corrections.tsx', {
     id: 'ceb-corrections',
+  }),
+  route('ceb/feedback-and-complaints', './routes/feedback.tsx', {
+    id: 'ceb-feedback',
   }),
   route('ceb/privacy', './routes/privacy.tsx', { id: 'ceb-privacy' }),
   route('ceb/accessibility', './routes/accessibility.tsx', {

@@ -1,0 +1,88 @@
+{
+  "id": "issuance-of-office-supplies",
+  "status": "draft",
+  "verification": "unverified",
+  "verificationStatus": "needs_office_confirmation",
+  "verificationNote": "Extracted from the Citizen's Charter; confirm current requirements, signatories, personnel, and processing times with the General Services Office.",
+  "sourceIds": [
+    "lgu-ubay-citizens-charter"
+  ],
+  "sourcePdfPages": [
+    56,
+    57
+  ],
+  "printedCharterPages": [
+    54,
+    55
+  ],
+  "extractionDate": "2026-12-31",
+  "lastReviewed": null,
+  "reviewedBy": null,
+  "reviewEveryDays": 180,
+  "supersededBy": null,
+  "title": "Issuance of Office Supplies",
+  "summary": "Request office supplies for a municipal department or office by submitting a Requisition and Issue Slip (RIS) to the General Services Office.",
+  "category": "general-services",
+  "officeId": "gso",
+  "audience": "staff",
+  "classification": "Simple",
+  "transactionType": "G2G – Government to Government",
+  "whoCanApply": "Department Heads",
+  "requirements": [
+    {
+      "item": "RIS (Requisition and Issue Slip)",
+      "whereToGet": "General Services Office (GSO)"
+    },
+    {
+      "item": "Approved RIS",
+      "whereToGet": "General Services Office (GSO)"
+    }
+  ],
+  "fees": [],
+  "feesTotal": "None",
+  "steps": [
+    {
+      "clientAction": "Fills out Requisition and Issue Slip (RIS)",
+      "agencyActions": [
+        {
+          "action": "a.) Accepts and verifies the RIS if all the information needed are complete with the following signatories: Requesting Party and Municipal Mayor",
+          "fee": "None",
+          "time": "5 minutes",
+          "responsible": "Genevieve Resuena"
+        },
+        {
+          "action": "b.) Checks the availability of stocks and prepares all available supplies requested",
+          "fee": "None",
+          "time": "10 minutes",
+          "responsible": "GSO Staff"
+        },
+        {
+          "action": "c.) Signs the \"Issued by\" in the RIS",
+          "fee": null,
+          "time": "5 minutes",
+          "responsible": "Rona Jeanelle B. Tanjay (GSO Head)"
+        },
+        {
+          "action": "d.) Releases the supplies to the requesting office",
+          "fee": "None",
+          "time": "15 minutes",
+          "responsible": "GSO Staff"
+        }
+      ],
+      "fee": "None",
+      "time": "35 minutes (sum of printed sub-step times)",
+      "responsible": "Genevieve Resuena; GSO Staff; Rona Jeanelle B. Tanjay (GSO Head); GSO Staff"
+    },
+    {
+      "clientAction": "Signs the \"Received By\" section of the RIS and checks if the items/supplies requested are complete",
+      "agencyAction": "Records the withdrawal in the Supply Ledger Card and properly files the RIS according to date",
+      "fee": "None",
+      "time": "10-20 minutes",
+      "responsible": "GSO Staff"
+    }
+  ],
+  "processingTime": "45–55 minutes (sum of printed step times; no total row printed)",
+  "whereToGo": "General Services Office (GSO)",
+  "relatedServiceIds": [],
+  "sourceNote": "Extracted from the Citizen's Charter PDF pp. 56–57 (printed pp. 54–55); the section divider on PDF p. 55 (printed p. 53) labels the General Services Office as an Internal Service, while the service table prints Classification: Simple and Type of Transaction: G2G – Government to Government. No TOTAL row is printed: the four Step 1 agency sub-actions print 5, 10, 5, and 15 minutes (35 minutes) and Step 2 prints 10–20 minutes, giving a derived sum of 45–55 minutes. The fee cell beside sub-action (c) is blank in the source. Personnel are printed as Genevieve Resuena, GSO Staff, Rona Jeanelle B. Tanjay (GSO Head), and GSO Staff."
+}

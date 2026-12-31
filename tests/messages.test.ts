@@ -31,13 +31,13 @@ describe('message catalogs', () => {
     );
   });
 
-  it('record human approval of the Cebuano catalog', () => {
+  it('keep the expanded Cebuano catalog unreviewed until human approval', () => {
     expect(cebCopyReview).toEqual({
-      status: 'reviewed',
-      reviewedBy: '@yenprof',
-      reviewedAt: '2026-12-29',
+      status: 'unreviewed',
+      reviewedBy: null,
+      reviewedAt: null,
     });
-    expect(isCebuanoCopyReviewed()).toBe(true);
+    expect(isCebuanoCopyReviewed()).toBe(false);
   });
 
   it('require complete human review metadata before Cebuano is reviewed', () => {

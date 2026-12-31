@@ -17,5 +17,9 @@
   "email": null,
   "website": null,
   "parentOfficeId": null,
-  "barangayIds": []
+  "barangayIds": [],
+  "directoryListing": "independent",
+  "verificationStatus": "needs_office_confirmation",
+  "verificationNote": "Independently sourced (PESO UBAY - 2026 Facebook page and DOLE BLE About PESO); not listed in the Citizen's Charter final office directory (PDF p. 175, printed p. 173). Address and phone require confirmation.",
+  "extractionDate": "2026-12-31"
 }

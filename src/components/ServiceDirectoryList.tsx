@@ -1,50 +1,108 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from './RouteTransition';
 import type { Service } from '../domain/schemas';
+import { groupServicesByOffice } from '../domain/serviceGroups';
+import { formatMessage } from '../i18n/locale';
 import { useI18n } from '../i18n/useI18n';
 
 export default function ServiceDirectoryList({
   services,
   officeNames,
+  includeEmptyOffices = false,
 }: {
   services: Service[];
   officeNames?: Map<string, string>;
+  includeEmptyOffices?: boolean;
 }) {
   const { messages, to } = useI18n();
-  const notYetVerified = messages.common.notYetVerified;
+  const page = messages.servicesPage;
+  const common = messages.common;
+  const notYetVerified = common.notYetVerified;
+  const officeIds = officeNames ? Array.from(officeNames.keys()) : [];
+  const groups = groupServicesByOffice(services, officeIds, {
+    includeEmpty: includeEmptyOffices,
+  });
+  const categoryLabel = (category: string) =>
+    (page.categoryLabels as Record<string, string>)[category] ?? category;
 
   return (
-    <ul className="service-list">
-      {services.map(service => {
-        const officeName = officeNames?.get(service.officeId) ?? service.category;
-        const isUnverified =
-          service.status === 'draft' || service.verification === 'unverified';
+    <div className="service-office-directory">
+      {groups.map(group => {
+        const officeName = officeNames?.get(group.officeId) ?? group.officeId;
+        const headingId = `service-office-${group.officeId}`;
+        const countLabel = formatMessage(
+          group.services.length === 1
+            ? common.serviceCountSingular
+            : common.serviceCountPlural,
+          { count: group.services.length }
+        );
 
         return (
-          <li className="service-list-item" key={service.id}>
-            <Link
-              className="service-list-link"
-              to={to(`/services/${service.id}`)}
-            >
-              <span className="service-list-copy">
-                <strong className="service-list-title">{service.title}</strong>
-                <span className="service-list-meta">
-                  <span>{officeName}</span>
-                  {isUnverified && (
-                    <span className="status-badge status-badge-unverified">
-                      {notYetVerified}
-                    </span>
-                  )}
-                </span>
-                {service.summary && (
-                  <span className="service-list-summary">{service.summary}</span>
-                )}
-              </span>
-              <ArrowRight aria-hidden />
-            </Link>
-          </li>
+          <section
+            className="service-office-group"
+            aria-labelledby={headingId}
+            key={group.officeId}
+          >
+            <div className="service-office-heading">
+              <h2 id={headingId}>
+                <Link to={to(`/government/offices/${group.officeId}`)}>
+                  {officeName}
+                </Link>
+              </h2>
+              <span className="service-office-count">{countLabel}</span>
+            </div>
+            {group.services.length === 0 ? (
+              <p className="service-office-empty">{page.noOfficeServices}</p>
+            ) : (
+              <ul className="service-list">
+                {group.services.map(service => {
+                  const isUnverified =
+                    service.status === 'draft' ||
+                    service.verification === 'unverified';
+
+                  return (
+                    <li className="service-list-item" key={service.id}>
+                      <Link
+                        className="service-list-link"
+                        to={to(`/services/${service.id}`)}
+                      >
+                        <span className="service-list-copy">
+                          <strong className="service-list-title">
+                            {service.title}
+                          </strong>
+                          <span className="service-list-meta">
+                            <span>{categoryLabel(service.category)}</span>
+                            {service.audience !== 'public' && (
+                              <span className="status-badge status-badge-audience">
+                                {
+                                  common.serviceAudienceLabels[
+                                    service.audience
+                                  ]
+                                }
+                              </span>
+                            )}
+                            {isUnverified && (
+                              <span className="status-badge status-badge-unverified">
+                                {notYetVerified}
+                              </span>
+                            )}
+                          </span>
+                          {service.summary && (
+                            <span className="service-list-summary">
+                              {service.summary}
+                            </span>
+                          )}
+                        </span>
+                        <ArrowRight aria-hidden />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
         );
       })}
-    </ul>
+    </div>
   );
 }

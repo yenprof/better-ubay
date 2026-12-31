@@ -4,9 +4,15 @@ import {
   loadListedOfficeById,
   loadListedOffices,
 } from '../../data/browser/offices';
+import { loadListedServices } from '../../data/browser/services';
 import { loadSources } from '../../data/browser/sources';
-import type { Office, Source } from '../../domain/schemas';
-import { dateLocale } from '../../i18n/locale';
+import type {
+  Office,
+  ServiceAudience,
+  Source,
+} from '../../domain/schemas';
+import { groupServicesByAudience } from '../../domain/serviceGroups';
+import { dateLocale, formatMessage } from '../../i18n/locale';
 import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
@@ -38,6 +44,29 @@ function UnknownValue({
   return <>{value ?? fallback}</>;
 }
 
+function formatPageLabel(
+  pages: number[] | null | undefined,
+  singular: string,
+  plural: string
+): string | null {
+  if (!pages || pages.length === 0) return null;
+  const sorted = Array.from(new Set(pages)).sort((a, b) => a - b);
+  const first = sorted[0];
+  const last = sorted[sorted.length - 1];
+  const isContiguous =
+    first !== undefined &&
+    last !== undefined &&
+    last - first + 1 === sorted.length;
+  const range = isContiguous
+    ? first === last
+      ? String(first)
+      : `${first}–${last}`
+    : sorted.join(', ');
+  return formatMessage(sorted.length === 1 ? singular : plural, {
+    pages: range,
+  });
+}
+
 export default function OfficeDetailRoute() {
   const { slug } = useParams();
   const { locale, messages, to } = useI18n();
@@ -65,8 +94,37 @@ export default function OfficeDetailRoute() {
   const sources: Source[] = loadSources().filter(source =>
     office.sourceIds.includes(source.id)
   );
+  const relatedServices = loadListedServices().filter(
+    service => service.officeId === office.id
+  );
+  const relatedServiceGroups = groupServicesByAudience(relatedServices);
+  const audienceHeadings: Record<ServiceAudience, string> = {
+    public: page.publicServicesHeading,
+    staff: page.staffServicesHeading,
+    barangay: page.barangayServicesHeading,
+  };
   const reviewDate = office.lastReviewed
     ? new Date(office.lastReviewed).toLocaleDateString(dateLocale(locale))
+    : null;
+  const pdfPageLabel = formatPageLabel(
+    office.sourcePdfPages,
+    page.pdfPageSingular,
+    page.pdfPagePlural
+  );
+  const printedPageLabel = formatPageLabel(
+    office.printedCharterPages,
+    page.printedCharterPageSingular,
+    page.printedCharterPagePlural
+  );
+  const directoryLabel = office.directoryListing
+    ? page[office.directoryListing === 'charter-directory'
+        ? 'charterDirectory'
+        : office.directoryListing === 'charter-service-section'
+          ? 'charterServiceSection'
+          : 'independent']
+    : null;
+  const confirmationLabel = office.verificationStatus
+    ? messages.common.confirmationStatusLabels[office.verificationStatus]
     : null;
 
   return (
@@ -130,7 +188,61 @@ export default function OfficeDetailRoute() {
                   notYetVerified
                 )}
               </dd>
+              {directoryLabel && (
+                <>
+                  <dt>{page.directoryListing}</dt>
+                  <dd>{directoryLabel}</dd>
+                </>
+              )}
+              {confirmationLabel && (
+                <>
+                  <dt>{page.officeConfirmation}</dt>
+                  <dd>{confirmationLabel}</dd>
+                </>
+              )}
+              {office.verificationNote && (
+                <>
+                  <dt>{page.verificationNote}</dt>
+                  <dd>{office.verificationNote}</dd>
+                </>
+              )}
             </dl>
+          </section>
+
+          <section className="service-detail-section">
+            <h2>{page.relatedServices}</h2>
+            {relatedServiceGroups.length > 0 ? (
+              <div className="office-service-groups">
+                {relatedServiceGroups.map(group => (
+                  <section
+                    className="office-service-group"
+                    key={group.audience}
+                    aria-labelledby={`office-services-${group.audience}`}
+                  >
+                    <h3 id={`office-services-${group.audience}`}>
+                      {audienceHeadings[group.audience]}
+                    </h3>
+                    <ul className="service-related-list">
+                      {group.services.map(service => (
+                        <li key={service.id}>
+                          <Link to={to(`/services/${service.id}`)}>
+                            {service.title}
+                          </Link>
+                          {(service.status === 'draft' ||
+                            service.verification === 'unverified') && (
+                            <span className="status-badge status-badge-unverified">
+                              {notYetVerified}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            ) : (
+              <p>{page.noRelatedServices}</p>
+            )}
           </section>
         </div>
 
@@ -151,6 +263,8 @@ export default function OfficeDetailRoute() {
                     <small>
                       {source.publisher}
                       {source.documentDate && ` — ${source.documentDate}`}
+                      {pdfPageLabel && ` · ${pdfPageLabel}`}
+                      {printedPageLabel && ` · ${printedPageLabel}`}
                     </small>
                   </li>
                 ))}
@@ -163,6 +277,16 @@ export default function OfficeDetailRoute() {
           <section>
             <h2>{page.review}</h2>
             <dl>
+              {office.extractionDate && (
+                <>
+                  <dt>{page.extractionDate}</dt>
+                  <dd>
+                    <time dateTime={office.extractionDate}>
+                      {office.extractionDate}
+                    </time>
+                  </dd>
+                </>
+              )}
               <dt>{page.lastReviewed}</dt>
               <dd>{reviewDate ?? notYetVerified}</dd>
             </dl>

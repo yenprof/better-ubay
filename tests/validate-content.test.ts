@@ -72,9 +72,20 @@ function fakePublicDocument(overrides: Record<string, unknown> = {}) {
 }
 
 describe('content validation', () => {
-  it('validates the repository content directory', async () => {
+  it('validates the repository content directory and the GSO staff service', async () => {
     const content = await loadCivicContent(process.cwd());
     expect(content.emergency.length).toBeGreaterThanOrEqual(0);
+    expect(
+      content.services.find(
+        service => service.id === 'issuance-of-office-supplies'
+      )
+    ).toMatchObject({
+      status: 'draft',
+      verification: 'unverified',
+      audience: 'staff',
+      officeId: 'gso',
+      sourcePdfPages: [56, 57],
+    });
   });
 
   it('accepts an empty content repository', async () => {

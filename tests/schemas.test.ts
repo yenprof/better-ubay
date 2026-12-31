@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   emergencyContactSchema,
   noticeSchema,
+  officeSchema,
   officialSchema,
   publicDocumentSchema,
   publishedRecordSchema,
@@ -111,6 +112,115 @@ describe('civic schemas', () => {
         sourceNote: 'Exact wording from fake source PDF.',
       }).success
     ).toBe(true);
+  });
+
+  it('defaults legacy service audience to public and validates audience values', () => {
+    const base = {
+      ...shared,
+      title: 'Fake audience service',
+      category: 'fake',
+      officeId: 'fake-office',
+      whoCanApply: null,
+      requirements: null,
+      fees: null,
+      steps: null,
+      processingTime: null,
+    };
+
+    const legacy = serviceSchema.safeParse(base);
+    expect(legacy.success).toBe(true);
+    if (legacy.success) {
+      expect(legacy.data.audience).toBe('public');
+    }
+    expect(
+      serviceSchema.safeParse({ ...base, audience: 'staff' }).success
+    ).toBe(true);
+    expect(
+      serviceSchema.safeParse({ ...base, audience: 'barangay' }).success
+    ).toBe(true);
+    expect(
+      serviceSchema.safeParse({ ...base, audience: 'vendors' }).success
+    ).toBe(false);
+  });
+
+  it('accepts extended Charter classification, requirement details, and client/agency step fields', () => {
+    expect(
+      serviceSchema.safeParse({
+        ...shared,
+        title: 'Fake Charter service',
+        category: 'fake',
+        officeId: 'fake-office',
+        classification: 'Simple',
+        transactionType: 'G2G – Government to Government',
+        whoCanApply: 'Department Heads',
+        requirements: [
+          {
+            item: 'Fake RIS',
+            whereToGet: 'Fake GSO',
+            description: 'Fake requirement description.',
+            copies: 'One original',
+            originalOrPhotocopy: 'Original',
+            conditions: 'Fake condition.',
+            issuingAuthority: 'Fake GSO',
+          },
+        ],
+        fees: [],
+        feesTotal: 'None',
+        steps: [
+          {
+            clientAction: 'Fill out the fake RIS.',
+            agencyAction: 'Verify the fake RIS.',
+            agencyActions: [
+              {
+                action: 'Accept and verify the fake RIS.',
+                fee: 'None',
+                time: '5 minutes',
+                responsible: 'Fake Staff',
+              },
+            ],
+            fee: 'None',
+            time: '10 minutes',
+            responsible: 'Fake Staff',
+          },
+        ],
+        processingTime: '10 minutes',
+        verificationStatus: 'needs_office_confirmation',
+        verificationNote: 'Confirm with the fake office.',
+        printedCharterPages: [54, 55],
+        extractionDate: '2026-12-31',
+      }).success
+    ).toBe(true);
+  });
+
+  it('accepts office directory and address discrepancy metadata', () => {
+    const office = {
+      ...shared,
+      name: 'Fake Office',
+      address: 'Second Floor, Fake Hall, Poblacion, Ubay, Bohol',
+      sourceAddress: 'Second Floor, Fake Hall, Poblacion, Trinidad, Bohol',
+      directoryListing: 'charter-directory',
+      phone: null,
+      email: null,
+      website: null,
+      parentOfficeId: null,
+      barangayIds: [],
+      verificationStatus: 'needs_office_confirmation',
+      verificationNote: 'The source prints a different address.',
+      printedCharterPages: [173],
+      extractionDate: '2026-12-31',
+    };
+
+    expect(officeSchema.safeParse(office).success).toBe(true);
+    expect(
+      officeSchema.safeParse({
+        ...office,
+        directoryListing: 'not-a-listing',
+      }).success
+    ).toBe(false);
+    expect(
+      officeSchema.safeParse({ ...office, extractionDate: 'not-a-date' })
+        .success
+    ).toBe(false);
   });
 
   it('requires a second review for emergency contact records', () => {

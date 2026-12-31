@@ -10,9 +10,9 @@ export interface CopyReview {
 
 /** Human review metadata controls the draft label shown by the production language switcher. */
 export const cebCopyReview: CopyReview = {
-  status: 'reviewed',
-  reviewedBy: '@yenprof',
-  reviewedAt: '2026-12-29',
+  status: 'unreviewed',
+  reviewedBy: null,
+  reviewedAt: null,
 };
 
 export const cebMessages: Messages = {
@@ -36,6 +36,19 @@ export const cebMessages: Messages = {
     returnHomepage: 'Balik sa pangunang panid',
     viewInformation: 'Tan-awa ang impormasyon',
     explore: 'Susiha',
+    confirmationStatusLabels: {
+      needs_office_confirmation: 'Kinahanglan kumpirmahon sa opisina',
+      office_confirmed: 'Nakumpirma sa opisina',
+      outdated: 'Lipas na',
+      archived: 'Gi-archive',
+    },
+    serviceCountSingular: '{count} ka giya sa serbisyo',
+    serviceCountPlural: '{count} ka giya sa serbisyo',
+    serviceAudienceLabels: {
+      public: 'Publiko',
+      staff: 'LGU staff',
+      barangay: 'Barangay',
+    },
   },
   layout: {
     skipToMain: 'Laktaw ngadto sa pangunang sulod',
@@ -72,6 +85,7 @@ export const cebMessages: Messages = {
     aboutPortal: 'Mahitungod niining portal',
     sources: 'Mga tinubdan',
     corrections: 'Mga koreksyon',
+    feedbackAndComplaints: 'Feedback ug mga reklamo',
     privacy: 'Pribasiya',
     accessibility: 'Aksesibilidad',
     disclaimer:
@@ -144,6 +158,13 @@ export const cebMessages: Messages = {
         title: 'Detalye sa Opisina | Better Ubay',
         description:
           'Susiha ang mga napamatud-ang detalye sa kontak sa pampublikong opisina, petsa sa pagsusi, ug mga tinubdan para sa Ubay, Bohol.',
+      },
+    },
+    feedback: {
+      meta: {
+        title: 'Feedback ug mga Reklamo | Better Ubay',
+        description:
+          "Opisyal nga giya sa Citizen's Charter para sa feedback ug mga reklamo sa lungsoranon sa Ubay, Bohol.",
       },
     },
     barangays: {
@@ -294,6 +315,23 @@ export const cebMessages: Messages = {
     resultPlural: '{count} mga serbisyo ang gipakita',
     filtersAriaLabel: 'Mga kategorya sa serbisyo',
     allServices: 'Tanang serbisyo',
+    categoryLabels: {
+      agriculture: 'Agrikultura',
+      'budget-and-accounting': 'Badyet ug pag-accounting',
+      'building-permits': 'Mga permiso sa pagtukod',
+      'business-permits': 'Mga permiso sa negosyo',
+      'civil-registry': 'Rehistro sibil',
+      'disaster-and-emergency': 'Katalagman ug emerhensya',
+      environment: 'Kalikopan',
+      'general-services': 'Kasagarang serbisyo',
+      health: 'Kahimsog',
+      'human-resources': 'Tawhanong kahinguhaan',
+      'legislative-and-constituency': 'Lehislatibo ug konstituwente',
+      'permits-and-clearances': 'Mga permiso ug klerans',
+      'social-welfare': 'Kaayohan sa katilingban',
+      'tax-and-assessment': 'Buhis ug pagpahamtang',
+    },
+    noOfficeServices: "Walay nalista nga serbisyo sa Citizen's Charter",
     emptyCategoryTitle: 'Walay serbisyo niining kategorya',
     emptyCategoryDescription:
       'Pagpili og laing kategorya o tan-awa ang tanang serbisyo.',
@@ -316,12 +354,22 @@ export const cebMessages: Messages = {
     officeHours: 'Oras sa opisina',
     requirements: 'Mga kinahanglanon',
     whereToGet: 'Asa makuha',
+    requirementCopies: 'Gidaghanon sa kopya',
+    requirementOriginalOrPhotocopy: 'Orihinal o photocopy',
+    requirementConditions: 'Mga kondisyon',
+    requirementIssuingAuthority: 'Awtoridad nga nag-issue',
     whoCanApply: 'Kinsa ang makaaplay',
+    classification: 'Klasipikasyon',
+    transactionType: 'Matang sa transaksyon',
     cost: 'Gasto',
     confirmedFree: 'Napamatud-ang libre',
     steps: 'Mga lakang',
     stepFee: 'Bayronon',
     stepTime: 'Oras',
+    clientAction: 'Aksyon sa kliyente',
+    agencyAction: 'Aksyon sa ahensya',
+    responsiblePersonnel: 'Responsable nga personnel',
+    responsiblePersonnelShort: 'Responsable',
     feesHeading: 'Mga bayronon',
     feesTotalLabel: 'Total (sumala sa nakapatik)',
     processingTime: 'Oras sa pagproseso',
@@ -334,6 +382,12 @@ export const cebMessages: Messages = {
     sourceNoteLabel: 'Nota sa tinubdan',
     pdfPageSingular: 'PDF p. {pages}',
     pdfPagePlural: 'PDF pp. {pages}',
+    printedCharterPageSingular: 'Nakapatik nga charter p. {pages}',
+    printedCharterPagePlural: 'Nakapatik nga charter pp. {pages}',
+    extractionDate: 'Gikuha niadtong',
+    verificationStatus: 'Estado sa pagpamatuod',
+    officeConfirmation: 'Kumpirmasyon sa opisina',
+    verificationNote: 'Nota sa pagpamatuod',
     review: 'Pagsusi',
     lastReviewed: 'Kataposang gisusi',
     reviewedBy: 'Gisusi ni',
@@ -352,6 +406,10 @@ export const cebMessages: Messages = {
     officesEmptyDescription:
       'Wala pa magpatik ang Better Ubay og napamatud-ang rekord sa opisina. Susiha ang opisyal nga mga channel sa munisipyo o ireport ang opisina nga dunay tinubdan.',
     addressNotVerified: 'Wala pa mapamatud-i ang adres',
+    charterOfficesHeading: "Direktoryo sa opisina sa Citizen's Charter",
+    additionalOfficesHeading: 'Dugang nga opisina ug seksyon sa serbisyo',
+    additionalOfficesDescription:
+      "Kini nga mga rekord gikan sa mga seksyon sa serbisyo sa Citizen's Charter o independenteng opisyal nga tinubdan; dili kini lahi nga entry sa katapusang direktoryo sa opisina sa Charter.",
     officialsHeading: 'Mga pampublikong opisyal',
     officialsEmptyTitle: 'Wala pa napamatud-ang opisyal',
     officialsEmptyDescription:
@@ -379,7 +437,25 @@ export const cebMessages: Messages = {
     email: 'Email',
     website: 'Website',
     parentOffice: 'Opisina nga ginikanan',
+    directoryListing: 'Tinubdan sa direktoryo',
+    charterDirectory: "Direktoryo sa opisina sa Citizen's Charter",
+    charterServiceSection:
+      "Mga seksyon sa serbisyo sa Citizen's Charter (wala sa katapusang direktoryo sa opisina)",
+    independent:
+      "Independenteng tinubdan (wala sa direktoryo sa opisina sa Citizen's Charter)",
+    officeConfirmation: 'Kumpirmasyon sa opisina',
+    verificationNote: 'Nota sa pagpamatuod',
+    extractionDate: 'Gikuha niadtong',
+    relatedServices: 'Giya sa serbisyo gikan niini nga opisina',
+    noRelatedServices: "Walay nalista nga serbisyo sa Citizen's Charter",
+    publicServicesHeading: 'Mga serbisyo sa publiko',
+    staffServicesHeading: 'Mga serbisyo para sa LGU staff',
+    barangayServicesHeading: 'Mga serbisyo para sa mga barangay',
     sources: 'Mga tinubdan',
+    pdfPageSingular: 'PDF p. {pages}',
+    pdfPagePlural: 'PDF pp. {pages}',
+    printedCharterPageSingular: 'Nakapatik nga charter p. {pages}',
+    printedCharterPagePlural: 'Nakapatik nga charter pp. {pages}',
     review: 'Pagsusi',
     lastReviewed: 'Kataposang gisusi',
     reviewedBy: 'Gisusi ni',
@@ -575,6 +651,56 @@ export const cebMessages: Messages = {
     emergencyConcernsBody:
       'Dili magproseso ang Better Ubay og mga hangyo sa emerhensya. Gamita ang opisyal nga numero sa emerhensya ug ang lokal nga opisina sa katalagman nga may katungdanan.',
   },
+  feedbackPage: {
+    kicker: 'Feedback ug mga reklamo sa lungsoranon',
+    title: 'Feedback ug mga reklamo',
+    description:
+      "Opisyal nga giya sa Citizen's Charter para sa pagpadala og feedback o pagpasaka og reklamo sa Munisipyo sa Ubay.",
+    sourceNote:
+      "Tinubdan: LGU Ubay Citizen's Charter, Revised 2023 Edition — PDF pp. 173–174 (nakapatik pp. 171–172).",
+    noticeTitle: 'Importanteng pahibalo',
+    noticeBody:
+      "Ang Better Ubay usa ka dili opisyal nga portal nga gipadagan sa komunidad. Kini nga panid nagkuha lamang sa opisyal nga proseso sa Citizen's Charter; wala magdawat o magproseso ang Better Ubay og feedback o reklamo alang sa LGU, ug walay nakakonektar nga porma sa pagsumite dinhi. Para sa mga koreksyon sa datos niini nga website, gamita ang panid sa Mga Koreksyon.",
+    correctionsLink: 'Adto sa Mga Koreksyon',
+    feedbackTitle: 'Feedback sa Lungsoranon',
+    feedbackHowTitle: 'Unsaon pagpadala og feedback',
+    feedbackHow:
+      'Sulati ang Client Feedback Form ug ihulog kini sa drop box nga nahimutang sa Ground Floor, Municipal Hall, Ubay, Bohol.',
+    feedbackProcessingTitle: 'Unsaon pagproseso sa feedback',
+    feedbackProcessing: [
+      'Kada Biyernes, ablihan sa Municipal Human Resource Management and Development Office ang drop box ug tipunon ang tanang feedback nga gisumite.',
+      'Ang feedback nga kinahanglan og tubag ipasa sa mga opisina nga may kalabotan, ug kinahanglan sila motubag sulod sa tulo (3) ka adlaw gikan sa pagdawat sa feedback.',
+      'Ang tubag sa opisina nga may kalabotan ipasabot dayon sa lungsoranon.',
+    ],
+    feedbackContactLabel: 'Mga pangutana ug follow-up sa feedback',
+    complaintsTitle: 'Mga Reklamo',
+    complaintHowTitle: 'Unsaon pagpasaka og reklamo',
+    complaintHow:
+      'Sulati ang Client Complaint Form ug ihulog kini sa drop box nga nahimutang sa Ground Floor, Municipal Hall, Ubay, Bohol. Mahimo usab ipasaka ang reklamo pinaagi sa email ug telepono. Siguroha nga ihatag ang mosunod nga impormasyon:',
+    complaintInfo: [
+      'Ngalan sa tawo nga gireklamo',
+      'Insidente',
+      'Ebidensya',
+    ],
+    complaintProcessingTitle: 'Unsaon pagproseso sa mga reklamo',
+    complaintProcessing: [
+      'Ang gitudlo nga Complaints Officer mag-abli sa complaint drop box kada adlaw ug motimbang-timbang sa matag reklamo.',
+      'Pagkahuman sa pagtimbang-timbang, sugdan sa gitudlo nga Complaints Officer ang imbestigasyon ug ipasa ang reklamo sa opisina nga may kalabotan para sa ilang katin-awan.',
+      'Maghimo ang Complaints Officer og report pagkahuman sa imbestigasyon ug isumite kini sa Municipal Mayor para sa angay nga aksyon.',
+      'Ihatag sa Complaints Officer ang feedback sa kliyente.',
+    ],
+    complaintContactLabel: 'Mga pangutana ug follow-up sa reklamo',
+    externalChannelsTitle: 'Ubang opisyal nga channel sa reklamo nga nalista sa Charter',
+    artaLabel: 'ARTA',
+    artaEmail: 'complaints@arta.gov.ph',
+    artaPhone: '8478-5093',
+    pccLabel: 'PCC',
+    pccPhone: '8888',
+    ccbLabel: 'CCB',
+    ccbPhone: '0908-881-6565 (SMS)',
+    contactNote:
+      "Gikopya ang mga detalye sa kontak sumala sa nakapatik sa Citizen's Charter PDF pp. 173–174 (nakapatik pp. 171–172). Kumpirmaha ang kasamtangang detalye sa opisina.",
+  },
   privacyPage: {
     kicker: 'Pribasiya',
     title: 'Pribasiya ug mga koneksyon sa gawas',
@@ -642,6 +768,15 @@ export const cebMessages: Messages = {
     noResultsStatus: 'Wala’y resulta nga nakit-an para sa “{query}”.',
     resultSingular: '{count} ka resulta para sa “{query}”.',
     resultPlural: '{count} ka resulta para sa “{query}”.',
+    resultsServicesHeading: 'Mga serbisyo',
+    resultsOfficesHeading: 'Mga opisina',
+    resultsBarangaysHeading: 'Mga barangay',
+    resultsPagesHeading: 'Mga panid',
+    suggestionsLabel: 'Mga sugyot sa pagpangita',
+    suggestionsAvailableSingular:
+      '{count} ka sugyot ang magamit. Gamita ang pataas ug paubos nga arrow key aron pagpili.',
+    suggestionsAvailablePlural:
+      '{count} ka sugyot ang magamit. Gamita ang pataas ug paubos nga arrow key aron pagpili.',
     formLabel: 'Pangitaa ang mga panid ug giya sa serbisyo',
     placeholder: 'Sulayi ang “emerhensya”, “serbisyo”, o “pribasiya”',
     hint: 'Nagpangita sa mga napamatud-ang panid ug napatik nga giya sa serbisyo sa Better Ubay.',

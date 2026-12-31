@@ -18,5 +18,12 @@
   "email": null,
   "website": null,
   "parentOfficeId": null,
-  "barangayIds": []
+  "barangayIds": [],
+  "directoryListing": "charter-directory",
+  "verificationStatus": "needs_office_confirmation",
+  "verificationNote": "Listed in the Citizen's Charter office directory (PDF p. 175, printed p. 173); confirm current address and contact details with the office.",
+  "printedCharterPages": [
+    173
+  ],
+  "extractionDate": "2026-12-31"
 }

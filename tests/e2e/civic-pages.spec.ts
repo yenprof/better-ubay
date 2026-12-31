@@ -11,6 +11,7 @@ const englishRoutes = [
   '/about',
   '/sources',
   '/corrections',
+  '/feedback-and-complaints',
   '/privacy',
   '/accessibility',
   '/emergency',
@@ -117,26 +118,128 @@ test('localized routes set html lang, titles, and hreflang alternates', async ({
   ).toHaveAttribute('href', /^https?:\/\/[^/]+\/about$/);
 });
 
-test('services route lists draft services with search, category filters, and unverified labels', async ({
+test('services route groups draft services by office with counts, filters, and unverified labels', async ({
   page,
 }) => {
   await page.goto('/services');
   await expect(
     page.getByRole('heading', { name: 'No verified service guides yet' })
   ).toHaveCount(0);
-  await expect(page.locator('.service-list-item')).toHaveCount(116);
-  await expect(page.locator('.service-list-item').first()).toContainText(
-    'Office of the Municipal Civil Registrar'
+  await expect(page.locator('.service-office-group')).toHaveCount(21);
+  await expect(page.locator('.service-list-item')).toHaveCount(117);
+
+  const gsoGroup = page.locator('.service-office-group', {
+    has: page.getByRole('heading', { name: 'General Services Office' }),
+  });
+  await expect(gsoGroup.locator('.service-office-count')).toHaveText(
+    '1 service guide'
   );
-  await expect(page.locator('.service-list-item').first()).toContainText(
+  await expect(gsoGroup.locator('.service-list-item')).toHaveCount(1);
+  await expect(gsoGroup.locator('.service-list-item')).toContainText(
+    'Issuance of Office Supplies'
+  );
+  await expect(gsoGroup.locator('.service-list-item')).toContainText(
+    'General services'
+  );
+  await expect(gsoGroup.locator('.status-badge-audience')).toHaveText(
+    'LGU staff'
+  );
+  await expect(gsoGroup.locator('.service-list-item')).toContainText(
     'Not yet verified'
+  );
+  await expect(
+    gsoGroup.getByRole('link', { name: 'General Services Office', exact: true })
+  ).toHaveAttribute('href', '/government/offices/gso');
+
+  const planningGroup = page.locator('.service-office-group', {
+    has: page.getByRole('heading', {
+      name: 'Municipal Planning and Development Office',
+    }),
+  });
+  await expect(planningGroup.locator('.service-office-count')).toHaveText(
+    '0 service guides'
+  );
+  await expect(planningGroup.locator('.service-list-item')).toHaveCount(0);
+  await expect(planningGroup).toContainText(
+    "No services listed in the Citizen's Charter"
+  );
+
+  const healthGroup = page.locator('.service-office-group', {
+    has: page.getByRole('heading', { name: 'Municipal Health Officer' }),
+  });
+  await expect(healthGroup.locator('.service-office-count')).toHaveText(
+    '29 service guides'
   );
 
   const searchInput = page.getByRole('searchbox', { name: 'Search services' });
   await searchInput.fill('delayed');
   await expect(page.locator('.service-list-item')).toHaveCount(3);
+  await expect(page.locator('.service-office-group')).toHaveCount(1);
+  await expect(page.locator('.service-office-group')).toContainText(
+    'Office of the Municipal Civil Registrar'
+  );
+  await expect(page.locator('.service-office-count')).toHaveText(
+    '3 service guides'
+  );
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(page.locator('.service-list-item')).toHaveCount(116);
+  await expect(page.locator('.service-list-item')).toHaveCount(117);
+  await expect(page.locator('.service-office-group')).toHaveCount(21);
+
+  await page.getByRole('button', { name: 'General services' }).click();
+  await expect(page.locator('.service-list-item')).toHaveCount(1);
+  await expect(page.locator('.service-office-group')).toHaveCount(1);
+  await expect(page.locator('.service-list-item').first()).toContainText(
+    'Issuance of Office Supplies'
+  );
+  await expect(page.locator('.service-office-count')).toHaveText(
+    '1 service guide'
+  );
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page.locator('.service-list-item')).toHaveCount(117);
+});
+
+test('General Services Office service renders extended Charter details', async ({
+  page,
+}) => {
+  await page.goto('/services/issuance-of-office-supplies');
+  await expect(
+    page.getByRole('heading', { name: 'Issuance of Office Supplies' })
+  ).toBeVisible();
+  await expect(page.locator('.service-guide-status')).toContainText(
+    'Not yet verified'
+  );
+  await expect(page.locator('.service-key-facts')).toContainText('Classification');
+  await expect(page.locator('.service-key-facts')).toContainText('Simple');
+  await expect(page.locator('.service-key-facts')).toContainText(
+    'Type of transaction'
+  );
+  await expect(page.locator('.service-key-facts')).toContainText(
+    'G2G – Government to Government'
+  );
+  await expect(page.locator('.service-checklist li')).toHaveCount(2);
+  await expect(page.locator('.service-steps > li')).toHaveCount(2);
+  await expect(page.locator('.service-step-label')).toContainText([
+    'Client action',
+    'Agency action',
+    'Client action',
+    'Agency action',
+  ]);
+  await expect(page.locator('.service-agency-actions > li')).toHaveCount(4);
+  await expect(page.locator('.service-steps')).toContainText(
+    'Genevieve Resuena'
+  );
+  await expect(page.locator('.service-steps')).toContainText(
+    'Rona Jeanelle B. Tanjay (GSO Head)'
+  );
+  await expect(page.locator('.service-key-facts')).toContainText(
+    '45–55 minutes'
+  );
+  await expect(page.locator('.service-guide-footer')).toContainText(
+    'Printed charter pp. 54–55'
+  );
+  await expect(page.locator('.service-guide-footer')).toContainText(
+    'Needs office confirmation'
+  );
 });
 
 test('service detail renders 6-section layout at 360px and 1280px without overflow', async ({
@@ -183,6 +286,54 @@ test('service detail renders 6-section layout at 360px and 1280px without overfl
   }
 });
 
+test('feedback and complaints page shows Charter guidance without a submission form', async ({
+  page,
+}) => {
+  await page.goto('/feedback-and-complaints');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Feedback and complaints' })
+  ).toBeVisible();
+  await expect(page.locator('main')).toContainText(
+    'Better Ubay is an unofficial, community-run portal.'
+  );
+  await expect(page.locator('main')).toContainText(
+    'Ground Floor, Municipal Hall, Ubay, Bohol'
+  );
+  await expect(page.locator('main')).toContainText('Every Friday');
+  await expect(page.locator('main')).toContainText('three (3) days');
+  await expect(page.locator('main')).toContainText(
+    'Name of the person being complained'
+  );
+  await expect(page.locator('main')).toContainText('Evidence');
+  await expect(page.locator('main')).toContainText(
+    "Citizen's Charter, Revised 2023 Edition — PDF pp. 173–174 (printed pp. 171–172)."
+  );
+  await expect(page.locator('.trust-page form')).toHaveCount(0);
+  await expect(
+    page.locator('main a[href="tel:09988682549"]')
+  ).toHaveCount(2);
+  await expect(
+    page.locator('main a[href="tel:09171063466"]')
+  ).toHaveCount(1);
+  await expect(
+    page.locator('main a[href="mailto:complaints@arta.gov.ph"]')
+  ).toHaveCount(1);
+  await expect(page.locator('main a[href="tel:84785093"]')).toHaveCount(1);
+  await expect(page.locator('main a[href="tel:8888"]')).toHaveCount(1);
+  await expect(page.locator('main a[href="tel:09088816565"]')).toHaveCount(1);
+  await expect(
+    page.getByRole('link', { name: 'Go to Corrections' })
+  ).toHaveAttribute('href', '/corrections');
+
+  await page.goto('/ceb/feedback-and-complaints');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Feedback ug mga reklamo' })
+  ).toBeVisible();
+  await expect(page.locator('main')).toContainText(
+    'Ang Better Ubay usa ka dili opisyal nga portal'
+  );
+});
+
 test('news topic labels do not lead to an unrelated government page', async ({
   page,
 }) => {
@@ -209,12 +360,36 @@ test('government route exposes listed draft offices and published officials', as
   ).toHaveCount(0);
   await expect(
     page.locator('section[aria-labelledby="offices-heading"] .directory-card')
-  ).toHaveCount(20);
+  ).toHaveCount(21);
+  await expect(
+    page.getByRole('heading', { name: "Citizen's Charter office directory" })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', {
+      name: 'Additional offices and service sections',
+    })
+  ).toBeVisible();
+  await expect(
+    page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
+      hasText: 'Office of the Secretary to the Sanggunian',
+    })
+  ).toContainText('Not yet verified');
+  await expect(
+    page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
+      hasText: 'General Services Office',
+    })
+  ).toContainText('2nd Floor, Municipal Hall');
   await expect(
     page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
       hasText: 'General Services Office',
     })
   ).toContainText('Not yet verified');
+  await expect(
+    page.locator('section[aria-labelledby="offices-heading"]')
+  ).not.toContainText('Poblacion');
+  await expect(
+    page.locator('section[aria-labelledby="offices-heading"]')
+  ).not.toContainText('Trinidad');
   await expect(
     page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
       hasText: 'Office of the Business Permits and Licenses',
@@ -338,6 +513,52 @@ test('government route exposes listed draft offices and published officials', as
   );
 });
 
+test('office service counts match between government and services directories', async ({
+  page,
+}) => {
+  await page.goto('/government');
+  const governmentCards = page.locator(
+    'section[aria-labelledby="offices-heading"] .directory-card'
+  );
+  await expect(governmentCards).toHaveCount(21);
+  const governmentCounts = await governmentCards.evaluateAll(cards =>
+    cards.map(card => [
+      card.querySelector('h2')?.textContent?.trim() ?? '',
+      card
+        .querySelector('.directory-card-service-count')
+        ?.textContent?.trim() ?? '',
+    ])
+  );
+  expect(governmentCounts).toContainEqual([
+    'General Services Office',
+    '1 service guide',
+  ]);
+  expect(governmentCounts).toContainEqual([
+    'Municipal Health Officer',
+    '29 service guides',
+  ]);
+  expect(governmentCounts).toContainEqual([
+    'Municipal Planning and Development Office',
+    '0 service guides',
+  ]);
+
+  await page.goto('/services');
+  const serviceGroups = page.locator('.service-office-group');
+  await expect(serviceGroups).toHaveCount(21);
+  const serviceCounts = await serviceGroups.evaluateAll(groups =>
+    groups.map(group => [
+      group.querySelector('h2')?.textContent?.trim() ?? '',
+      group.querySelector('.service-office-count')?.textContent?.trim() ?? '',
+    ])
+  );
+  expect(new Map(serviceCounts)).toEqual(new Map(governmentCounts));
+  const totalServices = serviceCounts.reduce(
+    (total, [, count]) => total + Number.parseInt(count, 10),
+    0
+  );
+  expect(totalServices).toBe(117);
+});
+
 test('draft office detail displays unverified label and hides review cycle fields', async ({
   page,
 }) => {
@@ -352,6 +573,50 @@ test('draft office detail displays unverified label and hides review cycle field
   await expect(page.locator('main')).toContainText('Not yet verified');
   await expect(page.locator('main')).not.toContainText('Reviewed by');
   await expect(page.locator('main')).not.toContainText('Review cycle');
+  await expect(page.locator('main')).toContainText(
+    '2nd Floor, Municipal Hall'
+  );
+  await expect(page.locator('main')).not.toContainText('Poblacion');
+  await expect(page.locator('main')).not.toContainText('Trinidad');
+  await expect(page.locator('main')).toContainText(
+    'Address standardized for directory consistency.'
+  );
+  await expect(page.locator('main')).toContainText('Needs office confirmation');
+  await expect(page.locator('main')).toContainText('Extracted on');
+  await expect(page.locator('main')).toContainText(
+    'Printed charter p. 173'
+  );
+  await expect(page.locator('main')).toContainText(
+    'Service guides from this office'
+  );
+  await expect(
+    page.getByRole('link', { name: 'Issuance of Office Supplies' })
+  ).toHaveAttribute('href', '/services/issuance-of-office-supplies');
+  await expect(
+    page.getByRole('heading', { name: 'For LGU staff' })
+  ).toBeVisible();
+  await expect(page.locator('.office-service-group')).toHaveCount(1);
+  await expect(
+    page.locator('.office-service-group .service-related-list .status-badge')
+  ).toHaveText('Not yet verified');
+
+  await page.goto('/government/offices/secretary-sanggunian');
+  await expect(
+    page.getByRole('heading', {
+      name: 'Office of the Secretary to the Sanggunian',
+    })
+  ).toBeVisible();
+  await expect(page.locator('main')).toContainText(
+    '2nd Floor, Municipal Hall'
+  );
+  await expect(page.locator('main')).not.toContainText('Poblacion');
+  await expect(page.locator('main')).toContainText('09171063466');
+  await expect(page.locator('main')).toContainText(
+    "No services listed in the Citizen's Charter"
+  );
+  await expect(
+    page.getByRole('link', { name: 'Office of the Sangguniang Bayan' })
+  ).toHaveAttribute('href', '/government/offices/sanggunian');
 
   await page.goto('/government/offices/peso');
   await expect(
@@ -361,12 +626,49 @@ test('draft office detail displays unverified label and hides review cycle field
   ).toBeVisible();
   await expect(page.locator('main')).toContainText('About PESO');
   await expect(page.locator('main')).toContainText('PESO UBAY - 2026');
+  await expect(page.locator('main')).toContainText(
+    "No services listed in the Citizen's Charter"
+  );
 
   await page.goto('/government/offices/tourism');
   await expect(
     page.getByRole('heading', { name: 'Ubay Tourism Office' })
   ).toBeVisible();
   await expect(page.locator('main')).toContainText('Ubay Tourism');
+  await expect(page.locator('main')).toContainText(
+    "No services listed in the Citizen's Charter"
+  );
+
+  await page.goto('/government/offices/civil-registrar');
+  await expect(
+    page.getByRole('heading', { name: 'Public services' })
+  ).toBeVisible();
+  await expect(page.locator('.office-service-group')).toHaveCount(1);
+  await expect(
+    page.locator('.office-service-group .service-related-list li')
+  ).toHaveCount(16);
+
+  await page.goto('/government/offices/planning');
+  await expect(
+    page.getByRole('heading', {
+      name: 'Municipal Planning and Development Office',
+    })
+  ).toBeVisible();
+  await expect(page.locator('main')).toContainText(
+    "No services listed in the Citizen's Charter"
+  );
+  await expect(page.locator('.office-service-group')).toHaveCount(0);
+
+  await page.goto('/government/offices/vice-mayor');
+  await expect(page.locator('main')).toContainText(
+    '2nd Floor, Municipal Hall'
+  );
+  await expect(page.locator('main')).toContainText('09171063466');
+  await page.goto('/government/offices/sanggunian');
+  await expect(page.locator('main')).toContainText(
+    '2nd Floor, Municipal Hall'
+  );
+  await expect(page.locator('main')).toContainText('09171063466');
 });
 
 test('barangays route lists 44 pressable disclosures with captain details', async ({
@@ -1003,7 +1305,9 @@ test('find help opens search and finds indexed pages', async ({ page }) => {
   });
   await expect(searchInput).toBeVisible();
   await searchInput.fill('emergency');
-  const resultLink = page.getByRole('link', { name: 'Emergency Contacts' });
+  const resultLink = page
+    .locator('.search-results')
+    .getByRole('link', { name: 'Emergency Contacts' });
   await expect(resultLink).toBeVisible({ timeout: 15_000 });
   await expect(resultLink).toHaveAttribute('href', '/emergency');
 
@@ -1048,22 +1352,335 @@ test('Cebuano navigation opens and searches the Cebuano index', async ({
   );
 });
 
-test('language switcher is exposed without draft labels after Cebuano review', async ({
+test('shared search suggestions support keyboard, screen readers, and mouse', async ({
   page,
 }) => {
-  for (const route of ['/', '/ceb']) {
-    await page.goto(route);
-    await waitForHydration(page);
-    const switchers = page.locator('.language-switcher');
-    await expect(switchers).toHaveCount(1);
-    await expect(switchers).toBeVisible();
-    await expect(switchers).not.toContainText('Draft - not reviewed');
-    await page.locator('.language-trigger').click();
-    const menuLink = page.locator('.language-menu a');
-    await expect(menuLink).toBeVisible();
-    await expect(menuLink).not.toContainText('Draft - not reviewed');
-    await expect(menuLink).not.toHaveAttribute('aria-label', /not reviewed/i);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+  await waitForHydration(page);
+  const input = page.getByRole('searchbox', {
+    name: 'Search pages and service guides',
+  });
+  await input.fill('delayed');
+
+  const listbox = page.getByRole('listbox', { name: 'Search suggestions' });
+  await expect(listbox).toBeVisible({ timeout: 15_000 });
+  const options = listbox.getByRole('option');
+  await expect(options).toHaveCount(3);
+  await expect(options.first()).toContainText(
+    'Office of the Municipal Civil Registrar'
+  );
+  await expect(options.first()).toContainText('Not yet verified');
+  await expect(input).toHaveAttribute(
+    'aria-controls',
+    (await listbox.getAttribute('id')) ?? ''
+  );
+  expect(await input.getAttribute('aria-activedescendant')).toBeNull();
+  await expect(page.locator('.home-search [aria-live="polite"]')).toContainText(
+    '3 suggestions available'
+  );
+
+  await input.press('ArrowDown');
+  await expect(options.nth(0)).toHaveAttribute('aria-selected', 'true');
+  const firstOptionId = await options.nth(0).getAttribute('id');
+  await expect(input).toHaveAttribute(
+    'aria-activedescendant',
+    firstOptionId ?? ''
+  );
+
+  const axeResults = await new AxeBuilder({ page }).analyze();
+  const seriousAxe = axeResults.violations.filter(
+    violation =>
+      violation.impact === 'serious' || violation.impact === 'critical'
+  );
+  expect(seriousAxe, 'Serious accessibility violations in suggestions').toEqual(
+    []
+  );
+
+  await input.press('ArrowDown');
+  await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await input.press('ArrowUp');
+  await expect(options.nth(0)).toHaveAttribute('aria-selected', 'true');
+  await input.press('Escape');
+  await expect(listbox).toHaveCount(0);
+  await expect(input).toHaveValue('delayed');
+
+  await input.press('ArrowDown');
+  await expect(listbox).toBeVisible();
+  await expect(options.nth(0)).toHaveAttribute('aria-selected', 'true');
+  const selectedPath = await options.nth(0).getAttribute('data-path');
+  expect(selectedPath).toMatch(/^\/services\//);
+  await input.press('Enter');
+  await expect(page).toHaveURL(selectedPath ?? '/services');
+  await expect(page.locator('.service-guide-status')).toContainText(
+    'Not yet verified'
+  );
+
+  await page.goto('/');
+  await waitForHydration(page);
+  const mouseInput = page.getByRole('searchbox', {
+    name: 'Search pages and service guides',
+  });
+  await mouseInput.fill('occupancy');
+  const mouseListbox = page.getByRole('listbox', {
+    name: 'Search suggestions',
+  });
+  await expect(mouseListbox).toBeVisible({ timeout: 15_000 });
+  const expectedPath =
+    (await mouseListbox
+      .getByRole('option')
+      .first()
+      .getAttribute('data-path')) ?? '';
+  await mouseListbox.getByRole('option').first().click();
+  await expect(page).toHaveURL(expectedPath);
+
+  await page.goto('/');
+  await waitForHydration(page);
+  await page
+    .getByRole('searchbox', { name: 'Search pages and service guides' })
+    .fill('health');
+  const cappedListbox = page.getByRole('listbox', {
+    name: 'Search suggestions',
+  });
+  await expect(cappedListbox).toBeVisible({ timeout: 15_000 });
+  await expect(cappedListbox.getByRole('option')).toHaveCount(8);
+
+  await page.goto('/search');
+  await waitForHydration(page);
+  const pageInput = page.getByRole('searchbox', {
+    name: 'Search pages and service guides',
+  });
+  await pageInput.fill('delayed');
+  const pageListbox = page.locator('.search-page .search-suggestions');
+  await expect(pageListbox).toBeVisible({ timeout: 15_000 });
+  await expect(pageListbox.getByRole('option')).toHaveCount(3);
+});
+
+test('search page lists grouped results in order with localized links', async ({
+  page,
+}) => {
+  await page.goto('/search?q=ubay');
+  await expect(page.locator('.search-results')).toBeVisible({
+    timeout: 15_000,
+  });
+  const groupKeys = await page
+    .locator('.search-result-group')
+    .evaluateAll(groups =>
+      groups.map(group => group.getAttribute('data-group') ?? '')
+    );
+  const canonicalOrder = ['services', 'offices', 'barangays', 'pages'];
+  expect(groupKeys.length).toBeGreaterThan(1);
+  expect(groupKeys).toEqual(
+    [...groupKeys].sort(
+      (first, second) =>
+        canonicalOrder.indexOf(first) - canonicalOrder.indexOf(second)
+    )
+  );
+  expect(groupKeys).toContain('services');
+  expect(groupKeys).toContain('offices');
+  expect(groupKeys).toContain('pages');
+  await expect(
+    page.locator('.search-result-group[data-group="services"] h2')
+  ).toHaveText('Services');
+  const firstServiceItem = page
+    .locator('.search-result-group[data-group="services"] .search-result-item')
+    .first();
+  await expect(firstServiceItem).toContainText('Not yet verified');
+  await expect(firstServiceItem.locator('.search-result-meta')).toContainText(
+    '·'
+  );
+  await expect(
+    page.locator('.search-result-group[data-group="offices"]')
+  ).toContainText('Ubay Tourism Office');
+  await expect(
+    page
+      .locator('.search-result-group[data-group="offices"]')
+      .getByRole('link', { name: 'Ubay Tourism Office' })
+  ).toHaveAttribute('href', '/government/offices/tourism');
+  await expect(
+    page.locator('.search-result-group[data-group="pages"] a').first()
+  ).toBeVisible();
+
+  await page.goto('/search?q=Poblacion');
+  const barangayGroup = page.locator(
+    '.search-result-group[data-group="barangays"]'
+  );
+  await expect(barangayGroup).toBeVisible({ timeout: 15_000 });
+  await expect(
+    barangayGroup.getByRole('link', { name: 'Poblacion' })
+  ).toHaveAttribute('href', '/barangays/poblacion');
+
+  await page.goto('/ceb/search?q=ubay');
+  await expect(page.locator('.search-results')).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(
+    page.locator('.search-result-group[data-group="services"] h2')
+  ).toHaveText('Mga serbisyo');
+  await expect(
+    page.locator('.search-result-group[data-group="offices"] h2')
+  ).toHaveText('Mga opisina');
+  await expect(
+    page.locator('.search-result-group[data-group="pages"] h2')
+  ).toHaveText('Mga panid');
+  const cebHrefs = await page
+    .locator('.search-results a')
+    .evaluateAll(links => links.map(link => link.getAttribute('href') ?? ''));
+  expect(cebHrefs.length).toBeGreaterThan(0);
+  for (const href of cebHrefs) {
+    expect(href).toMatch(/^\/ceb(\/|$)/);
   }
+});
+
+test('shared search submits with Enter locally and header suggestions work on desktop', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/ceb');
+  await waitForHydration(page);
+  const cebInput = page.getByRole('searchbox', {
+    name: 'Pangitaa ang mga panid ug giya sa serbisyo',
+  });
+  await cebInput.fill('delayed');
+  await cebInput.press('Enter');
+  await expect(page).toHaveURL(/\/ceb\/search\?q=delayed$/);
+  await expect(
+    page.getByRole('searchbox', {
+      name: 'Pangitaa ang mga panid ug giya sa serbisyo',
+    })
+  ).toHaveValue('delayed');
+  const cebServiceLink = page
+    .locator('.search-result-group[data-group="services"] a')
+    .first();
+  await expect(cebServiceLink).toBeVisible({ timeout: 15_000 });
+  await expect(cebServiceLink).toHaveAttribute('href', /^\/ceb\/services\//);
+
+  for (const width of [1280, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await waitForHydration(page);
+    const headerInput = page.getByRole('searchbox', {
+      name: 'Find help: search Better Ubay',
+    });
+    await expect(headerInput).toBeVisible();
+    const layout = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      scroll: document.documentElement.scrollWidth,
+    }));
+    expect(
+      layout.scroll,
+      `Horizontal overflow at ${width}px`
+    ).toBeLessThanOrEqual(layout.viewport);
+    if (width !== 1280) continue;
+
+    await headerInput.fill('delayed');
+    const headerList = page.locator('.header-search .search-suggestions');
+    await expect(headerList).toBeVisible({ timeout: 15_000 });
+    const options = headerList.getByRole('option');
+    await expect(options).toHaveCount(3);
+    await expect(options.first()).toContainText(
+      'Office of the Municipal Civil Registrar'
+    );
+    await expect(options.first()).toContainText('Not yet verified');
+    const box = await headerList.boundingBox();
+    expect(box).not.toBeNull();
+    if (box) {
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+    }
+    await headerInput.press('Enter');
+    await expect(page).toHaveURL(/\/search\?q=delayed$/);
+    await expect(
+      page.getByRole('searchbox', { name: 'Search pages and service guides' })
+    ).toHaveValue('delayed');
+    await expect(
+      page.locator('.search-result-group[data-group="services"]')
+    ).toBeVisible();
+  }
+});
+
+test('service result order matches across home, header, search, and services', async ({
+  page,
+}) => {
+  const queries = ['delayed', 'sanitary', 'mdrrmo'];
+
+  for (const query of queries) {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/');
+    await waitForHydration(page);
+    await page
+      .getByRole('searchbox', { name: 'Search pages and service guides' })
+      .fill(query);
+    const homeServices = page.locator(
+      '.home-search .search-suggestion[data-kind="service"]'
+    );
+    await expect(homeServices.first()).toBeVisible({ timeout: 15_000 });
+    const homePaths = await homeServices.evaluateAll(options =>
+      options.map(option => option.getAttribute('data-path') ?? '')
+    );
+    expect(homePaths.length).toBeGreaterThan(0);
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    await waitForHydration(page);
+    await page
+      .getByRole('searchbox', { name: 'Find help: search Better Ubay' })
+      .fill(query);
+    const headerServices = page.locator(
+      '.header-search .search-suggestion[data-kind="service"]'
+    );
+    await expect(headerServices.first()).toBeVisible({ timeout: 15_000 });
+    const headerPaths = await headerServices.evaluateAll(options =>
+      options.map(option => option.getAttribute('data-path') ?? '')
+    );
+    expect(headerPaths).toEqual(homePaths);
+
+    await page.goto(`/search?q=${query}`);
+    const searchServices = page.locator(
+      '.search-result-group[data-group="services"] .search-result-item a'
+    );
+    await expect(searchServices.first()).toBeVisible({ timeout: 15_000 });
+    const searchPaths = await searchServices.evaluateAll(links =>
+      links.map(link => new URL(link.href).pathname)
+    );
+    expect(searchPaths).toEqual(homePaths);
+
+    await page.goto('/services');
+    await waitForHydration(page);
+    await page
+      .getByRole('searchbox', { name: 'Search services' })
+      .fill(query);
+    await expect(page.locator('.service-list-item')).toHaveCount(
+      homePaths.length
+    );
+    const servicePaths = await page
+      .locator('.service-list-item a')
+      .evaluateAll(links => links.map(link => new URL(link.href).pathname));
+    expect(servicePaths).toEqual(homePaths);
+  }
+});
+
+test('language switcher exposes draft labels while Cebuano copy awaits review', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await waitForHydration(page);
+  const switchers = page.locator('.language-switcher');
+  await expect(switchers).toHaveCount(1);
+  await expect(switchers).toBeVisible();
+  await page.locator('.language-trigger').click();
+  const menuLink = page.locator('.language-menu a');
+  await expect(menuLink).toBeVisible();
+  await expect(menuLink).toContainText('Draft - not reviewed');
+  await expect(menuLink).toHaveAttribute('aria-label', /draft, not reviewed/i);
+
+  await page.goto('/ceb');
+  await waitForHydration(page);
+  await expect(page.locator('.language-switcher')).toHaveCount(1);
+  await expect(page.locator('.language-switcher')).toBeVisible();
+  await expect(page.locator('.language-trigger')).toContainText(
+    'Draft - not reviewed'
+  );
 });
 
 const accessibleEnglishRoutes = [
@@ -1074,6 +1691,7 @@ const accessibleEnglishRoutes = [
   '/transparency',
   '/about',
   '/sources',
+  '/feedback-and-complaints',
   '/search',
 ];
 

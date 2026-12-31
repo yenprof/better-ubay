@@ -28,6 +28,7 @@ describe('Footer', () => {
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noreferrer"');
     expect(html).toContain('Open source (MIT) on GitHub');
+    expect(html).toContain('href="/feedback-and-complaints"');
   });
 
   it('hides the repository link when the repo URL is unset', () => {
@@ -52,6 +53,7 @@ describe('Footer', () => {
     expect(html).toContain('href="/ceb/government"');
     expect(html).toContain('href="/ceb/transparency"');
     expect(html).toContain('href="/ceb/corrections"');
+    expect(html).toContain('href="/ceb/feedback-and-complaints"');
     expect(html).not.toContain('href="/services"');
     expect(html).toContain(
       'Gipadagan sa komunidad, dili opisyal nga site. Dili kini website sa gobyerno.'
