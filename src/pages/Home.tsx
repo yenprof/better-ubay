@@ -154,25 +154,25 @@ export default function Home() {
         </Link>
       </div>
 
-      <MunicipalityOverview />
-
-      <div ref={mapSectionRef}>
-        {shouldLoadMap ? (
-          <Suspense
-            fallback={
-              <div className="map-loading" role="status">
-                {messages.map.loading}
-              </div>
-            }
-          >
-            <CivicMap />
-          </Suspense>
-        ) : (
-          <div className="map-loading" role="status">
-            {messages.map.loading}
-          </div>
-        )}
-      </div>
+      <MunicipalityOverview>
+        <div ref={mapSectionRef}>
+          {shouldLoadMap ? (
+            <Suspense
+              fallback={
+                <div className="map-loading" role="status">
+                  {messages.map.loading}
+                </div>
+              }
+            >
+              <CivicMap />
+            </Suspense>
+          ) : (
+            <div className="map-loading" role="status">
+              {messages.map.loading}
+            </div>
+          )}
+        </div>
+      </MunicipalityOverview>
 
       <section className="notice-section">
         <div className="notice-inner">

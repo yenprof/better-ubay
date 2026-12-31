@@ -1,6 +1,6 @@
 # Progress
 Current phase: docs/phases/3a-government.md / docs/phases/2d-design.md / docs/phases/5-operations.md
-Current task: Handoff for requested barangay-directory statistics. Before implementation, confirm whether the request means summaries on `/barangays` or changes to barangay detail pages; each detail page already renders `BarangayDemography` with population, census, urban/rural, correspondence-code, land-area, and source-attribution fields.
+Current task: 2027-01-01 homepage follow-up — move the existing lazy map/weather block between the Ubay at a Glance introduction and the four statistics cards; keep the map lazy-loaded.
 Done: phases 0–2b; 2c (prior Cebuano copy approved 2026-12-29; 2026-12-31 additions reset `cebCopyReview` to unreviewed); 2d; 3a tasks 1–3 (44 barangays, 59 officials, 21 listed draft offices); 3b tasks 1–3 (2 listed draft documents); 4 task 1; 5 task 1; S1–S3; homepage bundle optimization, `docs/sources/` logs, E2E stabilisation.
 Blocked or waiting: ongoing collection (33 captain phones, SB/ex-officio chairmanships, office confirmations, remaining documents/notices); maintainer review/publishing of 2 draft documents, 21 draft offices, 117 draft services; Cebuano re-approval; second emergency reviewer; official PSA pages return HTTP 403 to direct fetch.
 Notes for next session:

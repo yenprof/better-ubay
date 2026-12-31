@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Landmark, Map, Ruler, UsersRound } from 'lucide-react';
 import { Link } from './RouteTransition';
 import {
@@ -10,7 +11,11 @@ import { useI18n } from '../i18n/useI18n';
 
 const populationFormat = new Intl.NumberFormat('en-PH');
 
-export default function MunicipalityOverview() {
+export default function MunicipalityOverview({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const { messages, to } = useI18n();
   const municipality = messages.home.municipality;
   const statistics = [
@@ -65,6 +70,8 @@ export default function MunicipalityOverview() {
         </div>
         <p className="section-lede">{municipality.description}</p>
       </div>
+
+      {children}
 
       <div className="stat-card-grid">
         {statistics.map(statistic => {

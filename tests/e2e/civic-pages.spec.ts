@@ -1224,6 +1224,7 @@ test('homepage shows four sourced municipal statistics', async ({
   await expect(
     overview.getByRole('heading', { name: 'Ubay at a Glance' })
   ).toBeVisible();
+  await expect(overview.locator('.map-loading')).toBeVisible();
   await expect(overview.locator('.stat-card')).toHaveCount(4);
   await expect(overview).toContainText('82,179');
   await expect(overview).toContainText('44');
@@ -1241,6 +1242,19 @@ test('homepage shows four sourced municipal statistics', async ({
   );
   await expect(overview.locator('.population-comparison')).toHaveCount(0);
   await expect(overview.locator('.municipality-map-figure')).toHaveCount(0);
+  const mapPrecedesStatistics = await page.evaluate(() => {
+    const map = document.querySelector('.municipality-overview .map-loading');
+    const cards = document.querySelector(
+      '.municipality-overview .stat-card-grid'
+    );
+    return Boolean(
+      map &&
+        cards &&
+        (map.compareDocumentPosition(cards) &
+          Node.DOCUMENT_POSITION_FOLLOWING)
+    );
+  });
+  expect(mapPrecedesStatistics).toBe(true);
   await expect(overview.locator('.stat-card-grid')).toHaveCSS(
     'grid-template-columns',
     /.+ .+/
