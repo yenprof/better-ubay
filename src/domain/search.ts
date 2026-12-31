@@ -1,4 +1,5 @@
 import type { Barangay, Office, Service } from './schemas';
+import type { Locale } from '../i18n/locale';
 
 export type SearchResultKind = 'service' | 'office' | 'barangay' | 'page';
 
@@ -46,6 +47,15 @@ export interface SiteSearchInput {
   pages: readonly StaticSearchPage[];
   categoryLabels: Readonly<Record<string, string>>;
   formatBarangayMeta?: (barangay: Barangay) => string;
+  locale?: Locale;
+}
+
+function serviceTitle(service: Service, locale: Locale | undefined): string {
+  return locale === 'ceb' && service.titleCeb ? service.titleCeb : service.title;
+}
+
+function serviceSummary(service: Service, locale: Locale | undefined): string {
+  return locale === 'ceb' && service.summaryCeb ? service.summaryCeb : service.summary ?? '';
 }
 
 interface WeightedField {
@@ -235,9 +245,9 @@ export function searchSite(input: SiteSearchInput): SiteSearchResponse {
   ).map(match => ({
     kind: 'service',
     id: match.service.id,
-    title: match.service.title,
+    title: serviceTitle(match.service, input.locale),
     path: `/services/${match.service.id}`,
-    description: match.service.summary ?? '',
+    description: serviceSummary(match.service, input.locale),
     officeName: match.officeName,
     categoryLabel: match.categoryLabel,
     isUnverified: isUnverifiedRecord(match.service),

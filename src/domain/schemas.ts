@@ -109,7 +109,9 @@ export const serviceFeeSchema = z.object({
 
 export const serviceSchema = publishedRecordSchema.extend({
   title: z.string().min(1),
+  titleCeb: z.string().min(1).nullable().optional(),
   summary: z.string().min(1).nullable().optional(),
+  summaryCeb: z.string().min(1).nullable().optional(),
   category: z.string().min(1),
   officeId: z.string().min(1),
   audience: serviceAudienceSchema.default('public'),
@@ -163,6 +165,11 @@ export const barangaySchema = publishedRecordSchema.extend({
   name: z.string().min(1),
   psgcCode: z.string().regex(/^\d+$/),
   municipality: z.string().min(1),
+  population2024: z.number().int().nonnegative(),
+  population2020: z.number().int().nonnegative(),
+  urbanRural: z.enum(['urban', 'rural']),
+  correspondenceCode: z.string().regex(/^\d{9}$/),
+  landAreaHectares: z.number().positive(),
 });
 
 export const noticeSchema = publishedRecordSchema.extend({

@@ -8,6 +8,8 @@ import type { Source } from '../../domain/schemas';
 import { dateLocale } from '../../i18n/locale';
 import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
+import BarangayDemography from '../../components/BarangayDemography';
+import BarangayMap from '../../components/BarangayMap';
 
 export function meta({
   location,
@@ -23,7 +25,7 @@ export function meta({
     return buildRecordMeta(
       location.pathname,
       barangay.name,
-      `Verified details and PSGC code ${barangay.psgcCode} for ${barangay.name}, ${barangay.municipality}.`
+      `Verified details, PSGC code ${barangay.psgcCode}, and 2024 population ${barangay.population2024} for ${barangay.name}, ${barangay.municipality}.`
     );
   }
   return buildPageMeta(location.pathname, 'barangayDetail');
@@ -113,6 +115,8 @@ export default function BarangayDetailRoute() {
               <dd>{captain?.termText ?? notYetVerified}</dd>
             </dl>
           </section>
+
+          <BarangayDemography barangay={barangay} />
         </div>
 
         <aside className="service-detail-aside">
@@ -152,6 +156,8 @@ export default function BarangayDetailRoute() {
             </Link>
           </section>
         </aside>
+
+        <BarangayMap barangay={barangay} />
       </div>
     </article>
   );

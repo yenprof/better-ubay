@@ -84,5 +84,7 @@
   "processingTime": "45–55 minutes (sum of printed step times; no total row printed)",
   "whereToGo": "General Services Office (GSO)",
   "relatedServiceIds": [],
-  "sourceNote": "Extracted from the Citizen's Charter PDF pp. 56–57 (printed pp. 54–55); the section divider on PDF p. 55 (printed p. 53) labels the General Services Office as an Internal Service, while the service table prints Classification: Simple and Type of Transaction: G2G – Government to Government. No TOTAL row is printed: the four Step 1 agency sub-actions print 5, 10, 5, and 15 minutes (35 minutes) and Step 2 prints 10–20 minutes, giving a derived sum of 45–55 minutes. The fee cell beside sub-action (c) is blank in the source. Personnel are printed as Genevieve Resuena, GSO Staff, Rona Jeanelle B. Tanjay (GSO Head), and GSO Staff."
+  "sourceNote": "Extracted from the Citizen's Charter PDF pp. 56–57 (printed pp. 54–55); the section divider on PDF p. 55 (printed p. 53) labels the General Services Office as an Internal Service, while the service table prints Classification: Simple and Type of Transaction: G2G – Government to Government. No TOTAL row is printed: the four Step 1 agency sub-actions print 5, 10, 5, and 15 minutes (35 minutes) and Step 2 prints 10–20 minutes, giving a derived sum of 45–55 minutes. The fee cell beside sub-action (c) is blank in the source. Personnel are printed as Genevieve Resuena, GSO Staff, Rona Jeanelle B. Tanjay (GSO Head), and GSO Staff.",
+  "titleCeb": "Pag-issue sa Office Supplies",
+  "summaryCeb": "Hingi og office supplies para sa isang municipal department o opisina sa pagsulod og Requisition and Issue Slip (RIS) sa General Services Office."
 }

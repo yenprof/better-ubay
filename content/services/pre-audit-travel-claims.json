@@ -67,5 +67,7 @@
   "whereToGo": "Municipal Accounting Office",
   "relatedServiceIds": [
     "pre-audit-communication-claims"
-  ]
+  ],
+  "titleCeb": "Pre-Audit ug Certification on Claims — Travel",
+  "summaryCeb": "Isulod ang travel claim supporting documents para sa pre-audit ug certification sa Municipal Accounting Office."
 }

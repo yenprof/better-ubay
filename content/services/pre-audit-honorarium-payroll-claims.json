@@ -79,5 +79,7 @@
   "relatedServiceIds": [
     "accounting-payroll-copy",
     "pre-audit-monetization-claims"
-  ]
+  ],
+  "titleCeb": "Pre-Audit ug Certification on Claims — Honorarium/Payroll",
+  "summaryCeb": "Isulod ang honorarium ug payroll claim documents para sa COS/Job Order Casuals para sa pre-audit ug certification sa Municipal Accounting Office."
 }

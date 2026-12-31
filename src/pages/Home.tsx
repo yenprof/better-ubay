@@ -11,6 +11,7 @@ import EmergencyStrip from '../components/EmergencyStrip';
 import SearchBox from '../components/SearchBox';
 import UbayMark from '../components/UbayMark';
 import { popularServices } from '../data/browser/popularServices';
+import MunicipalityOverview from '../components/MunicipalityOverview';
 import { useI18n } from '../i18n/useI18n';
 
 const CivicMap = lazy(() => import('../components/CivicMap'));
@@ -143,16 +144,6 @@ export default function Home() {
 
       <EmergencyStrip />
 
-      <section
-        className="home-fact-strip"
-        aria-label={messages.home.publicInformation.kicker}
-      >
-        <div className="home-fact-strip-inner">
-          <span>{messages.home.publicInformation.kicker}</span>
-          <strong>{messages.common.notYetVerified}</strong>
-        </div>
-      </section>
-
       <div className="home-more-actions page-section">
         <Link className="button button-primary" to={to('/services')}>
           {messages.home.hero.primaryAction}
@@ -162,6 +153,8 @@ export default function Home() {
           {messages.home.hero.secondaryAction}
         </Link>
       </div>
+
+      <MunicipalityOverview />
 
       <div ref={mapSectionRef}>
         {shouldLoadMap ? (

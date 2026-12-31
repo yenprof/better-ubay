@@ -44,5 +44,7 @@
   "processingTime": "70 minutes",
   "whereToGo": "Office of the Human Resource Management and Development (HRMD)",
   "relatedServiceIds": [],
-  "sourceNote": "Printed from the Citizen's Charter PDF (p. 20, printed p. 18): heading is \"REQUEST FOR PERSONNEL RECORDS\" while the steps say \"Service Record\"/\"service record\"; the description prints \"related to concern records and detained\" and \"to kept\"; the TOTAL row prints \"70minutes\" and leaves the fee cell blank while the two step times sum to 25 minutes."
+  "sourceNote": "Printed from the Citizen's Charter PDF (p. 20, printed p. 18): heading is \"REQUEST FOR PERSONNEL RECORDS\" while the steps say \"Service Record\"/\"service record\"; the description prints \"related to concern records and detained\" and \"to kept\"; the TOTAL row prints \"70minutes\" and leaves the fee cell blank while the two step times sum to 25 minutes.",
+  "titleCeb": "Request for Personnel Records",
+  "summaryCeb": "Hingi og personnel records para sa LGU-Ubay employee sa pagsulod sa authorization letter (kung di nigawas ang nagrequest) ug accomplished Request Form, pina mag-antos hangtud nga na-prepare ug na-release ang rekord."
 }

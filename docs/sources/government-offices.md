@@ -4,9 +4,10 @@ Routes: `/government` (offices section), `/government/offices/:slug`,
 `/ceb/government`, `/ceb/government/offices/:slug`. Office cards on
 `/government` show service counts derived from listed service records; office
 detail pages show office details then linked services grouped by audience
-(public, LGU staff, barangay) with only non-empty groups rendered.
+(public, LGU staff, barangay) with only non-empty groups rendered; offices
+without a linked service show `No services listed in the Citizen's Charter`.
 
-Content: 21 draft office records under `content/offices/*.json`
+Content: all 21 draft office records are retained under `content/offices/*.json`
 (`status: "draft"`, `verification: "unverified"`,
 `verificationStatus: "needs_office_confirmation"`, `reviewedBy: null`,
 `lastReviewed: null`), publicly listed as "Not yet verified"; 0 published.
@@ -30,9 +31,10 @@ Notes:
   `2nd Floor, Municipal Hall`, `First Floor, Municipal Hall`,
   `Municipal Health Building`, `Ground Floor, Municipal Building`).
   `secretary-sanggunian` splits the grouped directory row (Vice Mayor /
-  Sangguniang Bayan / Secretary to the Sanggunian), shares the printed
-  `09171063466` and `2nd Floor, Municipal Hall` address, and sets
-  `parentOfficeId: "sanggunian"`.
+  Sangguniang Bayan / Secretary to the Sanggunian), mirrors `vice-mayor` and
+  `sanggunian` for contact fields (`09171063466`, `2nd Floor, Municipal Hall`,
+  null email/website), Charter source pages, and directory/verification
+  metadata, and sets `parentOfficeId: "sanggunian"`.
 - `vice-mayor`, `sanggunian`, `secretary-sanggunian`, and `mdrrmo` share the
   printed number `09171063466` (the directory groups several offices on one
   row); confirm each line with the office.

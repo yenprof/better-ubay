@@ -37,5 +37,7 @@
   "relatedServiceIds": [
     "sb-constituency-assistance-services"
   ],
-  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 14, printed p. 12): heading writes \"1. FRONTLINE SERVICE\", \"Issuance\", and \"Ordered\"; header prints \"OFFICEOFTHEMUNICIPAL VICEMAYOR\"; no requirements/checklist table is printed; the TOTAL row leaves the fee cell blank and prints \"56 minutes\"."
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 14, printed p. 12): heading writes \"1. FRONTLINE SERVICE\", \"Issuance\", and \"Ordered\"; header prints \"OFFICEOFTHEMUNICIPAL VICEMAYOR\"; no requirements/checklist table is printed; the TOTAL row leaves the fee cell blank and prints \"56 minutes\".",
+  "titleCeb": "Sign All Ordinances, Resolutions, Final Minutes, Orders, Issuance, Warrants, Ordered, Disbursement sa Sangguniang Bayan",
+  "summaryCeb": "Isulod ang approved Sangguniang Bayan ordinances, resolutions, final minutes, orders, issuances, warrants, ug disbursement documents para sa pirma sa Vice Mayor; SB members may also request preparation and release of documents."
 }

@@ -73,7 +73,7 @@ export default function SearchBox({
 }: SearchBoxProps) {
   const generatedId = useId();
   const navigate = useNavigate();
-  const { messages, to } = useI18n();
+  const { messages, to, locale } = useI18n();
   const resolvedInputId = inputId ?? `${generatedId}-input`;
   const listboxId = `${generatedId}-listbox`;
   const hintId = `${generatedId}-hint`;
@@ -101,16 +101,17 @@ export default function SearchBox({
       services: sourceData.services,
       offices: sourceData.offices,
       barangays: sourceData.barangays,
-      pages: pageIndex,
-      categoryLabels: messages.servicesPage.categoryLabels,
-      formatBarangayMeta: barangay =>
+    pages: pageIndex,
+    categoryLabels: messages.servicesPage.categoryLabels,
+    locale,
+    formatBarangayMeta: barangay =>
         formatMessage(messages.barangaysPage.cardMeta, {
           psgcCode: barangay.psgcCode,
           municipality: barangay.municipality,
         }),
     });
     return response.flat.slice(0, 8);
-  }, [autoOpenSuggestions, currentValue, messages, pageIndex, sourceData]);
+  }, [autoOpenSuggestions, currentValue, locale, messages, pageIndex, sourceData]);
 
   const suggestionsOpen = open && suggestions.length > 0;
   const visibleActiveIndex =

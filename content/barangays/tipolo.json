@@ -3,7 +3,10 @@
   "status": "published",
   "verification": "unverified",
   "sourceIds": [
-    "psa-psgc-ubay-barangays"
+    "psa-psgc-ubay-barangays",
+    "psa-2024-census-ubay-barangays",
+    "psa-2020-census-ubay-barangays",
+    "ppdo-bohol-land-classification-ubay"
   ],
   "lastReviewed": "2026-12-27T12:00:00.000Z",
   "reviewedBy": "yenprof",
@@ -11,5 +14,10 @@
   "supersededBy": null,
   "name": "Tipolo",
   "psgcCode": "0701246048",
-  "municipality": "Ubay"
+  "municipality": "Ubay",
+  "population2024": 3082,
+  "population2020": 2995,
+  "urbanRural": "rural",
+  "correspondenceCode": "071246048",
+  "landAreaHectares": 530.348
 }

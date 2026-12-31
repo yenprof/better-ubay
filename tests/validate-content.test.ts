@@ -88,6 +88,44 @@ describe('content validation', () => {
     });
   });
 
+  it('keeps all 21 offices and aligns secretary-sanggunian contacts with Vice Mayor and Sanggunian', async () => {
+    const content = await loadCivicContent(process.cwd());
+    const officeById = new Map(content.offices.map(office => [office.id, office]));
+
+    expect(officeById.size).toBe(21);
+    expect(officeById.has('secretary-sanggunian')).toBe(true);
+    expect(officeById.has('peso')).toBe(true);
+    expect(officeById.has('tourism')).toBe(true);
+
+    const sharedOfficeFields = {
+      address: '2nd Floor, Municipal Hall',
+      phone: '09171063466',
+      email: null,
+      website: null,
+      directoryListing: 'charter-directory',
+      sourceIds: ['lgu-ubay-citizens-charter'],
+      sourcePdfPages: [175],
+      printedCharterPages: [173],
+      status: 'draft',
+      verification: 'unverified',
+      verificationStatus: 'needs_office_confirmation',
+    };
+    for (const id of ['vice-mayor', 'sanggunian', 'secretary-sanggunian']) {
+      expect(officeById.get(id)).toMatchObject(sharedOfficeFields);
+    }
+    expect(officeById.get('secretary-sanggunian')?.parentOfficeId).toBe(
+      'sanggunian'
+    );
+    expect(officeById.get('bplo')).toMatchObject({
+      address: null,
+      phone: null,
+    });
+    expect(officeById.get('menro')).toMatchObject({
+      address: null,
+      phone: null,
+    });
+  });
+
   it('accepts an empty content repository', async () => {
     const root = await makeRoot();
     await expect(loadCivicContent(root)).resolves.toMatchObject({
@@ -367,8 +405,14 @@ describe('content validation', () => {
         name: 'Published Fake Barangay',
         psgcCode: '000000001',
         municipality: 'Fake Municipality',
-      })
+        population2024: 100,
+        population2020: 90,
+        urbanRural: 'rural',
+        correspondenceCode: '000000001',
+        landAreaHectares: 10.5,
+      }),
     );
+
     await writeFile(
       join(root, 'content/officials/fake-captain.json'),
       JSON.stringify({
@@ -450,8 +494,14 @@ describe('content validation', () => {
         name: 'Draft Fake Barangay',
         psgcCode: '000000002',
         municipality: 'Fake Municipality',
-      })
+        population2024: 50,
+        population2020: 45,
+        urbanRural: 'rural',
+        correspondenceCode: '000000002',
+        landAreaHectares: 5.25,
+      }),
     );
+
     await writeFile(
       join(root, 'content/officials/fake-captain.json'),
       JSON.stringify({

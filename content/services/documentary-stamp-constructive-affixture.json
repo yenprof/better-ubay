@@ -47,5 +47,7 @@
   "relatedServiceIds": [
     "real-property-tax-clearance",
     "community-tax-certificate-cedula"
-  ]
+  ],
+  "titleCeb": "Pag-issue sa Official Receipt sa Gamit sa Constructive Affixture sa Documentary Stamp",
+  "summaryCeb": "Bayri og Documentary Stamp Tax (DST) ug tuman sa Official Receipt bilang patunay sa constructive affixture sa mga sertipikasyon."
 }

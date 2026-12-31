@@ -123,6 +123,7 @@ export const cebMessages: Messages = {
     weatherRainShowers: 'Pag-ulan',
     weatherThunderstorms: 'Unos nga dunay kilat ug dalugdog',
     weatherCurrent: 'Kasamtangang kahimtang sa panahon',
+    staticBadge: 'Static nga reperensya nga mapa',
   },
   pages: {
     home: {
@@ -297,6 +298,40 @@ export const cebMessages: Messages = {
       noticesTitle: 'Lokal nga pahibalo',
       noticesText:
         'Napamatud-ang anunsyo ug update sa munisipyo gikan sa pampublikong tinubdan.',
+    },
+    municipality: {
+      kicker: 'Kasamtangang hitsura sa munisipyo',
+      title: 'Munisipyo sa Ubay',
+      description:
+        'Estadistika para sa tibuok munisipyo sa Ubay, Bohol. Ang datos sa barangay gipatik nga isigkasing barangay.',
+      populationLabel: 'Total nga populasyon (2024)',
+      populationNote: '2024 Census of Population, gihimo niadtong Hulyo 1, 2024',
+      barangaysLabel: 'Total nga mga barangay',
+      barangaysNote: 'Mga barangay sa Munisipyo sa Ubay',
+      landAreaLabel: 'Total nga area sa yuta',
+      incomeLabel: 'Klase sa kita',
+      incomeNote:
+        '1st Class nga Munisipyo, subject sa pagpamatuod batok sa pinakabag-ong opisyal nga klasipikasyon',
+      provinceLabel: 'Probinsya',
+      provinceNote: 'Bohol',
+      regionLabel: 'Rehiyon',
+      regionNote: 'Central Visayas',
+      comparisonTitle: 'Pagtandi sa populasyon',
+      population2020: '2020',
+      population2024: '2024',
+      populationChartLabel:
+        'Populasyon niadtong 2020: {previous}; populasyon niadtong 2024: {current}.',
+      populationChange: '{change} (mga {percent})',
+      censusDateLabel: 'Petsa sa reperensya sa census',
+      staticBadge: 'Static nga reperensya nga mapa',
+      staticAlt: 'Opisyal nga base map sa Bohol PPDO para sa Munisipyo sa Ubay, Bohol',
+      staticCaption:
+        'Opisyal nga base map sa Bohol PPDO para sa Munisipyo sa Ubay (A4 landscape). Static nga reperensya nga mapa, dili interactive nga boundary map.',
+      sourceNote:
+        'Populasyon: Philippine Statistics Authority, 2024 Census of Population (niadtong Hulyo 1, 2024) ug 2020 Census of Population and Housing. Area sa yuta: Bohol Provincial Planning and Development Office (PPDO), Land Classification – Ubay, 2nd District (total 25,306.331 hectares). Klase sa kita: 1st Class nga Munisipyo, subject sa pagpamatuod batok sa pinakabag-ong opisyal nga klasipikasyon.',
+      viewBarangays: 'Tan-awa ang tanang 44 ka barangay',
+      municipalityOnlyNote:
+        'Estadistika para sa tibuok munisipyo lamang. Ang datos sa barangay wala apil niining total.',
     },
   },
   servicesPage: {
@@ -486,18 +521,41 @@ export const cebMessages: Messages = {
     kicker: 'Barangay',
     verificationLabel: 'Estado sa pagpamatuod:',
     detailsHeading: 'Detalye sa barangay',
-    psgcCode: 'Kodigo sa PSGC',
-    municipality: 'Munisipyo',
-    captainLabel: 'Punong Barangay',
-    phoneLabel: 'Telepono',
-    termLabel: 'Termino',
-    sources: 'Mga tinubdan',
-    review: 'Pagsusi',
-    lastReviewed: 'Kataposang gisusi',
-    reviewedBy: 'Gisusi ni',
-    reviewCycle: 'Siklo sa pagsusi',
-    suggestCorrection: 'Magsugyot og koreksyon',
-  },
+  psgcCode: 'Kodigo sa PSGC',
+  municipality: 'Munisipyo',
+  captainLabel: 'Punong Barangay',
+  phoneLabel: 'Telepono',
+  termLabel: 'Termino',
+  sources: 'Mga tinubdan',
+  review: 'Pagsusi',
+  lastReviewed: 'Kataposang gisusi',
+  reviewedBy: 'Gisusi ni',
+  reviewCycle: 'Siklo sa pagsusi',
+  demographyHeading: 'Populasyon ug yuta',
+  population2024: 'Populasyon 2024',
+  population2020: 'Populasyon 2020',
+  populationChange: 'Pagbag-o, 2020–2024',
+  censusReferenceDate: 'Petsa sa reperensya sa census',
+  urbanRural: 'Urban/rural',
+  urban: 'Urban',
+  rural: 'Rural',
+  correspondenceCode: 'Correspondence code',
+  landArea: 'Area sa yuta',
+  populationSource:
+    'Populasyon: Philippine Statistics Authority, 2024 Census of Population (niadtong Hulyo 1, 2024), nga dunay pagtandi sa 2020 Census.',
+  landSource:
+    'Area sa yuta: Bohol Provincial Planning and Development Office (PPDO), Land Classification – Ubay, 2nd District.',
+  mapKicker: 'Reperensya sa heograpiya',
+  mapTitle: '{barangayName} — reperensya sa heograpiya',
+  mapAlt: 'Opisyal nga base map sa Bohol PPDO nga gigamit isip static nga reperensya para sa {barangayName}',
+  mapCaption:
+    'Opisyal nga base map sa Bohol PPDO (A4 landscape) para sa Munisipyo sa Ubay, nga gipakita isip static nga reperensya. Dili kini interactive nga boundary map sa barangay.',
+  mapNote:
+    'Ang anaa nga opisyal nga dataset naghatag sa base map sa munisipyo, dili sa indibidwal nga boundary sa barangay. Kining mapaha nagpaila sa Munisipyo sa Ubay ug sa barangay nga gitan-aw; kini usa ka static nga reperensya nga mapa, dili interactive nga boundary map sa barangay.',
+  mapFactsTitle: 'Reperensya sa barangay',
+  barangayName: 'Barangay',
+  suggestCorrection: 'Magsugyot og koreksyon',
+},
   directory: {
     news: {
       kicker: 'Lokal nga pahibalo',

@@ -12,7 +12,7 @@ type ResultGroupKey = 'services' | 'offices' | 'barangays' | 'pages';
 
 export default function SearchPage() {
   const [searchParams] = useSearchParams();
-  const { messages, to } = useI18n();
+  const { messages, to, locale } = useI18n();
   const page = messages.searchPage;
   const queryParam = searchParams.get('q') ?? '';
   const [queryState, setQueryState] = useState({
@@ -40,6 +40,7 @@ export default function SearchPage() {
     barangays: sourceData.barangays,
     pages: staticPages,
     categoryLabels: messages.servicesPage.categoryLabels,
+    locale,
     formatBarangayMeta: barangay =>
       formatMessage(messages.barangaysPage.cardMeta, {
         psgcCode: barangay.psgcCode,

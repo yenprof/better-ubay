@@ -14,7 +14,7 @@ import type {
   ServiceStep,
   Source,
 } from '../../domain/schemas';
-import { dateLocale, formatMessage } from '../../i18n/locale';
+import { dateLocale, formatMessage, localeFromPath } from '../../i18n/locale';
 import { buildPageMeta, buildRecordMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
@@ -27,11 +27,13 @@ export function meta({
 }) {
   const service = params?.slug ? loadListedServiceById(params.slug) : null;
   if (service) {
-    return buildRecordMeta(
-      location.pathname,
-      service.title,
-      service.summary ?? `${service.title} (${service.category}) in Ubay, Bohol.`
-    );
+    const isCeb = localeFromPath(location.pathname) === 'ceb';
+    const title = isCeb && service.titleCeb ? service.titleCeb : service.title;
+    const summary =
+      isCeb && service.summaryCeb
+        ? service.summaryCeb
+        : service.summary ?? `${service.title} (${service.category}) in Ubay, Bohol.`;
+    return buildRecordMeta(location.pathname, title, summary);
   }
   return buildPageMeta(location.pathname, 'serviceDetail');
 }
@@ -109,6 +111,10 @@ export default function ServiceDetailRoute() {
   const notYetVerified = messages.common.notYetVerified;
 
   const service = loadListedServiceById(slug ?? '');
+  const serviceTitle =
+    locale === 'ceb' && service?.titleCeb ? service.titleCeb : service?.title;
+  const serviceSummary =
+    locale === 'ceb' && service?.summaryCeb ? service.summaryCeb : service?.summary;
 
   if (!service) {
     return (
@@ -193,9 +199,9 @@ export default function ServiceDetailRoute() {
           <p className="section-kicker">
             {office ? office.name : service.category}
           </p>
-          <h1>{service.title}</h1>
-          {service.summary && (
-            <p className="service-guide-summary">{service.summary}</p>
+          <h1>{serviceTitle}</h1>
+          {serviceSummary && (
+            <p className="service-guide-summary">{serviceSummary}</p>
           )}
           {isUnverified && (
             <p className="service-guide-status">
@@ -530,7 +536,9 @@ export default function ServiceDetailRoute() {
                 {relatedServices.map(related => (
                   <li key={related.id}>
                     <Link to={to(`/services/${related.id}`)}>
-                      {related.title}
+                      {locale === 'ceb' && related.titleCeb
+                        ? related.titleCeb
+                        : related.title}
                     </Link>
                   </li>
                 ))}

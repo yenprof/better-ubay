@@ -38,5 +38,7 @@
   "relatedServiceIds": [
     "death-registration-timely",
     "delayed-death-registration"
-  ]
+  ],
+  "titleCeb": "Pagpalagan sa Sanitation Code — Pag-review sa Sertipikasyon sa Kamatayon ug Verbal Autopsy",
+  "summaryCeb": "I-review ang sertipikasyon sa kamatayon sa mga doktor sa RHU (para sa mga namatay sa ospital) o magpahuman og verbal autopsy (para sa mga namatay sa balay) bago itala sa sivil na rehistro."
 }

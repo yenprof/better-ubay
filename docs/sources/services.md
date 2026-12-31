@@ -6,7 +6,9 @@ feedback and complaints guidance: `/feedback-and-complaints`,
 records by office (all 21 listed offices with counts when unfiltered, matching
 offices only when searching/filtering) using readable category labels while
 preserving existing `q` and `category` URLs; office detail pages group linked
-services under public, LGU staff, or barangay headings, public first.
+services under public, LGU staff, or barangay headings, public first. Offices
+with no linked service show `No services listed in the Citizen's Charter` on
+office detail and in unfiltered `/services` groups.
 
 Content: `content/services/*.json` - 117 draft service guides across 17 offices
 and 14 categories (16 `civil-registrar`, 4 `bplo`, 2 `engineering`, 3 `mdrrmo`,

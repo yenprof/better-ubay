@@ -3,7 +3,10 @@
   "status": "published",
   "verification": "unverified",
   "sourceIds": [
-    "psa-psgc-ubay-barangays"
+    "psa-psgc-ubay-barangays",
+    "psa-2024-census-ubay-barangays",
+    "psa-2020-census-ubay-barangays",
+    "ppdo-bohol-land-classification-ubay"
   ],
   "lastReviewed": "2026-12-27T12:00:00.000Z",
   "reviewedBy": "yenprof",
@@ -11,5 +14,10 @@
   "supersededBy": null,
   "name": "Gabi",
   "psgcCode": "0701246019",
-  "municipality": "Ubay"
+  "municipality": "Ubay",
+  "population2024": 1555,
+  "population2020": 1507,
+  "urbanRural": "rural",
+  "correspondenceCode": "071246019",
+  "landAreaHectares": 1157.01
 }

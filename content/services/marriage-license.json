@@ -122,5 +122,7 @@
     }
   ],
   "processingTime": "11 Days (If Release date falls on a holiday, the next working day; if it falls on Saturday or Sunday, release shall be on a Monday. Marriage license shall be issued on the 11th day from the submission of the application)",
-  "whereToGo": null
+  "whereToGo": null,
+  "titleCeb": "Marriage License",
+  "summaryCeb": "Mag-aplya ug tuman og marriage license nga valid sa 120 ka adlaw sa nahatag sa Pilipinas."
 }

@@ -104,6 +104,7 @@ export const enMessages = {
     weatherRainShowers: 'Rain showers',
     weatherThunderstorms: 'Thunderstorms',
     weatherCurrent: 'Current conditions',
+    staticBadge: 'Static reference map',
   },
   pages: {
     home: {
@@ -278,6 +279,40 @@ export const enMessages = {
       noticesTitle: 'Local notices',
       noticesText:
         'Verified announcements and municipal updates from public sources.',
+    },
+    municipality: {
+      kicker: 'Municipality at a glance',
+      title: 'Municipality of Ubay',
+      description:
+        'Municipality-wide statistics for Ubay, Bohol. Barangay-level figures are published separately on each barangay page.',
+      populationLabel: 'Total population (2024)',
+      populationNote: '2024 Census of Population, counted as of July 1, 2024',
+      barangaysLabel: 'Total barangays',
+      barangaysNote: 'Barangays in the Municipality of Ubay',
+      landAreaLabel: 'Total land area',
+      incomeLabel: 'Income classification',
+      incomeNote:
+        '1st Class Municipality, subject to verification against the latest applicable official classification',
+      provinceLabel: 'Province',
+      provinceNote: 'Bohol',
+      regionLabel: 'Region',
+      regionNote: 'Central Visayas',
+      comparisonTitle: 'Population comparison',
+      population2020: '2020',
+      population2024: '2024',
+      populationChartLabel:
+        'Population in 2020: {previous}; population in 2024: {current}.',
+      populationChange: '{change} (approximately {percent})',
+      censusDateLabel: 'Census reference date',
+      staticBadge: 'Static reference map',
+      staticAlt: 'Official Bohol PPDO base map of the Municipality of Ubay, Bohol',
+      staticCaption:
+        'Official Bohol PPDO municipal base map (A4 landscape) for the Municipality of Ubay. This is a static reference map, not an interactive boundary map.',
+      sourceNote:
+        'Population: Philippine Statistics Authority, 2024 Census of Population (as of July 1, 2024) and 2020 Census of Population and Housing. Land area: Bohol Provincial Planning and Development Office (PPDO), Land Classification – Ubay, 2nd District (total 25,306.331 hectares). Income classification: 1st Class Municipality, subject to verification against the latest applicable official classification.',
+      viewBarangays: 'View all 44 barangays',
+      municipalityOnlyNote:
+        'Municipality-wide statistics only. Barangay-level figures are not included in these totals.',
     },
   },
   servicesPage: {
@@ -467,18 +502,42 @@ export const enMessages = {
     kicker: 'Barangay',
     verificationLabel: 'Verification status:',
     detailsHeading: 'Barangay details',
-    psgcCode: 'PSGC code',
-    municipality: 'Municipality',
-    captainLabel: 'Punong Barangay',
-    phoneLabel: 'Phone',
-    termLabel: 'Term',
-    sources: 'Sources',
-    review: 'Review',
-    lastReviewed: 'Last reviewed',
-    reviewedBy: 'Reviewed by',
-    reviewCycle: 'Review cycle',
-    suggestCorrection: 'Suggest a correction',
-  },
+  psgcCode: 'PSGC code',
+  municipality: 'Municipality',
+  captainLabel: 'Punong Barangay',
+  phoneLabel: 'Phone',
+  termLabel: 'Term',
+  sources: 'Sources',
+  review: 'Review',
+  lastReviewed: 'Last reviewed',
+  reviewedBy: 'Reviewed by',
+  reviewCycle: 'Review cycle',
+  demographyHeading: 'Population and land',
+  population2024: '2024 population',
+  population2020: '2020 population',
+  populationChange: 'Change, 2020–2024',
+  censusReferenceDate: 'Census reference date',
+  urbanRural: 'Urban/rural',
+  urban: 'Urban',
+  rural: 'Rural',
+  correspondenceCode: 'Correspondence code',
+  landArea: 'Land area',
+  populationSource:
+    'Population: Philippine Statistics Authority, 2024 Census of Population (as of July 1, 2024), with 2020 Census comparison.',
+  landSource:
+    'Land area: Bohol Provincial Planning and Development Office (PPDO), Land Classification – Ubay, 2nd District.',
+  mapKicker: 'Geographic reference',
+  mapTitle: '{barangayName} — geographic reference',
+  mapAlt:
+    'Official Bohol PPDO base map used as a static reference for {barangayName}',
+  mapCaption:
+    'Official Bohol PPDO municipal base map (A4 landscape) for the Municipality of Ubay, shown as a static reference. It is not an interactive barangay boundary map.',
+  mapNote:
+    'The available official dataset provides the municipal base map, not individual barangay boundaries. This map identifies the Municipality of Ubay and the barangay being viewed; it is a static reference map, not an interactive barangay boundary map.',
+  mapFactsTitle: 'Barangay reference',
+  barangayName: 'Barangay',
+  suggestCorrection: 'Suggest a correction',
+},
   directory: {
     news: {
       kicker: 'Local notices',

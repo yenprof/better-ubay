@@ -69,5 +69,7 @@
   "relatedServiceIds": [
     "flu-and-pneumococcal-vaccine",
     "outpatient-consultation"
-  ]
+  ],
+  "titleCeb": "Infectious Medicine Services — Pandemic Response COVID-19",
+  "summaryCeb": "Makuha og COVID-19 PCR/RAT testing, quarantine monitoring ug referral, vaccination, ug fit-to-travel medical certificates."
 }

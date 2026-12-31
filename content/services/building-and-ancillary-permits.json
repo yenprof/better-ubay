@@ -67,5 +67,7 @@
   "relatedServiceIds": [
     "certificate-of-occupancy"
   ],
-  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 44–47, printed pp. 42–45): includes \"in case o Architectural documents\", \"g. Master Planner, in case of plumbing documents\" (for Master Plumber), and \"e, DPWH\"."
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 44–47, printed pp. 42–45): includes \"in case o Architectural documents\", \"g. Master Planner, in case of plumbing documents\" (for Master Plumber), and \"e, DPWH\".",
+  "titleCeb": "Pag-issue sa mga Permiso sa Pagtukod ug Iba pang Permiso",
+  "summaryCeb": "Mag-aplya og Permiso sa Pagtukod ug iba pang permiso sa pagtukod bago magtukod o i-renobate ang isang estruktura."
 }

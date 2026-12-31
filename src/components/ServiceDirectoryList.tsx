@@ -14,7 +14,7 @@ export default function ServiceDirectoryList({
   officeNames?: Map<string, string>;
   includeEmptyOffices?: boolean;
 }) {
-  const { messages, to } = useI18n();
+  const { messages, to, locale } = useI18n();
   const page = messages.servicesPage;
   const common = messages.common;
   const notYetVerified = common.notYetVerified;
@@ -24,6 +24,10 @@ export default function ServiceDirectoryList({
   });
   const categoryLabel = (category: string) =>
     (page.categoryLabels as Record<string, string>)[category] ?? category;
+  const serviceTitle = (service: Service) =>
+    locale === 'ceb' && service.titleCeb ? service.titleCeb : service.title;
+  const serviceSummary = (service: Service) =>
+    locale === 'ceb' && service.summaryCeb ? service.summaryCeb : service.summary;
 
   return (
     <div className="service-office-directory">
@@ -68,7 +72,7 @@ export default function ServiceDirectoryList({
                       >
                         <span className="service-list-copy">
                           <strong className="service-list-title">
-                            {service.title}
+                            {serviceTitle(service)}
                           </strong>
                           <span className="service-list-meta">
                             <span>{categoryLabel(service.category)}</span>
@@ -87,9 +91,9 @@ export default function ServiceDirectoryList({
                               </span>
                             )}
                           </span>
-                          {service.summary && (
+                          {serviceSummary(service) && (
                             <span className="service-list-summary">
-                              {service.summary}
+                              {serviceSummary(service)}
                             </span>
                           )}
                         </span>

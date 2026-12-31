@@ -37,5 +37,7 @@
   "relatedServiceIds": [
     "medico-legal-post-mortem-examination",
     "outpatient-consultation"
-  ]
+  ],
+  "titleCeb": "Medico Legal Services — Documentation of Injury, Severity",
+  "summaryCeb": "Magpahuman og pisikal na pagsusuri para sa medico-legal documentation of physical injury ug severity."
 }
