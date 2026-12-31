@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 import { Landmark, Map, Ruler, UsersRound } from 'lucide-react';
 import { Link } from './RouteTransition';
 import {
@@ -76,25 +76,30 @@ export default function MunicipalityOverview({
       <div className="stat-card-grid">
         {statistics.map(statistic => {
           const Icon = statistic.icon;
+          const isLandArea = statistic.label === municipality.landAreaLabel;
           return (
-            <article className="stat-card" key={statistic.label}>
-              <Icon className="stat-card-icon" aria-hidden />
-              <span className="stat-card-label">{statistic.label}</span>
-              <strong className="stat-card-value">{statistic.value}</strong>
-              <a
-                className="stat-card-reference"
-                href={statistic.source}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {statistic.reference}
-              </a>
-            </article>
+            <React.Fragment key={statistic.label}>
+              <article className="stat-card">
+                <Icon className="stat-card-icon" aria-hidden />
+                <span className="stat-card-label">{statistic.label}</span>
+                <strong className="stat-card-value">{statistic.value}</strong>
+                <a
+                  className="stat-card-reference"
+                  href={statistic.source}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {statistic.reference}
+                </a>
+              </article>
+              {isLandArea && (
+                <Link className="text-link" to={to('/barangays')}>
+                  {municipality.viewBarangays}
+                </Link>
+              )}
+            </React.Fragment>
           );
         })}
-        <Link className="text-link" to={to('/barangays')}>
-          {municipality.viewBarangays}
-        </Link>
       </div>
     </section>
   );
