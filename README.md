@@ -17,6 +17,7 @@ It is designed to help residents find public service guidance, government direct
 - Responsive Better Ubay civic interface
 - Original Better Ubay SVG emblem
 - Ubay map using OpenStreetMap
+- Interactive PSGC-matched barangay boundary maps (lazy-loaded)
 - Live Ubay weather using Open-Meteo
 - Emergency information route
 - Services and service detail routes
@@ -82,6 +83,7 @@ Third-party material keeps its own terms:
 - Third-party npm packages listed in `package.json` and `package-lock.json` (including React, React Router, Vite, TypeScript, Zod, Lucide, Leaflet, Pagefind, Playwright, and axe-core) retain their respective licenses.
 - The Manrope font loaded from Google Fonts retains its font license.
 - The map boundary in the Better Ubay logo is based on NAMRIA and Philippine Statistics Authority (PSA) data, CC BY-IGO 3.0, via [philippines-json-maps](https://github.com/faeldon/philippines-json-maps) (MIT), simplified and restyled for Better Ubay. This map portion is not covered by the Better Ubay MIT license.
+- The interactive barangay boundary dataset in `public/geo/ubay-barangays.geojson` is unchanged from [philippines-json-maps](https://github.com/faeldon/philippines-json-maps) at commit `c723de5be61a2445cb1494d4f8c00ec211a30601` (PSGC 3Q 2026, `medres` 1% simplification). Boundaries are NAMRIA and PSA data via OCHA COD-AB, CC BY-IGO 3.0, and are not covered by the Better Ubay MIT license; these simplified outlines are not official survey boundaries or land-area measurements.
 - The municipal hall hero photograph is sourced from the Municipality of Ubay official Facebook page and used for this non-commercial community portal with credit retained; see [docs/image-credits.md](docs/image-credits.md). It is not covered by the Better Ubay MIT license.
 - OpenStreetMap map data and tiles remain © OpenStreetMap contributors and subject to the Open Database License and OpenStreetMap's terms.
 - Open-Meteo weather data and API remain subject to Open-Meteo's terms and attribution requirements.

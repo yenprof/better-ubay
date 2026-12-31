@@ -1,5 +1,49 @@
+import { readdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+
+const transparentTile = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+  'base64'
+);
+
+async function stubMapTiles(page: Page) {
+  await page.route(/tile\.openstreetmap\.org/, route =>
+    route.fulfill({
+      status: 200,
+      contentType: 'image/png',
+      body: transparentTile,
+    })
+  );
+}
+
+async function loadBarangayRecords() {
+  const directory = join(process.cwd(), 'content/barangays');
+  const files = (await readdir(directory)).filter(file =>
+    file.endsWith('.json')
+  );
+  const records = await Promise.all(
+    files.map(async file => {
+      const record = JSON.parse(
+        await readFile(join(directory, file), 'utf8')
+      ) as Record<string, unknown>;
+      if (
+        typeof record.id !== 'string' ||
+        typeof record.name !== 'string' ||
+        typeof record.psgcCode !== 'string'
+      ) {
+        throw new Error(`Invalid barangay fixture ${file}`);
+      }
+      return {
+        id: record.id,
+        name: record.name,
+        psgcCode: record.psgcCode,
+      };
+    })
+  );
+  return records.sort((first, second) => first.name.localeCompare(second.name));
+}
 
 const englishRoutes = [
   '/',
@@ -813,6 +857,381 @@ test('barangay detail displays Punong Barangay, term, and sources', async ({
   await expect(
     benliwDetails.getByRole('link', { name: 'Phone: 0950 021 5433' })
   ).toHaveAttribute('href', 'tel:09500215433');
+});
+
+test('barangay boundary map lazy-loads only the Ubay dataset and supports zoom and pan', async ({
+  page,
+}) => {
+  await stubMapTiles(page);
+  const geoRequests: string[] = [];
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith('/geo/')) geoRequests.push(url.pathname);
+  });
+
+  await page.goto('/barangays/achila');
+  await waitForHydration(page);
+  const section = page.locator('.barangay-map-section');
+  await expect(section.locator('.barangay-map-canvas')).toHaveCount(0);
+  await expect(section.locator('.barangay-map-loading')).toContainText(
+    'Loading barangay boundary map'
+  );
+  expect(geoRequests).toEqual([]);
+
+  await section.scrollIntoViewIfNeeded();
+  const map = section.locator('.barangay-map-canvas.leaflet-container');
+  await expect(map).toBeVisible({ timeout: 10_000 });
+  const selected = section.locator(
+    'path[data-barangay-psgc="0701246001"][data-selected="true"]'
+  );
+  await expect(selected).toHaveCount(1);
+  await expect(selected).toHaveAttribute('fill', '#f2a93b');
+  await expect(section.locator('path[data-barangay-psgc]')).toHaveCount(44);
+  await expect(section.locator('path[data-selected="true"]')).toHaveCount(1);
+  await expect(
+    section
+      .locator('path[data-barangay-psgc]:not([data-selected="true"])')
+      .first()
+  ).toHaveAttribute('fill', '#d9e4ec');
+  expect(geoRequests).toEqual(['/geo/ubay-barangays.geojson']);
+
+  await expect(map).toHaveAttribute('role', 'region');
+  await expect(map).toHaveAttribute(
+    'aria-label',
+    'Interactive boundary map of Achila in Ubay, Bohol'
+  );
+  await expect(section.locator('.barangay-map-label')).toContainText(
+    'Selected barangay'
+  );
+  await expect(section.locator('.barangay-map-label strong')).toHaveText(
+    'Achila'
+  );
+  await expect(section.locator('.barangay-map-legend')).toContainText(
+    'Selected barangay'
+  );
+  await expect(section.locator('.barangay-map-legend')).toContainText(
+    'Neighboring barangay'
+  );
+  await expect(section.locator('.barangay-map-caption')).toContainText(
+    'PSGC 3Q 2026, 1% simplification'
+  );
+  const attribution = section.locator('.barangay-map-attribution');
+  await expect(attribution).toContainText(
+    'NAMRIA and PSA via OCHA COD-AB (CC BY-IGO)'
+  );
+  await expect(
+    attribution.getByRole('link', { name: 'philippines-json-maps' })
+  ).toHaveAttribute(
+    'href',
+    /c723de5be61a2445cb1494d4f8c00ec211a30601/
+  );
+  await expect(
+    attribution.getByRole('link', { name: 'OCHA COD-AB' })
+  ).toHaveAttribute('href', 'https://data.humdata.org/dataset/cod-ab-phl');
+  await expect(
+    attribution.getByRole('link', { name: 'OpenStreetMap' })
+  ).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright');
+
+  const facts = section.locator('.barangay-map-facts');
+  await expect(facts).toContainText('Achila');
+  await expect(facts).toContainText('0701246001');
+  await expect(facts).toContainText('1,794');
+  await expect(facts).toContainText('368.967 ha (3.68967 km²)');
+  await expect(page.locator('.barangay-demography')).toBeVisible();
+  await expect(page.locator('.service-detail-aside')).toContainText(
+    'DILG Barangay Officials Directory'
+  );
+
+  const fit = await section.evaluate((node, psgcCode) => {
+    const canvas = node.querySelector('.barangay-map-canvas');
+    const path = node.querySelector(
+      `path[data-barangay-psgc="${psgcCode}"][data-selected="true"]`
+    );
+    if (!canvas || !path) return null;
+    const canvasBox = canvas.getBoundingClientRect();
+    const pathBox = path.getBoundingClientRect();
+    const tolerance = 4;
+    return {
+      width: pathBox.width,
+      height: pathBox.height,
+      inside:
+        pathBox.left >= canvasBox.left - tolerance &&
+        pathBox.right <= canvasBox.right + tolerance &&
+        pathBox.top >= canvasBox.top - tolerance &&
+        pathBox.bottom <= canvasBox.bottom + tolerance,
+      centered:
+        Math.abs(
+          (pathBox.left + pathBox.right) / 2 -
+            (canvasBox.left + canvasBox.right) / 2
+        ) <=
+          canvasBox.width * 0.25 &&
+        Math.abs(
+          (pathBox.top + pathBox.bottom) / 2 -
+            (canvasBox.top + canvasBox.bottom) / 2
+        ) <=
+          canvasBox.height * 0.25,
+    };
+  }, '0701246001');
+  expect(fit).not.toBeNull();
+  if (!fit) throw new Error('Selected boundary was not rendered');
+  expect(fit.width).toBeGreaterThan(0);
+  expect(fit.height).toBeGreaterThan(0);
+  expect(fit.inside).toBe(true);
+  expect(fit.centered).toBe(true);
+
+  await expect(section.locator('.leaflet-control-scale-line')).toBeVisible();
+  const beforeZoom = await selected.boundingBox();
+  expect(beforeZoom).not.toBeNull();
+  await section.locator('.leaflet-control-zoom-in').click();
+  await expect
+    .poll(async () => (await selected.boundingBox())?.width ?? 0)
+    .toBeGreaterThan((beforeZoom?.width ?? 0) + 10);
+
+  const beforePan = await selected.boundingBox();
+  expect(beforePan).not.toBeNull();
+  await map.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect
+    .poll(
+      async () =>
+        Math.abs(((await selected.boundingBox())?.x ?? 0) - (beforePan?.x ?? 0))
+    )
+    .toBeGreaterThan(10);
+});
+
+test('all 44 barangay detail pages render their PSGC-matched boundary map', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await stubMapTiles(page);
+  const geoRequests = new Set<string>();
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith('/geo/')) geoRequests.add(url.pathname);
+  });
+
+  const records = await loadBarangayRecords();
+  expect(records).toHaveLength(44);
+
+  for (const record of records) {
+    await page.goto(`/barangays/${record.id}`);
+    await waitForHydration(page);
+    const section = page.locator('.barangay-map-section');
+    await section.scrollIntoViewIfNeeded();
+    const selected = section.locator(
+      `path[data-barangay-psgc="${record.psgcCode}"][data-selected="true"]`
+    );
+    await expect(selected, record.name).toHaveCount(1, { timeout: 10_000 });
+    await expect(section.locator('path[data-barangay-psgc]')).toHaveCount(44);
+    await expect(section.locator('path[data-selected="true"]')).toHaveCount(1);
+    await expect(section.locator('.barangay-map-label strong')).toHaveText(
+      record.name
+    );
+    await expect(section.locator('.barangay-map-canvas')).toHaveAttribute(
+      'role',
+      'region'
+    );
+    await expect(section.locator('.barangay-map-canvas')).toHaveAttribute(
+      'aria-label',
+      `Interactive boundary map of ${record.name} in Ubay, Bohol`
+    );
+    await expect(section.locator('.barangay-map-fallback')).toHaveCount(0);
+    await expect(page.locator('.barangay-details')).toContainText(
+      record.psgcCode
+    );
+
+    const fit = await section.evaluate((node, psgcCode) => {
+      const canvas = node.querySelector('.barangay-map-canvas');
+      const path = node.querySelector(
+        `path[data-barangay-psgc="${psgcCode}"][data-selected="true"]`
+      );
+      if (!canvas || !path) return null;
+      const canvasBox = canvas.getBoundingClientRect();
+      const pathBox = path.getBoundingClientRect();
+      const tolerance = 4;
+      return {
+        width: pathBox.width,
+        height: pathBox.height,
+        inside:
+          pathBox.left >= canvasBox.left - tolerance &&
+          pathBox.right <= canvasBox.right + tolerance &&
+          pathBox.top >= canvasBox.top - tolerance &&
+          pathBox.bottom <= canvasBox.bottom + tolerance,
+        centered:
+          Math.abs(
+            (pathBox.left + pathBox.right) / 2 -
+              (canvasBox.left + canvasBox.right) / 2
+          ) <=
+            canvasBox.width * 0.25 &&
+          Math.abs(
+            (pathBox.top + pathBox.bottom) / 2 -
+              (canvasBox.top + canvasBox.bottom) / 2
+          ) <=
+            canvasBox.height * 0.25,
+      };
+    }, record.psgcCode);
+    expect(fit, record.name).not.toBeNull();
+    if (!fit) continue;
+    expect(fit.width, record.name).toBeGreaterThan(0);
+    expect(fit.height, record.name).toBeGreaterThan(0);
+    expect(fit.inside, record.name).toBe(true);
+    expect(fit.centered, record.name).toBe(true);
+  }
+
+  expect([...geoRequests]).toEqual(['/geo/ubay-barangays.geojson']);
+});
+
+test('Cebuano barangay boundary map localizes copy and renders MultiPolygon boundaries', async ({
+  page,
+}) => {
+  await stubMapTiles(page);
+  const records = await loadBarangayRecords();
+  const fatima = records.find(record => record.name === 'Fatima');
+  expect(fatima).toBeDefined();
+  if (!fatima) throw new Error('Fatima record is missing');
+
+  await page.goto('/ceb/barangays/fatima');
+  await waitForHydration(page);
+  const section = page.locator('.barangay-map-section');
+  await section.scrollIntoViewIfNeeded();
+  const selected = section.locator(
+    `path[data-barangay-psgc="${fatima.psgcCode}"][data-selected="true"]`
+  );
+  await expect(selected).toHaveCount(1);
+  await expect(section.locator('path[data-barangay-psgc]')).toHaveCount(44);
+  const selectedPath = await selected.getAttribute('d');
+  expect(selectedPath?.match(/M/g)?.length).toBeGreaterThanOrEqual(2);
+
+  await expect(
+    section.getByRole('heading', { name: 'Fatima mapa sa utlanan' })
+  ).toBeVisible();
+  await expect(section.locator('.map-badge')).toHaveText(
+    'Interaktibo nga mapa sa utlanan'
+  );
+  await expect(section.locator('.barangay-map-label span')).toHaveText(
+    'Napili nga barangay'
+  );
+  await expect(section.locator('.barangay-map-legend')).toContainText(
+    'Kasikbit nga barangay'
+  );
+  await expect(section.locator('.barangay-map-canvas')).toHaveAttribute(
+    'aria-label',
+    'Interaktibo nga mapa sa utlanan sa Fatima sa Ubay, Bohol'
+  );
+  await expect(section.locator('.barangay-map-caption')).toContainText(
+    'PSGC 3Q 2026, 1% nga pagpasimple'
+  );
+  await expect(section.locator('.barangay-map-attribution')).toContainText(
+    'NAMRIA ug PSA pinaagi sa OCHA COD-AB (CC BY-IGO)'
+  );
+  await expect(section.locator('.leaflet-control-attribution')).toContainText(
+    'OpenStreetMap'
+  );
+  await expect(section.locator('.leaflet-control-attribution')).toContainText(
+    'NAMRIA/PSA'
+  );
+});
+
+test('barangay boundary map falls back cleanly when data fails', async ({
+  page,
+}) => {
+  await stubMapTiles(page);
+  await page.route('**/geo/ubay-barangays.geojson', route => route.abort());
+  await page.goto('/barangays/achila');
+  await waitForHydration(page);
+  const section = page.locator('.barangay-map-section');
+  await section.scrollIntoViewIfNeeded();
+  const fallback = section.locator('.barangay-map-fallback');
+  await expect(fallback).toBeVisible({ timeout: 10_000 });
+  await expect(section.locator('.barangay-map-canvas')).toHaveCount(0);
+  await expect(section.locator('.barangay-map-label')).toHaveCount(0);
+  await expect(fallback.locator('.barangay-map-fallback-note')).toContainText(
+    'could not be loaded'
+  );
+  await expect(section.locator('.barangay-map-frame img')).toHaveCount(0);
+  await expect(section.locator('.barangay-map-caption')).toContainText(
+    'interactive boundary map is unavailable'
+  );
+  await expect(section.locator('.barangay-map-facts')).toContainText(
+    '0701246001'
+  );
+  await expect(page.locator('.barangay-details')).toContainText('0701246001');
+});
+
+test('barangay boundary map is responsive across viewports and reflows at 180 CSS px', async ({
+  page,
+}) => {
+  await stubMapTiles(page);
+  await page.goto('/barangays/achila');
+  await waitForHydration(page);
+  const section = page.locator('.barangay-map-section');
+  await section.scrollIntoViewIfNeeded();
+  await expect(
+    section.locator('path[data-barangay-psgc="0701246001"][data-selected="true"]')
+  ).toHaveCount(1, { timeout: 10_000 });
+
+  const readLayout = () =>
+    page.evaluate(() => {
+      const canvas = document.querySelector('.barangay-map-canvas');
+      const frame = document.querySelector('.barangay-map-frame');
+      return {
+        viewportWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        bodyWidth: document.body.scrollWidth,
+        canvasWidth: canvas?.getBoundingClientRect().width ?? 0,
+        frameHeight: frame?.getBoundingClientRect().height ?? 0,
+      };
+    });
+
+  const mobile = await readLayout();
+  expect(mobile.documentWidth).toBeLessThanOrEqual(360);
+  expect(mobile.bodyWidth).toBeLessThanOrEqual(360);
+  expect(mobile.canvasWidth).toBeGreaterThan(0);
+  expect(mobile.frameHeight).toBeCloseTo(320, 0);
+
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await expect
+    .poll(async () => (await readLayout()).frameHeight)
+    .toBeCloseTo(440, 0);
+  const tablet = await readLayout();
+  expect(tablet.documentWidth).toBeLessThanOrEqual(768);
+  expect(tablet.bodyWidth).toBeLessThanOrEqual(768);
+  expect(tablet.canvasWidth).toBeGreaterThan(mobile.canvasWidth);
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const desktop = await readLayout();
+  expect(desktop.documentWidth).toBeLessThanOrEqual(1280);
+  expect(desktop.bodyWidth).toBeLessThanOrEqual(1280);
+  expect(desktop.canvasWidth).toBeGreaterThan(tablet.canvasWidth);
+  expect(desktop.frameHeight).toBeCloseTo(440, 0);
+
+  await page.setViewportSize({ width: 180, height: 800 });
+  await expect
+    .poll(async () => (await readLayout()).frameHeight)
+    .toBeCloseTo(280, 0);
+  const narrow = await readLayout();
+  expect(narrow.documentWidth).toBeLessThanOrEqual(180);
+  expect(narrow.bodyWidth).toBeLessThanOrEqual(180);
+  expect(narrow.canvasWidth).toBeGreaterThan(0);
+  expect(narrow.canvasWidth).toBeLessThanOrEqual(180);
+});
+
+test('barangay detail with boundary map has no serious axe violations', async ({
+  page,
+}) => {
+  await stubMapTiles(page);
+  await page.goto('/barangays/achila');
+  await waitForHydration(page);
+  await page.locator('.barangay-map-section').scrollIntoViewIfNeeded();
+  await expect(page.locator('path[data-selected="true"]')).toHaveCount(1, {
+    timeout: 10_000,
+  });
+  const results = await new AxeBuilder({ page }).analyze();
+  const serious = results.violations.filter(
+    violation =>
+      violation.impact === 'serious' || violation.impact === 'critical'
+  );
+  expect(serious).toEqual([]);
 });
 
 test('unknown barangay detail fails safely', async ({ page }) => {

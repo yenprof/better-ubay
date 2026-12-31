@@ -123,7 +123,6 @@ export const cebMessages: Messages = {
     weatherRainShowers: 'Pag-ulan',
     weatherThunderstorms: 'Unos nga dunay kilat ug dalugdog',
     weatherCurrent: 'Kasamtangang kahimtang sa panahon',
-    staticBadge: 'Static nga reperensya nga mapa',
   },
   pages: {
     home: {
@@ -528,13 +527,28 @@ export const cebMessages: Messages = {
     'Populasyon: Philippine Statistics Authority, 2024 Census of Population (niadtong Hulyo 1, 2024), nga dunay pagtandi sa 2020 Census.',
   landSource:
     'Area sa yuta: Bohol Provincial Planning and Development Office (PPDO), Land Classification – Ubay, 2nd District.',
-  mapKicker: 'Reperensya sa heograpiya',
-  mapTitle: '{barangayName} — reperensya sa heograpiya',
-  mapAlt: 'Opisyal nga base map sa Bohol PPDO nga gigamit isip static nga reperensya para sa {barangayName}',
+  mapKicker: 'Geograpikong utlanan',
+  mapTitle: '{barangayName} mapa sa utlanan',
+  mapBadge: 'Interaktibo nga mapa sa utlanan',
+  mapAriaLabel: 'Interaktibo nga mapa sa utlanan sa {barangayName} sa Ubay, Bohol',
+  mapSelectedLabel: 'Napili nga barangay',
+  mapLegendLabel: 'Legend sa mapa',
+  mapLegendSelected: 'Napili nga barangay',
+  mapLegendNeighbor: 'Kasikbit nga barangay',
+  mapLoading: 'Ginakarga ang mapa sa utlanan sa barangay…',
   mapCaption:
-    'Opisyal nga base map sa Bohol PPDO (A4 landscape) para sa Munisipyo sa Ubay, nga gipakita isip static nga reperensya. Dili kini interactive nga boundary map sa barangay.',
+    'Pinasimple nga mga linya sa utlanan para sa konteksto sa heograpiya (PSGC {psgcQuarter}, {resolution} nga pagpasimple). Dili opisyal nga survey boundary o sukod sa yuta.',
   mapNote:
-    'Ang anaa nga opisyal nga dataset naghatag sa base map sa munisipyo, dili sa indibidwal nga boundary sa barangay. Kining mapaha nagpaila sa Munisipyo sa Ubay ug sa barangay nga gitan-aw; kini usa ka static nga reperensya nga mapa, dili interactive nga boundary map sa barangay.',
+    'Ang mga linya sa utlanan gipasimple para sa konteksto sa heograpiya lamang. Ang area nga nakalkulo sa GIS wala gigamit isip opisyal nga sukod sa yuta sa gobyerno.',
+  mapAttributionBoundaries:
+    'Mga utlanan: NAMRIA ug PSA pinaagi sa OCHA COD-AB (CC BY-IGO), gipasimple sa',
+  mapAttributionTiles: 'Mga tile sa mapa:',
+  mapFallbackNotice:
+    'Wala makarga ang interaktibo nga mapa sa utlanan para sa {barangayName}. Temporaryong wala available ang datos sa utlanan o mga resource sa mapa.',
+  mapGeometryUnavailable:
+    'Wala pa napamatud-i nga geograpikong utlanan para sa {barangayName}.',
+  mapFallbackCaption:
+    'Wala available ang interaktibo nga mapa sa utlanan para niini nga barangay. Ang mga detalye sa reperensya sa ubos gikan sa rekord sa barangay.',
   mapFactsTitle: 'Reperensya sa barangay',
   barangayName: 'Barangay',
   suggestCorrection: 'Magsugyot og koreksyon',

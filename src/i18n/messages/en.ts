@@ -104,7 +104,6 @@ export const enMessages = {
     weatherRainShowers: 'Rain showers',
     weatherThunderstorms: 'Thunderstorms',
     weatherCurrent: 'Current conditions',
-    staticBadge: 'Static reference map',
   },
   pages: {
     home: {
@@ -509,14 +508,28 @@ export const enMessages = {
     'Population: Philippine Statistics Authority, 2024 Census of Population (as of July 1, 2024), with 2020 Census comparison.',
   landSource:
     'Land area: Bohol Provincial Planning and Development Office (PPDO), Land Classification – Ubay, 2nd District.',
-  mapKicker: 'Geographic reference',
-  mapTitle: '{barangayName} — geographic reference',
-  mapAlt:
-    'Official Bohol PPDO base map used as a static reference for {barangayName}',
+  mapKicker: 'Geographic boundary',
+  mapTitle: '{barangayName} boundary map',
+  mapBadge: 'Interactive boundary map',
+  mapAriaLabel: 'Interactive boundary map of {barangayName} in Ubay, Bohol',
+  mapSelectedLabel: 'Selected barangay',
+  mapLegendLabel: 'Map legend',
+  mapLegendSelected: 'Selected barangay',
+  mapLegendNeighbor: 'Neighboring barangay',
+  mapLoading: 'Loading barangay boundary map…',
   mapCaption:
-    'Official Bohol PPDO municipal base map (A4 landscape) for the Municipality of Ubay, shown as a static reference. It is not an interactive barangay boundary map.',
+    'Simplified boundary outlines for geographic context (PSGC {psgcQuarter}, {resolution} simplification). Not an official survey boundary or land-area measurement.',
   mapNote:
-    'The available official dataset provides the municipal base map, not individual barangay boundaries. This map identifies the Municipality of Ubay and the barangay being viewed; it is a static reference map, not an interactive barangay boundary map.',
+    'Boundary outlines are simplified for geographic context only. GIS-calculated polygon areas are not treated as official government land-area measurements.',
+  mapAttributionBoundaries:
+    'Boundaries: NAMRIA and PSA via OCHA COD-AB (CC BY-IGO), simplified by',
+  mapAttributionTiles: 'Map tiles:',
+  mapFallbackNotice:
+    'The interactive boundary map for {barangayName} could not be loaded. Boundary data or map resources are temporarily unavailable.',
+  mapGeometryUnavailable:
+    'No verified geographic boundary is available for {barangayName} yet.',
+  mapFallbackCaption:
+    'The interactive boundary map is unavailable for this barangay. The reference details below come from the barangay record.',
   mapFactsTitle: 'Barangay reference',
   barangayName: 'Barangay',
   suggestCorrection: 'Suggest a correction',
