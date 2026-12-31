@@ -293,8 +293,6 @@ export const enMessages = {
       incomeLabel: 'Municipal income class',
       incomeReference: 'PSA PSGC · updated 31 July 2025',
       viewBarangays: 'View all 44 barangays',
-      municipalityOnlyNote:
-        'Municipality-wide statistics only. Barangay-level figures are not included in these totals.',
     },
   },
   servicesPage: {

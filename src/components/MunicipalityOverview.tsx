@@ -95,7 +95,6 @@ export default function MunicipalityOverview({
       </div>
 
       <div className="municipality-overview-footer">
-        <p>{municipality.municipalityOnlyNote}</p>
         <Link className="text-link" to={to('/barangays')}>
           {municipality.viewBarangays}
         </Link>

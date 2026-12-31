@@ -312,8 +312,6 @@ export const cebMessages: Messages = {
       incomeLabel: 'Klase sa kita sa munisipyo',
       incomeReference: 'PSA PSGC · gi-update 31 Hulyo 2025',
       viewBarangays: 'Tan-awa ang tanang 44 ka barangay',
-      municipalityOnlyNote:
-        'Estadistika para sa tibuok munisipyo lamang. Ang datos sa barangay wala apil niining total.',
     },
   },
   servicesPage: {
