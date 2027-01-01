@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { Github, Mail } from 'lucide-react';
 import { Link } from './RouteTransition';
 import { siteConfig } from '../data/siteConfig';
 import { useI18n } from '../i18n/useI18n';
@@ -22,7 +22,10 @@ export default function Footer({
           </div>
         </div>
 
-        <div className="footer-links">
+        <nav
+          className="footer-links"
+          aria-label={messages.footer.navigationLabel}
+        >
           <div>
             <strong>{messages.footer.explore}</strong>
             <Link to={to('/services')}>{messages.footer.services}</Link>
@@ -42,6 +45,10 @@ export default function Footer({
             <Link to={to('/about')}>{messages.footer.aboutPortal}</Link>
             <Link to={to('/sources')}>{messages.footer.sources}</Link>
             <Link to={to('/corrections')}>{messages.footer.corrections}</Link>
+            <a href={`mailto:${siteConfig.correctionsEmail}`}>
+              <Mail aria-hidden />
+              {messages.footer.correctionsEmail}
+            </a>
             <Link to={to('/feedback-and-complaints')}>
               {messages.footer.feedbackAndComplaints}
             </Link>
@@ -50,16 +57,20 @@ export default function Footer({
               {messages.footer.accessibility}
             </Link>
           </div>
-        </div>
+        </nav>
       </div>
       <div className="footer-base">
         <p className="footer-disclaimer">{messages.footer.disclaimer}</p>
         <div className="footer-meta">
           <span>{messages.footer.cost}</span>
+          <div className="footer-legal">
+            <span>{messages.footer.copyright}</span>
+            <span>{messages.footer.licenseNote}</span>
+          </div>
           {trimmedRepoUrl ? (
             <a href={trimmedRepoUrl} target="_blank" rel="noreferrer">
+              <Github aria-hidden />
               {messages.footer.repoLink}
-              <ExternalLink aria-hidden />
             </a>
           ) : null}
         </div>

@@ -55,6 +55,7 @@ export const enMessages = {
     about: 'About',
   },
   footer: {
+    navigationLabel: 'Footer navigation',
     tagline: 'Community information portal · Ubay, Bohol',
     explore: 'Explore',
     accountability: 'Accountability',
@@ -68,12 +69,17 @@ export const enMessages = {
     aboutPortal: 'About this portal',
     sources: 'Sources',
     corrections: 'Corrections',
+    correctionsEmail: 'Email for corrections',
     feedbackAndComplaints: 'Feedback and complaints',
     privacy: 'Privacy',
     accessibility: 'Accessibility',
-    disclaimer: 'Community-run, unofficial site. Not a government website.',
+    disclaimer:
+      'Community-run, unofficial site; not a government website. Public records link to sources where available. Confirm current details with the responsible office.',
     cost: 'Cost to the people of Ubay: ₱0',
-    repoLink: 'Open source (MIT) on GitHub',
+    copyright: '© 2027 Better Ubay contributors',
+    licenseNote:
+      'Website code is MIT-licensed; third-party materials may have separate terms.',
+    repoLink: 'Contribute code to Better Ubay on GitHub',
   },
   notice: {
     ariaLabel: 'Portal status',
@@ -679,7 +685,8 @@ export const enMessages = {
       'Include the page, the incorrect statement, the proposed correction, and a link or copy of the official source.',
     submissionStatusTitle: 'Submission status',
     submissionStatusBody:
-      'A corrections submission channel is not connected yet. Do not send private personal information or sensitive identification documents.',
+      'Email corrections to the address below. This inbox is for corrections to Better Ubay, not government feedback or complaints. Do not send private personal information or sensitive identification documents.',
+    correctionsEmailLabel: 'Corrections email',
     emergencyConcernsTitle: 'Emergency concerns',
     emergencyConcernsBody:
       'Better Ubay does not process emergency requests. Use the official emergency numbers and responsible local disaster office.',

@@ -357,3 +357,77 @@ stacked. Preserve the current `/government` route, office links, empty-state
 behavior, source links, and review metadata. Do not add portraits, profile
 links, or committee assignments. Keep a historical mayor/vice-mayor lineup
 separate and defer its content until the user supplies source-backed records.
+
+## Footer contributions and correction contact — 2027-01-01
+
+Task: Add a code-contribution action, maintainer correction email, source
+provenance note, and current-year copyright/license information to the footer.
+References inform principles only; no wording, code, icons, layouts, or
+branding are copied.
+
+### Better Marikina — footer
+
+- URL: https://www.bettermarikina.org/
+- Observed (2027-01-01): The rendered page tree groups volunteer/contribution links and
+  displays a copyright and public-information source note.
+- Principle: Make code contribution distinct from resident-facing service
+  navigation, and state source/copyright information in the footer.
+- Why it suits Ubay: The project welcomes code contributions while residents
+  also need clear source and verification expectations.
+- Rejected: Its wording, visual layout, branding, and its blanket claim that
+  all public information comes from official government portals; Ubay also
+  lists unverified and community-supplied records.
+
+### Better Naguilian — footer
+
+- URL: https://betternaguilianlu.vercel.app/
+- Observed (2027-01-01): The rendered page tree exposes a direct code-contribution link,
+  municipal contact details, and an Explore link group.
+- Principle: Keep community contribution and contact actions easy to find
+  without mixing them into core service links.
+- Why it suits Ubay: Residents can reach correction contact while developers
+  can find the repository from the same persistent footer.
+- Rejected: The exact CTA wording, municipal address/phone, page structure,
+  and Naguilian-specific content.
+
+### GOV.UK — footer component
+
+- URL: https://design-system.service.gov.uk/components/footer/
+- Observed (2027-01-01): The component guidance separates copyright and reuse/license
+  information and allows a footer without additional links.
+- Principle: State who owns the project code and clarify license scope.
+- Why it suits Ubay: The MIT notice should apply to Better Ubay's code without
+  implying that third-party maps, photos, or LGU documents share that license.
+- Rejected: Crown branding, Open Government Licence wording, and GOV.UK styles.
+
+### National Museum of the Philippines — editorial reference
+
+- URL: https://www.nationalmuseum.gov.ph/
+- Observed (2027-01-01): The fetched page distinguishes collections/exhibitions from its
+  News & Events section.
+- Principle: Keep editorial destinations separate from functional and
+  accountability links.
+- Why it suits Ubay: News should remain distinct from corrections, sources,
+  and service navigation in the footer.
+- Rejected: Exhibition imagery, museum content, and image-led styling.
+
+### U.S. Web Design System — footer component / mobile pattern
+
+- URL: https://designsystem.digital.gov/components/footer/
+- Observed (2027-01-01): Guidance provides big, medium, and slim footer variants with
+  responsive grid columns and visible contact links.
+- Principle: Scale footer density to the amount of information and keep
+  contact links usable at narrow widths.
+- Why it suits Ubay: The footer combines source, contact, contribution, and
+  license details, so legal text can wrap while link targets stay easy to tap.
+- Rejected: US agency branding, placeholder addresses, social icons, and
+  USWDS-specific markup/styles.
+
+### Combined direction
+
+Retain Better Ubay's existing brand and footer link groups. Use a short
+source-aware disclaimer, an email correction link, a GitHub contribution
+link, and a separate grouped copyright/license line. Use only mail and GitHub
+icons beside descriptive text links; keep them decorative to assistive
+technology. On mobile, let the legal note wrap and provide at least 44 px
+targets for links without introducing cards or a new visual theme.

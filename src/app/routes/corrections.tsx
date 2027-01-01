@@ -1,4 +1,6 @@
+import { Mail } from 'lucide-react';
 import TrustPage from '../../components/TrustPage';
+import { siteConfig } from '../../data/siteConfig';
 import { buildPageMeta } from '../../i18n/seo';
 import { useI18n } from '../../i18n/useI18n';
 
@@ -26,7 +28,19 @@ export default function CorrectionsRoute() {
         },
         {
           title: page.submissionStatusTitle,
-          content: <p>{page.submissionStatusBody}</p>,
+          content: (
+            <>
+              <p>{page.submissionStatusBody}</p>
+              <a
+                className="text-link corrections-email"
+                href={`mailto:${siteConfig.correctionsEmail}`}
+                aria-label={`${page.correctionsEmailLabel}: ${siteConfig.correctionsEmail}`}
+              >
+                <Mail aria-hidden />
+                {siteConfig.correctionsEmail}
+              </a>
+            </>
+          ),
         },
         {
           title: page.emergencyConcernsTitle,

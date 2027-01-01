@@ -72,6 +72,7 @@ export const cebMessages: Messages = {
     about: 'Mahitungod',
   },
   footer: {
+    navigationLabel: 'Mga link sa footer',
     tagline: 'Portal sa impormasyon sa komunidad · Ubay, Bohol',
     explore: 'Susiha',
     accountability: 'Pagkamay-kaakohan',
@@ -85,13 +86,17 @@ export const cebMessages: Messages = {
     aboutPortal: 'Mahitungod niining portal',
     sources: 'Mga tinubdan',
     corrections: 'Mga koreksyon',
+    correctionsEmail: 'Email para sa mga koreksyon',
     feedbackAndComplaints: 'Feedback ug mga reklamo',
     privacy: 'Pribasiya',
     accessibility: 'Aksesibilidad',
     disclaimer:
-      'Gipadagan sa komunidad, dili opisyal nga site. Dili kini website sa gobyerno.',
+      'Portal nga gipadagan sa komunidad ug dili opisyal; dili kini website sa gobyerno. Ang mga rekord adunay link sa tinubdan kung anaa. Kumpirmaha ang kasamtangang detalye sa opisina nga may katungdanan.',
     cost: 'Gasto sa katawhan sa Ubay: ₱0',
-    repoLink: 'Open source (MIT) sa GitHub',
+    copyright: '© 2027 Better Ubay contributors',
+    licenseNote:
+      'Ang code sa website adunay lisensya nga MIT; mahimong lahi ang mga termino sa materyal sa ikatulong partido.',
+    repoLink: 'Motampo sa code sa Better Ubay sa GitHub',
   },
   notice: {
     ariaLabel: 'Estado sa portal',
@@ -699,7 +704,8 @@ export const cebMessages: Messages = {
       'Ilakip ang panid, ang sayop nga pahayag, ang gisugyot nga koreksyon, ug link o kopya sa opisyal nga tinubdan.',
     submissionStatusTitle: 'Estado sa pagsumite',
     submissionStatusBody:
-      'Wala pa maikonekta ang channel sa pagsumite og koreksyon. Ayaw ipadala ang pribadong personal nga impormasyon o sensitibong dokumento sa identipikasyon.',
+      'I-email ang mga koreksyon sa adres sa ubos. Para lamang kini sa pagtul-id sa impormasyon sa Better Ubay, dili sa feedback o reklamo ngadto sa gobyerno. Ayaw ipadala ang pribadong personal nga impormasyon o sensitibong dokumento sa pag-ila.',
+    correctionsEmailLabel: 'Email para sa mga koreksyon',
     emergencyConcernsTitle: 'Mga alalahanin sa emerhensya',
     emergencyConcernsBody:
       'Dili magproseso ang Better Ubay og mga hangyo sa emerhensya. Gamita ang opisyal nga numero sa emerhensya ug ang lokal nga opisina sa katalagman nga may katungdanan.',

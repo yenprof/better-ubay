@@ -1361,7 +1361,7 @@ test('Cebuano routes render reviewed Cebuano interface copy', async ({
     page.getByRole('complementary', { name: 'Impormasyon sa emerhensya' })
   ).toBeVisible();
   await expect(page.getByRole('contentinfo')).toContainText(
-    'Gipadagan sa komunidad, dili opisyal nga site. Dili kini website sa gobyerno.'
+    'Portal nga gipadagan sa komunidad ug dili opisyal; dili kini website sa gobyerno.'
   );
 
   await page.goto('/ceb/services');
@@ -1479,25 +1479,46 @@ test('unverified draft documents show details, downloads, sources, and hosted PD
   }
 });
 
-test('footer shows unofficial status, cost, and source link', async ({
+test('footer shows source guidance, correction contact, license, and contribution link', async ({
   page,
 }) => {
   await page.goto('/');
   const footer = page.getByRole('contentinfo');
 
   await expect(footer).toContainText(
-    'Community-run, unofficial site. Not a government website.'
+    'Community-run, unofficial site; not a government website.'
   );
+  await expect(footer).toContainText('Public records link to sources where available.');
   await expect(footer).toContainText('Cost to the people of Ubay: ₱0');
+  await expect(footer).toContainText('© 2027 Better Ubay contributors');
+  await expect(footer).toContainText('Website code is MIT-licensed');
 
   const githubLink = footer.getByRole('link', {
-    name: 'Open source (MIT) on GitHub',
+    name: 'Contribute code to Better Ubay on GitHub',
   });
   await expect(githubLink).toHaveAttribute(
     'href',
     'https://github.com/yenprof/better-ubay'
   );
   await expect(githubLink).toHaveAttribute('target', '_blank');
+
+  await expect(
+    footer.getByRole('link', { name: 'Email for corrections' })
+  ).toHaveAttribute('href', 'mailto:better-ubay@proton.me');
+});
+
+test('corrections page provides the maintainer-supplied email', async ({
+  page,
+}) => {
+  await page.goto('/corrections');
+  await expect(
+    page.getByRole('link', {
+      name: 'Corrections email: better-ubay@proton.me',
+    })
+  ).toHaveAttribute('href', 'mailto:better-ubay@proton.me');
+  await expect(page.locator('main')).toContainText(
+    'not government feedback or complaints'
+  );
 });
 
 test('trust notice links to the official Ubay Facebook Page', async ({

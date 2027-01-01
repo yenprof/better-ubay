@@ -16,25 +16,31 @@ function renderFooter(repoUrl?: string | null, pathname = '/') {
 }
 
 describe('Footer', () => {
-  it('shows the unofficial notice, cost, and configured repository link', () => {
+  it('shows source guidance, correction contact, license, and repository link', () => {
     const html = renderFooter();
 
     expect(html).toContain(
-      'Community-run, unofficial site. Not a government website.'
+      'Community-run, unofficial site; not a government website.'
     );
+    expect(html).toContain('Public records link to sources where available.');
     expect(html).toContain('Cost to the people of Ubay: ₱0');
+    expect(html).toContain('© 2027 Better Ubay contributors');
+    expect(html).toContain('Website code is MIT-licensed');
+    expect(html).toContain(
+      `href="mailto:${siteConfig.correctionsEmail}"`
+    );
     expect(siteConfig.repoUrl).toBe('https://github.com/yenprof/better-ubay');
     expect(html).toContain(`href="${siteConfig.repoUrl}"`);
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noreferrer"');
-    expect(html).toContain('Open source (MIT) on GitHub');
+    expect(html).toContain('Contribute code to Better Ubay on GitHub');
     expect(html).toContain('href="/feedback-and-complaints"');
   });
 
   it('hides the repository link when the repo URL is unset', () => {
     const html = renderFooter(null);
 
-    expect(html).not.toContain('Open source (MIT) on GitHub');
+    expect(html).not.toContain('Contribute code to Better Ubay on GitHub');
     expect(html).not.toContain('github.com');
     expect(html).toContain('Cost to the people of Ubay: ₱0');
   });
@@ -42,7 +48,7 @@ describe('Footer', () => {
   it('hides the repository link when the repo URL is blank', () => {
     const html = renderFooter('   ');
 
-    expect(html).not.toContain('Open source (MIT) on GitHub');
+    expect(html).not.toContain('Contribute code to Better Ubay on GitHub');
     expect(html).toContain('Cost to the people of Ubay: ₱0');
   });
 
@@ -56,9 +62,10 @@ describe('Footer', () => {
     expect(html).toContain('href="/ceb/feedback-and-complaints"');
     expect(html).not.toContain('href="/services"');
     expect(html).toContain(
-      'Gipadagan sa komunidad, dili opisyal nga site. Dili kini website sa gobyerno.'
+      'Portal nga gipadagan sa komunidad ug dili opisyal; dili kini website sa gobyerno.'
     );
     expect(html).toContain('Gasto sa katawhan sa Ubay: ₱0');
+    expect(html).toContain('Motampo sa code sa Better Ubay sa GitHub');
     expect(html).not.toContain('language-switcher');
   });
 });
