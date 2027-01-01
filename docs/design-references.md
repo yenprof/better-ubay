@@ -9,16 +9,14 @@ user-supplied Better Ubay assets, not these references.
 ### Better Marikina — Marikina at a Glance
 
 - URL: https://www.bettermarikina.org/
-- Observed: The text view presents a short “Marikina at a Glance” section with four statistics; each figure has a concise category and source/year context.
-- Principle: Keep the overview to a small set of prominent figures, with provenance visible next to each value.
-- Why it suits Ubay: Residents can scan municipality-wide population, barangay count, income class, and land area without opening a separate data page.
-- Rejected: Marikina-specific values, destinations, icons, wording, layout details, and branding; the existing Ubay map remains separate and unchanged.
+- Observed: The text view presents a short “Marikina at a Glance” section with four statistics; each figure has a concise category and source/year context. Visual inspection at 1280×900 shows a split welcome/search hero. At 360×800, the emergency contacts wrap across several rows and the search panel sits near the bottom of the first viewport, with popular services below.
+- Principle: Keep the overview to a small set of prominent figures, with provenance visible next to each value. On mobile, make emergency access compact and keep search and a task entry in the first viewport.
+- Why it suits Ubay: Residents can scan municipality-wide population, barangay count, income class, and land area without opening a separate data page, while still starting a task without scrolling past a tall hero.
+- Rejected: Marikina-specific values, destinations, icons, wording, layout details, and branding. Do not copy the multi-row mobile emergency strip or let the search fall below the first screen; the shared Ubay boundary map is not borrowed from this page.
 - License/use: No content, code, images, or branding reused; reference used for information hierarchy only.
 
-The browser renderer opened GOV.UK but returned `ERR_FAILED` for USA.gov, the
-National Museum, and USWDS. Their text was readable through page fetches, so
-the notes below are limited to retrieved content and component examples, not
-unseen visual details.
+GOV.UK and Better Caloocan were visually reviewed. The National Museum and
+USWDS notes are based on fetched text or component guidance only.
 
 ## Government service portals
 
@@ -34,18 +32,23 @@ unseen visual details.
 - License/use: No content or assets reused; source-specific terms were not
   checked because the reference is informational only.
 
-### USA.gov
+### Better Caloocan
 
-- URL: https://www.usa.gov/
-- Observed: The text view presents a short “How do I…” task group before an
-  all-topics-and-services directory.
-- Principle: Offer a small set of direct task entry points alongside a
-  complete browse path.
-- Why it suits Ubay: It supports both residents who know their task and those
-  who need to explore.
-- Rejected: U.S.-specific topics, labels, and visual identity.
-- License/use: No content or assets reused; source-specific terms were not
-  checked because the reference is informational only.
+- URL: https://www.bettercaloocan.org/
+- Observed: At 1280×900, a credited full-bleed local photo frames a welcome
+  message and a translucent service-search panel. At 360×800, the intro and
+  two actions stack ahead of search, which starts near the bottom of the
+  viewport.
+- Principle: A credited local photo can give a civic portal a sense of place,
+  but the crop and copy should stay compact so search remains an early task.
+- Why it suits Ubay: The existing credited municipal-hall photo can provide
+  Ubay identity without adding an unverified image or another signature
+  treatment.
+- Rejected: Caloocan-specific content, palette, typography, full-bleed
+  treatment, translucent panel, layout, and service examples; keep the Ubay
+  photo modest and do not let it push search down.
+- License/use: No content, code, images, or branding reused; reference used
+  for visual hierarchy only.
 
 ## Cultural / editorial reference
 

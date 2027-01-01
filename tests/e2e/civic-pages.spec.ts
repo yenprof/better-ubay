@@ -1638,8 +1638,12 @@ test('homepage shows only published services and keeps the search in the mobile 
   await expect(page.locator('.hero-services-empty')).not.toContainText(
     'No verified service guides yet'
   );
+  await expect(page.locator('.hero-services-empty a')).toBeInViewport();
   await expect(page.locator('.municipality-overview')).toContainText('82,179');
+  await expect(page.locator('.hero-photo')).toBeVisible();
   await expect(page.locator('.hero-mark')).toBeHidden();
+  await expect(page.locator('.emergency-strip')).toBeInViewport();
+  await expect(page.locator('.home-more-actions .button')).toHaveCount(2);
 
   await page.goto('/ceb');
   await expect(page.getByRole('searchbox')).toBeInViewport();
@@ -1650,18 +1654,23 @@ test('homepage shows only published services and keeps the search in the mobile 
   await expect(page.locator('.hero-services-empty')).not.toContainText(
     'Wala pa napamatud-ang giya sa serbisyo'
   );
+  await expect(page.locator('.hero-services-empty a')).toBeInViewport();
   await expect(page.locator('.municipality-overview')).toContainText('82,179');
   await expect(page.locator('.emergency-strip')).toBeInViewport();
+  await expect(page.locator('.hero-photo')).toBeVisible();
+  await expect(page.locator('.hero-mark')).toBeHidden();
+  await expect(page.locator('.home-more-actions .button')).toHaveCount(2);
 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   await expect(page.locator('.hero-mark')).toBeVisible();
-  const heading = await page.locator('.hero h1').boundingBox();
-  const mark = await page.locator('.hero-mark').boundingBox();
-  expect(heading).not.toBeNull();
-  expect(mark).not.toBeNull();
-  if (!heading || !mark) throw new Error('Desktop hero elements are missing');
-  expect(mark.x).toBeGreaterThan(heading.x);
+  const hero = await page.locator('.hero').boundingBox();
+  const photo = await page.locator('.hero-photo').boundingBox();
+  expect(hero).not.toBeNull();
+  expect(photo).not.toBeNull();
+  if (!hero || !photo) throw new Error('Desktop hero elements are missing');
+  expect(photo.x).toBe(hero.x);
+  expect(photo.width).toBe(hero.width);
 });
 
 test('homepage defers the map until it approaches the viewport', async ({
@@ -1669,6 +1678,7 @@ test('homepage defers the map until it approaches the viewport', async ({
 }) => {
   await stubMapTiles(page);
   await page.setViewportSize({ width: 360, height: 800 });
+
   await page.goto('/');
   await expect(page.locator('.map-loading')).toBeVisible();
   const mapLoadedBeforeScroll = await page.evaluate(() =>
@@ -1691,6 +1701,27 @@ test('homepage defers the map until it approaches the viewport', async ({
   await expect(page.locator('.municipality-map-caption')).toContainText(
     'Not an official survey boundary or land-area measurement'
   );
+});
+
+test('navigation stays pinned while emergency and notice strips scroll away', async ({
+  page,
+}) => {
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+
+    const header = page.locator('.site-header');
+    await expect(header).toBeVisible();
+    await expect(header).toHaveCSS('position', 'sticky');
+
+    const headerBox = await header.boundingBox();
+    const emergencyBox = await page.locator('.emergency-strip').boundingBox();
+    const noticeBox = await page.locator('.unofficial-notice').boundingBox();
+    expect(headerBox?.y).toBe(0);
+    expect(emergencyBox?.y).toBeLessThan(0);
+    expect(noticeBox?.y).toBeLessThan(0);
+  }
 });
 
 test('homepage shows four sourced municipal statistics', async ({
@@ -1765,20 +1796,6 @@ test('homepage motion respects reduced-motion preferences', async ({ page }) => 
     });
   expect(photoMotion).toEqual({ animationName: 'none', opacity: '1' });
 
-  const waveMotion = await page
-    .locator('.ubay-mark-wave')
-    .first()
-    .evaluate(element => {
-      const style = getComputedStyle(element);
-      return {
-        animationName: style.animationName,
-        strokeDashoffset: style.strokeDashoffset,
-      };
-    });
-  expect(waveMotion).toEqual({
-    animationName: 'none',
-    strokeDashoffset: '0px',
-  });
 });
 
 test('internal route links start React Router view transitions', async ({

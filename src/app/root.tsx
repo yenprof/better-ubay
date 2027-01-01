@@ -39,9 +39,6 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export default function App() {
   const { locale, messages } = useI18n();
-  const location = useLocation();
-  const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
-  const isHome = normalizedPath === '/' || normalizedPath === '/ceb';
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -53,8 +50,8 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         {messages.layout.skipToMain}
       </a>
-      {!isHome && <EmergencyStrip />}
       <Header />
+      <EmergencyStrip />
       <UnofficialNotice />
       <main id="main-content" tabIndex={-1} data-pagefind-body>
         <Outlet />

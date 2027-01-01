@@ -7,7 +7,6 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { Link } from '../components/RouteTransition';
-import EmergencyStrip from '../components/EmergencyStrip';
 import SearchBox from '../components/SearchBox';
 import UbayMark from '../components/UbayMark';
 import { popularServices } from '../data/browser/popularServices';
@@ -141,8 +140,6 @@ export default function Home() {
         </div>
       </section>
 
-      <EmergencyStrip />
-
       <div className="home-more-actions page-section">
         <Link className="button button-primary" to={to('/services')}>
           {messages.home.hero.primaryAction}
@@ -173,7 +170,7 @@ export default function Home() {
         </div>
       </MunicipalityOverview>
 
-      <section className="notice-section">
+      <section className="notice-section home-transaction-notice">
         <div className="notice-inner">
           <div className="notice-icon">
             <ShieldAlert aria-hidden />
@@ -191,7 +188,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="page-section">
+      <section className="page-section home-public-section">
         <div className="section-heading">
           <div>
             <p className="section-kicker">
