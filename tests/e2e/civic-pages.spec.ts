@@ -1867,25 +1867,58 @@ test('homepage shows four sourced municipal statistics', async ({
   );
 });
 
-test('homepage motion respects reduced-motion preferences', async ({ page }) => {
+test('homepage entrance animations respect reduced-motion preferences', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
 
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
+  await expect(page.locator('.hero-heading-row')).toHaveCSS(
+    'animation-name',
+    'hero-enter'
+  );
+  await expect(page.locator('.hero-description')).toHaveCSS(
+    'animation-name',
+    'hero-enter'
+  );
+  await expect(page.locator('.home-search')).toHaveCSS(
+    'animation-name',
+    'hero-enter'
+  );
+  await expect(page.locator('.hero-services')).toHaveCSS(
+    'animation-name',
+    'hero-enter'
+  );
+  await expect(page.locator('.hero-photo img')).toHaveCSS(
+    'animation-name',
+    'photo-settle'
+  );
+  const markWaves = page.locator('.ubay-mark-wave');
+  expect(await markWaves.count()).toBeGreaterThan(0);
+  for (const wave of await markWaves.all()) {
+    await expect(wave).toHaveCSS('animation-name', 'draw-wave');
+  }
+
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
   await expect(page.getByRole('searchbox')).toBeVisible();
   await expect(page.locator('.hero-services-empty')).toBeVisible();
 
-  const photoMotion = await page
-    .locator('.hero-photo img')
-    .evaluate(element => {
-      const style = getComputedStyle(element);
-      return { animationName: style.animationName, opacity: style.opacity };
-    });
-  expect(photoMotion).toEqual({ animationName: 'none', opacity: '1' });
-
+  for (const selector of [
+    '.hero-heading-row',
+    '.hero-description',
+    '.home-search',
+    '.hero-services',
+    '.hero-photo img',
+  ]) {
+    await expect(page.locator(selector)).toHaveCSS('animation-name', 'none');
+  }
+  for (const wave of await markWaves.all()) {
+    await expect(wave).toHaveCSS('animation-name', 'none');
+  }
+  await expect(page.locator('.hero-photo img')).toHaveCSS('opacity', '1');
 });
 
 test('internal route links start React Router view transitions', async ({

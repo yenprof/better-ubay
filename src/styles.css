@@ -1200,7 +1200,29 @@ main {
   transform: scale(0.99);
 }
 
+@keyframes hero-enter {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
 
+@keyframes photo-settle {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes draw-wave {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 
 @keyframes reveal-card {
   from {
@@ -1225,6 +1247,34 @@ main {
 @keyframes route-transition-out {
   to {
     opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-heading-row {
+    animation: hero-enter 180ms ease-out both;
+  }
+
+  .hero-description {
+    animation: hero-enter 180ms ease-out 120ms both;
+  }
+
+  .home-search {
+    animation: hero-enter 180ms ease-out 240ms both;
+  }
+
+  .hero-services {
+    animation: hero-enter 180ms ease-out 360ms both;
+  }
+
+  .hero-photo img {
+    animation: photo-settle 4s ease-out both;
+  }
+
+  .ubay-mark-wave {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw-wave 720ms ease-out 160ms both;
   }
 }
 
@@ -4588,13 +4638,27 @@ main {
     animation: none;
   }
 
+  .hero-heading-row,
+  .hero-description,
+  .home-search,
+  .hero-services,
+  .hero-photo img,
+  .hero-popular-link,
+  .hero-services-empty a,
   .home-search-control button,
+  .home-more-actions .button,
   .public-card,
   .service-card {
     animation: none;
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .ubay-mark-wave {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
   }
 
   ::view-transition-group(root),
