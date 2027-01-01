@@ -3709,20 +3709,18 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 10px 24px;
   padding: 18px 0;
   color: #aebbd0;
   font-size: 12px;
-}
-
-.footer-disclaimer {
-  margin: 0;
+  text-align: center;
 }
 
 .footer-meta {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 8px 18px;
 }
@@ -3736,6 +3734,7 @@ main {
 .footer-legal {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 4px 10px;
 }
 
@@ -4370,7 +4369,7 @@ main {
     height: auto;
     gap: 8px;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     padding: 14px 0;
   }
 
@@ -4583,7 +4582,6 @@ main {
   .footer-links div,
   .footer-base,
   .footer-legal,
-  .footer-disclaimer,
   .footer-meta {
     min-width: 0;
   }
@@ -4592,7 +4590,6 @@ main {
   .footer-brand p,
   .footer-links a,
   .footer-links strong,
-  .footer-disclaimer,
   .footer-legal,
   .footer-meta {
     overflow-wrap: anywhere;

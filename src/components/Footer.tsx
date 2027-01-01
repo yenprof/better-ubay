@@ -100,7 +100,6 @@ export default function Footer({
         </nav>
       </div>
       <div className="footer-base">
-        <p className="footer-disclaimer">{messages.footer.disclaimer}</p>
         <div className="footer-meta">
           <div className="footer-legal">
             <span>{messages.footer.copyright}</span>

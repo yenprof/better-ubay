@@ -75,8 +75,6 @@ export const enMessages = {
     feedbackAndComplaints: 'Feedback and complaints',
     privacy: 'Privacy',
     accessibility: 'Accessibility',
-    disclaimer:
-      'Community-run, unofficial site; not a government website. Public records link to sources where available. Confirm current details with the responsible office.',
     costLabel: 'Cost to the people of Ubay:',
     costAmount: '₱0',
     copyright: '© 2027 Better Ubay contributors',

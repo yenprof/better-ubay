@@ -22,10 +22,10 @@ describe('Footer', () => {
     expect(html.indexOf('class="footer-brand-heading"')).toBeLessThan(
       html.indexOf('class="footer-municipal-contact"')
     );
-    expect(html).toContain(
+    expect(html).not.toContain(
       'Community-run, unofficial site; not a government website.'
     );
-    expect(html).toContain('Public records link to sources where available.');
+    expect(html).not.toContain('Public records link to sources where available.');
     expect(html).toContain('Cost to the people of Ubay:');
     expect(html).toContain('class="footer-cost-value">₱0</strong>');
     expect(html).toContain('© 2027 Better Ubay contributors');
@@ -88,9 +88,10 @@ describe('Footer', () => {
     expect(html).toContain('href="/ceb/corrections"');
     expect(html).toContain('href="/ceb/feedback-and-complaints"');
     expect(html).not.toContain('href="/services"');
-    expect(html).toContain(
+    expect(html).not.toContain(
       'Portal nga gipadagan sa komunidad ug dili opisyal; dili kini website sa gobyerno.'
     );
+    expect(html).toContain('Portal sa impormasyon sa komunidad · Ubay, Bohol');
     expect(html).toContain('Gasto sa katawhan sa Ubay:');
     expect(html).toContain('class="footer-cost-value">₱0</strong>');
     expect(html).toContain('Motampo sa code sa Better Ubay sa GitHub');

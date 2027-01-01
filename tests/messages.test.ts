@@ -17,9 +17,7 @@ describe('message catalogs', () => {
 
   it('contain Cebuano interface copy instead of English fallback', () => {
     expect(cebMessages.header.services).toBe('Mga serbisyo');
-    expect(cebMessages.footer.disclaimer).not.toBe(
-      enMessages.footer.disclaimer
-    );
+    expect(cebMessages.footer.tagline).not.toBe(enMessages.footer.tagline);
     expect(cebMessages.searchPage.noResultsTitle).toBe(
       'Walay resulta nga nakit-an'
     );

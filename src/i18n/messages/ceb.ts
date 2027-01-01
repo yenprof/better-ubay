@@ -92,8 +92,6 @@ export const cebMessages: Messages = {
     feedbackAndComplaints: 'Feedback ug mga reklamo',
     privacy: 'Pribasiya',
     accessibility: 'Aksesibilidad',
-    disclaimer:
-      'Portal nga gipadagan sa komunidad ug dili opisyal; dili kini website sa gobyerno. Ang mga rekord adunay link sa tinubdan kung anaa. Kumpirmaha ang kasamtangang detalye sa opisina nga may katungdanan.',
     costLabel: 'Gasto sa katawhan sa Ubay:',
     costAmount: '₱0',
     copyright: '© 2027 Better Ubay contributors',

@@ -1360,8 +1360,11 @@ test('Cebuano routes render reviewed Cebuano interface copy', async ({
   await expect(
     page.getByRole('complementary', { name: 'Impormasyon sa emerhensya' })
   ).toBeVisible();
-  await expect(page.getByRole('contentinfo')).toContainText(
+  await expect(page.getByRole('contentinfo')).not.toContainText(
     'Portal nga gipadagan sa komunidad ug dili opisyal; dili kini website sa gobyerno.'
+  );
+  await expect(page.getByRole('contentinfo')).toContainText(
+    'Portal sa impormasyon sa komunidad · Ubay, Bohol'
   );
 
   await page.goto('/ceb/services');
@@ -1485,10 +1488,12 @@ test('footer places municipal contacts beside the brand and retains the GitHub l
   await page.goto('/');
   const footer = page.getByRole('contentinfo');
 
-  await expect(footer).toContainText(
+  await expect(footer).not.toContainText(
     'Community-run, unofficial site; not a government website.'
   );
-  await expect(footer).toContainText('Public records link to sources where available.');
+  await expect(footer).not.toContainText(
+    'Public records link to sources where available.'
+  );
   const contribution = footer.locator('.footer-contribution');
   await expect(contribution).toContainText('Cost to the people of Ubay:');
   await expect(contribution.locator('.footer-cost-value')).toHaveText('₱0');
@@ -1609,6 +1614,23 @@ test('footer places municipal contacts beside the brand and retains the GitHub l
       });
     expect(contributionCenterOffset).not.toBeNull();
     expect(contributionCenterOffset).toBeLessThan(1);
+
+    const legalCenterOffset = await footer
+      .locator('.footer-base')
+      .evaluate(element => {
+        const meta = element.querySelector('.footer-meta');
+        if (!(meta instanceof HTMLElement)) {
+          return null;
+        }
+
+        const base = element.getBoundingClientRect();
+        const box = meta.getBoundingClientRect();
+        return Math.abs(
+          box.left + box.width / 2 - (base.left + base.width / 2)
+        );
+      });
+    expect(legalCenterOffset).not.toBeNull();
+    expect(legalCenterOffset).toBeLessThan(1);
   }
 });
 
