@@ -130,7 +130,6 @@ export default function Home() {
                 </div>
               ) : (
                 <div className="hero-services-empty">
-                  <span>{messages.servicesPage.emptyTitle}</span>
                   <Link to={to('/services')}>
                     {messages.home.services.viewAll}
                     <ArrowRight aria-hidden />

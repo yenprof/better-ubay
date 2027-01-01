@@ -1,24 +1,12 @@
 import type { ReactNode } from 'react';
-import { Ruler, TrendingUp, Users, UsersRound } from 'lucide-react';
+import { Ruler, UsersRound } from 'lucide-react';
 import { dateLocale } from '../i18n/locale';
 import { useI18n } from '../i18n/useI18n';
 import {
   CENSUS_REFERENCE_DATE,
   hectaresToSquareKilometers,
-  populationChange,
-  populationChangePercent,
 } from '../domain/barangayStats';
 import type { Barangay } from '../domain/schemas';
-
-function formatSignedNumber(locale: string, value: number): string {
-  const sign = value > 0 ? '+' : '';
-  return `${sign}${value.toLocaleString(locale)}`;
-}
-
-function formatPercent(locale: string, value: number): string {
-  const sign = value > 0 ? '+' : '';
-  return `${sign}${value.toFixed(2)}%`;
-}
 
 function StatReference({
   href,
@@ -60,14 +48,6 @@ export default function BarangayDemography({
   const numberFormat = new Intl.NumberFormat(
     locale === 'ceb' ? 'ceb-PH' : 'en-PH'
   );
-  const change = populationChange(
-    barangay.population2020,
-    barangay.population2024
-  );
-  const percent = populationChangePercent(
-    barangay.population2020,
-    barangay.population2024
-  );
   const censusDate = new Date(CENSUS_REFERENCE_DATE).toLocaleDateString(
     dateLocale(locale),
     { year: 'numeric', month: 'long', day: 'numeric' }
@@ -76,7 +56,7 @@ export default function BarangayDemography({
     barangay.urbanRural === 'urban' ? page.urban : page.rural;
   const landAreaSquareKilometers = hectaresToSquareKilometers(
     barangay.landAreaHectares
-  ).toFixed(5);
+  ).toFixed(2);
 
   return (
     <section
@@ -98,40 +78,11 @@ export default function BarangayDemography({
         </article>
 
         <article className="stat-card barangay-stat-card">
-          <Users className="stat-card-icon" aria-hidden />
-          <span className="stat-card-label">{page.population2020}</span>
-          <strong className="stat-card-value">
-            {numberFormat.format(barangay.population2020)}
-          </strong>
-          <StatReference href={null}>
-            {page.population2020CardReference}
-          </StatReference>
-        </article>
-
-        <article className="stat-card barangay-stat-card">
-          <TrendingUp className="stat-card-icon" aria-hidden />
-          <span className="stat-card-label">{page.populationChange}</span>
-          <strong className="stat-card-value">
-            {formatSignedNumber(locale, change)}
-          </strong>
-          <span className="stat-card-note">
-            {formatPercent(locale, percent)}
-          </span>
-          <StatReference href={null}>
-            {page.populationChangeCardReference}
-          </StatReference>
-        </article>
-
-        <article className="stat-card barangay-stat-card">
           <Ruler className="stat-card-icon" aria-hidden />
           <span className="stat-card-label">{page.landArea}</span>
           <strong className="stat-card-value">
-            {numberFormat.format(barangay.landAreaHectares)}{' '}
-            <small>ha</small>
-          </strong>
-          <span className="stat-card-note">
             {landAreaSquareKilometers} km²
-          </span>
+          </strong>
           <StatReference href={landSourceUrl}>
             {page.landAreaCardReference}
           </StatReference>

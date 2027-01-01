@@ -730,6 +730,58 @@ main {
   height: 100%;
 }
 
+.map-panel {
+  min-width: 0;
+  min-height: 0;
+}
+
+.municipality-map-figure {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.map-panel .barangay-map-canvas,
+.municipality-map-figure > .barangay-map-loading {
+  min-height: 0;
+  flex: 1;
+}
+
+.map-panel .barangay-map-canvas {
+  height: auto;
+}
+
+.municipality-map-caption {
+  flex: none;
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.municipality-map-caption p {
+  margin: 0;
+}
+
+.municipality-map-caption .barangay-map-attribution a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.municipality-map-figure > .barangay-map-loading {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
 .weather-panel {
   display: flex;
   flex-direction: column;
@@ -999,6 +1051,14 @@ main {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
+}
+
+.municipality-barangays-link {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  margin: 12px 0 0 auto;
 }
 
 .stat-card {
@@ -2883,6 +2943,10 @@ main {
 
 .barangay-stat-card {
   min-height: 184px;
+}
+
+.barangay-stat-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .barangay-stat-card .stat-card-value {

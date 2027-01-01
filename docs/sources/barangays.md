@@ -42,6 +42,9 @@ Notes:
 - These outlines are simplified geographic context, not official survey
   boundaries or land-area measurements. Rounded upstream `area_km2` values are
   not displayed; barangay land area continues to use the PPDO record values.
+- Barangay detail cards show the latest available population (2024 POPCEN) only.
+  PPDO land-area values are converted from hectares to km² and rounded to two
+  decimal places for display; historical population values remain in records.
 - Map tiles use OpenStreetMap contributors; attribution and links appear in
   the map control and caption. The legacy
   `public/images/ubay-ppdo-base-map.jpg` file is saved HTML (a 404 page), not a

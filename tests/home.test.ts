@@ -53,10 +53,10 @@ describe('home page popular services', () => {
     expect(html).not.toContain('No verified service guides yet');
   });
 
-  it('falls back to the empty state when no popular services are configured', () => {
+  it('shows the services link without an empty-state message', () => {
     const html = renderHome();
 
-    expect(html).toContain('No verified service guides yet');
+    expect(html).not.toContain('No verified service guides yet');
     expect(html).toContain('href="/services"');
   });
 });

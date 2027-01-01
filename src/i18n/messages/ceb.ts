@@ -107,6 +107,8 @@ export const cebMessages: Messages = {
     loading: 'Nagkarga sa impormasyon mahitungod sa Ubay…',
     ariaLabel: 'Mapa sa Ubay, Bohol',
     popupPlace: 'Bohol, Pilipinas',
+    boundaryUnavailable:
+      'Wala makarga ang interaktibo nga mapa sa utlanan sa barangay. Temporaryong wala magamit ang datos sa utlanan o mga resource sa mapa.',
     weatherKicker: 'Ubay karon',
     unavailable:
       'Temporaryo nga wala magamit ang impormasyon sa panahon.',
@@ -308,7 +310,7 @@ export const cebMessages: Messages = {
       barangaysLabel: 'Mga barangay',
       barangaysReference: 'PSA PSGC · hangtod 31 Hulyo 2025',
       landAreaLabel: 'Gilapdon sa yuta',
-      landAreaReference: 'PSA 2020 CPH · LMB land-area masterlist sa 2013',
+      landAreaReference: 'LMB land-area masterlist · 2013',
       incomeLabel: 'Klase sa kita sa munisipyo',
       incomeReference: 'PSA PSGC · gi-update 31 Hulyo 2025',
       viewBarangays: 'Tan-awa ang tanang 44 ka barangay',
@@ -513,11 +515,7 @@ export const cebMessages: Messages = {
   reviewCycle: 'Siklo sa pagsusi',
   demographyHeading: 'Populasyon ug yuta',
   population2024: 'Populasyon 2024',
-  population2020: 'Populasyon 2020',
-  populationChange: 'Pagbag-o, 2020–2024',
   populationCardReference: 'PSA 2024 POPCEN · 1 Hulyo 2024',
-  population2020CardReference: 'PSA 2020 CPH',
-  populationChangeCardReference: 'PSA 2020 CPH ug 2024 POPCEN',
   landAreaCardReference: 'Bohol PPDO · Land Classification – Ubay',
   censusReferenceDate: 'Petsa sa reperensya sa census',
   urbanRural: 'Urban/rural',
@@ -526,7 +524,7 @@ export const cebMessages: Messages = {
   correspondenceCode: 'Correspondence code',
   landArea: 'Area sa yuta',
   populationSource:
-    'Populasyon: Philippine Statistics Authority, 2024 Census of Population (niadtong Hulyo 1, 2024), nga dunay pagtandi sa 2020 Census.',
+    'Populasyon: Philippine Statistics Authority, 2024 Census of Population (niadtong Hulyo 1, 2024).',
   landSource:
     'Area sa yuta: Bohol Provincial Planning and Development Office (PPDO), Land Classification – Ubay, 2nd District.',
   mapKicker: 'Geograpikong utlanan',

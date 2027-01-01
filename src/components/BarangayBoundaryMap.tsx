@@ -24,18 +24,20 @@ const TILE_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Boundaries: <a href="https://github.com/faeldon/philippines-json-maps">NAMRIA/PSA via OCHA COD-AB</a>';
 
 function FitToBoundary({
+  collection,
   feature,
 }: {
-  feature: UbayBarangayBoundaryFeature;
+  collection: UbayBarangayBoundaryCollection;
+  feature?: UbayBarangayBoundaryFeature;
 }) {
   const map = useMap();
 
   useEffect(() => {
-    const bounds = L.geoJSON(feature).getBounds();
+    const bounds = L.geoJSON(feature ?? collection).getBounds();
     if (bounds.isValid()) {
       map.fitBounds(bounds, { padding: [24, 24], maxZoom: 15 });
     }
-  }, [feature, map]);
+  }, [collection, feature, map]);
 
   return null;
 }
@@ -94,10 +96,10 @@ export default function BarangayBoundaryMap({
   ariaLabel,
 }: {
   collection: UbayBarangayBoundaryCollection;
-  selectedFeature: UbayBarangayBoundaryFeature;
+  selectedFeature?: UbayBarangayBoundaryFeature;
   ariaLabel: string;
 }) {
-  const selectedPsgcCode = selectedFeature.properties.adm4_psgc;
+  const selectedPsgcCode = selectedFeature?.properties.adm4_psgc;
 
   return (
     <MapContainer
@@ -110,10 +112,11 @@ export default function BarangayBoundaryMap({
     >
       <TileLayer attribution={TILE_ATTRIBUTION} url={TILE_URL} />
       <GeoJSON
-        key={selectedPsgcCode}
+        key={selectedPsgcCode ?? 'overview'}
         data={collection}
         style={feature => {
           const isSelected =
+            selectedPsgcCode !== undefined &&
             readFeatureIdentity(feature)?.psgcCode === selectedPsgcCode;
           return {
             color: isSelected ? SELECTED_STROKE : NEIGHBOR_STROKE,
@@ -149,7 +152,7 @@ export default function BarangayBoundaryMap({
           }
         }}
       />
-      <FitToBoundary feature={selectedFeature} />
+      <FitToBoundary collection={collection} feature={selectedFeature} />
       <ScaleControl position="bottomleft" imperial={false} />
       <MapAccessibility ariaLabel={ariaLabel} />
     </MapContainer>

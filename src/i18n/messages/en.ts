@@ -89,6 +89,8 @@ export const enMessages = {
     loading: 'Loading Ubay information…',
     ariaLabel: 'Map of Ubay, Bohol',
     popupPlace: 'Bohol, Philippines',
+    boundaryUnavailable:
+      'The interactive barangay boundary map could not be loaded. Boundary data or map resources are temporarily unavailable.',
     weatherKicker: 'Ubay today',
     unavailable: 'Weather information is temporarily unavailable.',
     loadingWeather: 'Loading live conditions…',
@@ -289,7 +291,7 @@ export const enMessages = {
       barangaysLabel: 'Barangays',
       barangaysReference: 'PSA PSGC · as of 31 July 2025',
       landAreaLabel: 'Land area',
-      landAreaReference: 'PSA 2020 CPH · 2013 LMB land-area masterlist',
+      landAreaReference: 'LMB land-area masterlist · 2013',
       incomeLabel: 'Municipal income class',
       incomeReference: 'PSA PSGC · updated 31 July 2025',
       viewBarangays: 'View all 44 barangays',
@@ -494,11 +496,7 @@ export const enMessages = {
   reviewCycle: 'Review cycle',
   demographyHeading: 'Population and land',
   population2024: '2024 population',
-  population2020: '2020 population',
-  populationChange: 'Change, 2020–2024',
   populationCardReference: 'PSA 2024 POPCEN · July 1, 2024',
-  population2020CardReference: 'PSA 2020 CPH',
-  populationChangeCardReference: 'PSA 2020 CPH & 2024 POPCEN',
   landAreaCardReference: 'Bohol PPDO · Land Classification – Ubay',
   censusReferenceDate: 'Census reference date',
   urbanRural: 'Urban/rural',
@@ -507,7 +505,7 @@ export const enMessages = {
   correspondenceCode: 'Correspondence code',
   landArea: 'Land area',
   populationSource:
-    'Population: Philippine Statistics Authority, 2024 Census of Population (as of July 1, 2024), with 2020 Census comparison.',
+    'Population: Philippine Statistics Authority, 2024 Census of Population (as of July 1, 2024).',
   landSource:
     'Land area: Bohol Provincial Planning and Development Office (PPDO), Land Classification – Ubay, 2nd District.',
   mapKicker: 'Geographic boundary',

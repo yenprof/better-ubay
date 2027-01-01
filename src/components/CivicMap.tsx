@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react';
 import { CloudSun, MapPin, ThermometerSun, Wind } from 'lucide-react';
+import BarangayBoundaryMap from './BarangayBoundaryMap';
+import type { UbayBarangayBoundaryCollection } from '../domain/barangayBoundaries';
 import {
-  CircleMarker,
-  MapContainer,
-  Popup,
-  TileLayer,
-} from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
+  loadUbayBarangayBoundaries,
+  UBAY_BARANGAY_BOUNDARY_DATASET,
+} from '../data/browser/barangayBoundaries';
 import { formatMessage } from '../i18n/locale';
 import { useI18n } from '../i18n/useI18n';
 
-const UBAY: [number, number] = [10.0566, 124.4707];
 const WEATHER_TIMEOUT_MS = 10_000;
 const STALE_AFTER_MS = 60 * 60 * 1000;
 
@@ -39,6 +37,9 @@ export default function CivicMap() {
   const { messages } = useI18n();
   const [weather, setWeather] = useState<Weather | null>(null);
   const [failed, setFailed] = useState(false);
+  const [boundaries, setBoundaries] =
+    useState<UbayBarangayBoundaryCollection | null>(null);
+  const [boundaryLoadFailed, setBoundaryLoadFailed] = useState(false);
 
   function weatherName(code: number) {
     if (code === 0) return messages.map.weatherClear;
@@ -49,6 +50,21 @@ export default function CivicMap() {
     if (code <= 99) return messages.map.weatherThunderstorms;
     return messages.map.weatherCurrent;
   }
+
+  useEffect(() => {
+    let cancelled = false;
+    loadUbayBarangayBoundaries()
+      .then(collection => {
+        if (!cancelled) setBoundaries(collection);
+      })
+      .catch(() => {
+        if (!cancelled) setBoundaryLoadFailed(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -103,33 +119,56 @@ export default function CivicMap() {
     <section className="civic-live" aria-labelledby="ubay-live-heading">
       <div className="civic-live-inner">
         <div className="map-panel">
-          <MapContainer
-            center={UBAY}
-            zoom={12}
-            scrollWheelZoom={false}
-            aria-label={messages.map.ariaLabel}
-          >
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
-            <CircleMarker
-              center={UBAY}
-              radius={10}
-              pathOptions={{
-                color: '#12366f',
-                fillColor: '#f4c64e',
-                fillOpacity: 1,
-                weight: 3,
-              }}
-            >
-              <Popup>
-                <strong>{messages.common.ubay}</strong>
-                <br />
-                {messages.map.popupPlace}
-              </Popup>
-            </CircleMarker>
-          </MapContainer>
+          <figure className="municipality-map-figure">
+            {boundaries && !boundaryLoadFailed ? (
+              <BarangayBoundaryMap
+                collection={boundaries}
+                ariaLabel={messages.map.ariaLabel}
+              />
+            ) : (
+              <div className="barangay-map-loading" role="status">
+                {boundaryLoadFailed
+                  ? messages.map.boundaryUnavailable
+                  : messages.barangayDetail.mapLoading}
+              </div>
+            )}
+            <figcaption className="municipality-map-caption">
+              <p>
+                {formatMessage(messages.barangayDetail.mapCaption, {
+                  psgcQuarter:
+                    UBAY_BARANGAY_BOUNDARY_DATASET.psgcQuarterLabel,
+                  resolution: UBAY_BARANGAY_BOUNDARY_DATASET.resolutionLabel,
+                })}
+              </p>
+              <p className="barangay-map-attribution">
+                {messages.barangayDetail.mapAttributionBoundaries}{' '}
+                <a
+                  href={UBAY_BARANGAY_BOUNDARY_DATASET.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  philippines-json-maps
+                </a>
+                {' · '}
+                <a
+                  href="https://data.humdata.org/dataset/cod-ab-phl"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  OCHA COD-AB
+                </a>
+                {' · '}
+                {messages.barangayDetail.mapAttributionTiles}{' '}
+                <a
+                  href="https://www.openstreetmap.org/copyright"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  OpenStreetMap
+                </a>
+              </p>
+            </figcaption>
+          </figure>
         </div>
 
         <div className="weather-panel">

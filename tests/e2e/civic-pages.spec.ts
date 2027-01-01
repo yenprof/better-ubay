@@ -855,7 +855,7 @@ test('barangay detail displays Punong Barangay, term, and sources', async ({
     demography.getByRole('heading', { name: 'Population and land' })
   ).toBeVisible();
   const cards = demography.locator('.barangay-stat-card');
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(2);
   await expect(cards.nth(0)).toContainText('2024 population');
   await expect(cards.nth(0)).toContainText('1,794');
   await expect(
@@ -864,20 +864,12 @@ test('barangay detail displays Punong Barangay, term, and sources', async ({
     'href',
     'https://statistics.bettergov.ph/datasets/2c23084fb2da9a5c6c62'
   );
-  await expect(cards.nth(1)).toContainText('2020 population');
-  await expect(cards.nth(1)).toContainText('1,746');
-  await expect(cards.nth(1)).toContainText('PSA 2020 CPH');
-  await expect(cards.nth(1).getByRole('link')).toHaveCount(0);
-  await expect(cards.nth(2)).toContainText('Change, 2020–2024');
-  await expect(cards.nth(2)).toContainText('+48');
-  await expect(cards.nth(2)).toContainText('+2.75%');
-  await expect(cards.nth(2).getByRole('link')).toHaveCount(0);
-  await expect(cards.nth(3)).toContainText('Land area');
-  await expect(cards.nth(3)).toContainText('368.967');
-  await expect(cards.nth(3)).toContainText('ha');
-  await expect(cards.nth(3)).toContainText('3.68967 km²');
+  await expect(cards.nth(1)).toContainText('Land area');
+  await expect(cards.nth(1)).toContainText('3.69 km²');
+  await expect(demography).not.toContainText('2020');
+  await expect(demography).not.toContainText('ha');
   await expect(
-    cards.nth(3).getByRole('link', { name: /Bohol PPDO/ })
+    cards.nth(1).getByRole('link', { name: /Bohol PPDO/ })
   ).toHaveAttribute(
     'href',
     'https://ppdo.bohol.gov.ph/maps/municipal-maps/2nd-district/ubay/thematic-maps/land-classification-map/'
@@ -1204,7 +1196,7 @@ test('barangay boundary map falls back cleanly when data fails', async ({
   await expect(section.locator('.barangay-map-caption')).toContainText(
     'interactive boundary map is unavailable'
   );
-  await expect(page.locator('.barangay-demography')).toContainText('368.967');
+  await expect(page.locator('.barangay-demography')).toContainText('3.69 km²');
   await expect(page.locator('.barangay-details')).toContainText('0701246001');
 });
 
@@ -1641,6 +1633,9 @@ test('homepage shows only published services and keeps the search in the mobile 
 
   await expect(page.locator('.hero-popular-link')).toHaveCount(0);
   await expect(page.locator('.hero-services-empty')).toContainText(
+    'View all services'
+  );
+  await expect(page.locator('.hero-services-empty')).not.toContainText(
     'No verified service guides yet'
   );
   await expect(page.locator('.municipality-overview')).toContainText('82,179');
@@ -1650,6 +1645,9 @@ test('homepage shows only published services and keeps the search in the mobile 
   await expect(page.getByRole('searchbox')).toBeInViewport();
   await expect(page.locator('.hero-popular-link')).toHaveCount(0);
   await expect(page.locator('.hero-services-empty')).toContainText(
+    'Tan-awa ang tanang serbisyo'
+  );
+  await expect(page.locator('.hero-services-empty')).not.toContainText(
     'Wala pa napamatud-ang giya sa serbisyo'
   );
   await expect(page.locator('.municipality-overview')).toContainText('82,179');
@@ -1669,6 +1667,7 @@ test('homepage shows only published services and keeps the search in the mobile 
 test('homepage defers the map until it approaches the viewport', async ({
   page,
 }) => {
+  await stubMapTiles(page);
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
   await expect(page.locator('.map-loading')).toBeVisible();
@@ -1681,6 +1680,17 @@ test('homepage defers the map until it approaches the viewport', async ({
 
   await page.locator('.map-loading').scrollIntoViewIfNeeded();
   await expect(page.locator('.civic-live')).toBeVisible();
+  await expect(
+    page.locator('.civic-live .barangay-map-canvas path[data-barangay-psgc]')
+  ).toHaveCount(44);
+  await expect(
+    page.locator(
+      '.civic-live .barangay-map-canvas path[data-selected="true"]'
+    )
+  ).toHaveCount(0);
+  await expect(page.locator('.municipality-map-caption')).toContainText(
+    'Not an official survey boundary or land-area measurement'
+  );
 });
 
 test('homepage shows four sourced municipal statistics', async ({
@@ -1710,7 +1720,16 @@ test('homepage shows four sourced municipal statistics', async ({
     'https://rsso07.psa.gov.ph/content/highlights-population-municipality-ubay-based-results-2020-census-population-and-housing'
   );
   await expect(overview.locator('.population-comparison')).toHaveCount(0);
-  await expect(overview.locator('.municipality-map-figure')).toHaveCount(0);
+  const barangaysLinkAlignment = await overview
+    .locator('.municipality-barangays-link')
+    .evaluate(element => {
+      const linkBounds = element.getBoundingClientRect();
+      const icon = element.querySelector('svg');
+      if (!icon) return false;
+      const iconBounds = icon.getBoundingClientRect();
+      return Math.abs(linkBounds.right - iconBounds.right) < 8;
+    });
+  expect(barangaysLinkAlignment).toBe(true);
   const mapPrecedesStatistics = await page.evaluate(() => {
     const map = document.querySelector('.municipality-overview .map-loading');
     const cards = document.querySelector(
