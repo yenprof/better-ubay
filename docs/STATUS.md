@@ -1,6 +1,6 @@
 # Project status audit
 
-README update (2027-01-01): the bottom of the README links to a downloadable ZIP archive of the current `main` branch.
+README update (2027-01-01): the bottom of the README offers ZIP, TAR.GZ, and Git clone options for the current `main` branch.
 
 Updated 2027-01-01 after DESIGN 3: the homepage, header, and footer were compacted for mobile; the navigation bar stays pinned at the top while scrolling, and the emergency/notice strips scroll away. The credited full-bleed municipal-hall hero and original Ubay colors were retained/restored. Existing content, routes, translations, and map behavior remain unchanged. Historical population fields remain in source records. Prior status context covers the barangay detail layout and map, municipality overview, GSO service and office-directory updates, feedback/complaints, S2 grouping, and S3 shared search; phase statuses reflect current code and tests.
 

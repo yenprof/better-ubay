@@ -94,4 +94,12 @@ Note: Currently ongoing as a side project, delays or sudden staleness of status 
 
 ## Download source code
 
-[Download the current `main` branch as a ZIP file](https://github.com/yenprof/better-ubay/archive/refs/heads/main.zip)
+Download the latest committed source from `main` in the format that suits your workflow:
+
+| Option | Format | Download |
+| --- | --- | --- |
+| Archive | `.zip` | [Download ZIP](https://github.com/yenprof/better-ubay/archive/refs/heads/main.zip) |
+| Compressed archive | `.tar.gz` | [Download TAR.GZ](https://github.com/yenprof/better-ubay/archive/refs/heads/main.tar.gz) |
+| Git working copy | Git | `git clone https://github.com/yenprof/better-ubay.git` |
+
+The archive links follow the current `main` branch. A Git clone can be updated later with `git pull`.

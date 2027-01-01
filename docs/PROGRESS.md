@@ -24,4 +24,4 @@ Notes for next session:
 - Follow-up checks 2027-01-01 (home/barangay alignment): lint, typecheck, content validation, build, and E2E 48/48 PASS; full unit suite still has the same 3 unrelated pre-existing failures. Screenshots reviewed at 360/1280 px; map zoom controls noted as below a 44 px touch target.
 - Follow-up QA 2027-01-01: note now precedes the emergency strip; original staggered hero entrance, municipal-hall photo settle, and Ubay mark wave animations are restored, with reduced-motion overrides. Skip target remains clear of the sticky header. Lint, typecheck, content validation, build, 151/151 unit tests, and E2E 51/51 pass; 360 px mobile and 1280 px desktop screenshots reviewed.
 - Next: await maintainer review/publishing and office confirmations; reconcile newly supplied verified data before starting another extraction; review boundary map PSGC/source updates when upstream changes.
-- README: bottom section links directly to the GitHub ZIP archive for the current `main` branch.
+- README: bottom download table offers ZIP, TAR.GZ, and Git clone options for the current `main` branch.
