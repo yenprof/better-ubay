@@ -1750,12 +1750,25 @@ test('homepage defers the map until it approaches the viewport', async ({
   );
 });
 
-test('navigation stays pinned while emergency and notice strips scroll away', async ({
+test('notice precedes the emergency strip while navigation stays pinned', async ({
   page,
 }) => {
   for (const width of [360, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
+
+    const stripPositions = await page.evaluate(() => ({
+      noticeTop: document
+        .querySelector('.unofficial-notice')
+        ?.getBoundingClientRect().top,
+      emergencyTop: document
+        .querySelector('.emergency-strip')
+        ?.getBoundingClientRect().top,
+    }));
+    expect(stripPositions.noticeTop).toBeDefined();
+    expect(stripPositions.emergencyTop).toBeDefined();
+    expect(stripPositions.noticeTop!).toBeLessThan(stripPositions.emergencyTop!);
+
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 
     const header = page.locator('.site-header');

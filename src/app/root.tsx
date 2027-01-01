@@ -51,8 +51,8 @@ export default function App() {
         {messages.layout.skipToMain}
       </a>
       <Header />
-      <EmergencyStrip />
       <UnofficialNotice />
+      <EmergencyStrip />
       <main id="main-content" tabIndex={-1} data-pagefind-body>
         <Outlet />
       </main>
