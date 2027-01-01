@@ -42,6 +42,11 @@ const sharedBarangay = {
   ...sharedRecord,
   psgcCode: '000000001',
   municipality: 'Fake Municipality',
+  population2024: 100,
+  population2020: 90,
+  urbanRural: 'rural',
+  correspondenceCode: '000000001',
+  landAreaHectares: 1,
 };
 
 const sharedDocument = {

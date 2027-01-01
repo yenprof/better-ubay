@@ -96,6 +96,10 @@ main {
   flex: 1;
 }
 
+#main-content {
+  scroll-margin-top: 70px;
+}
+
 .emergency-strip {
   min-height: 44px;
   overflow: hidden;
@@ -3779,6 +3783,10 @@ main {
     width: min(100% - 28px, 1180px);
     height: 56px;
     gap: 8px;
+  }
+
+  #main-content {
+    scroll-margin-top: 60px;
   }
 
   .brand img {

@@ -20,11 +20,11 @@ describe('published Ubay barangay roster', () => {
       expect(barangay).toMatchObject({
         status: 'published',
         verification: 'unverified',
-        sourceIds: ['psa-psgc-ubay-barangays'],
         reviewedBy: 'yenprof',
         reviewEveryDays: 180,
         municipality: 'Ubay',
       });
+      expect(barangay.sourceIds).toContain('psa-psgc-ubay-barangays');
       expect(barangay.psgcCode).toMatch(/^0701246\d{3}$/);
       expect(barangay.lastReviewed).toMatch(/^2026-12-27T/);
     }

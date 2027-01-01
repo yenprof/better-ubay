@@ -1673,6 +1673,53 @@ test('homepage shows only published services and keeps the search in the mobile 
   expect(photo.width).toBe(hero.width);
 });
 
+test('homepage controls fit and remain tappable at 360px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+
+  const metrics = await page.evaluate(() => {
+    const targets = [
+      '.menu-button',
+      '.language-trigger',
+      '.home-search-control button',
+      '.hero-popular-link, .hero-services-empty a',
+      '.home-more-actions .button-primary',
+      '.home-more-actions .button-secondary',
+    ];
+    const heroHeading = document.querySelector('.hero h1');
+    return {
+      viewportWidth: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      bodyFontSize: Number.parseFloat(getComputedStyle(document.body).fontSize),
+      heroHeadingSize: heroHeading
+        ? Number.parseFloat(getComputedStyle(heroHeading).fontSize)
+        : 0,
+      targets: targets.map(selector => {
+        const element = document.querySelector(selector);
+        return element
+          ? {
+              selector,
+              height: element.getBoundingClientRect().height,
+            }
+          : { selector, height: 0 };
+      }),
+      serviceLinkBottom: document
+        .querySelector('.hero-popular-link, .hero-services-empty a')
+        ?.getBoundingClientRect().bottom,
+    };
+  });
+
+  expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.viewportWidth);
+  expect(metrics.bodyFontSize).toBeGreaterThanOrEqual(16);
+  expect(metrics.heroHeadingSize).toBeGreaterThanOrEqual(24);
+  expect(metrics.serviceLinkBottom).toBeLessThanOrEqual(800);
+  for (const target of metrics.targets) {
+    expect(target.height, `${target.selector} touch target`).toBeGreaterThanOrEqual(
+      44
+    );
+  }
+});
+
 test('homepage defers the map until it approaches the viewport', async ({
   page,
 }) => {
@@ -1721,6 +1768,33 @@ test('navigation stays pinned while emergency and notice strips scroll away', as
     expect(headerBox?.y).toBe(0);
     expect(emergencyBox?.y).toBeLessThan(0);
     expect(noticeBox?.y).toBeLessThan(0);
+  }
+});
+
+test('skip-to-main target clears the sticky header', async ({ page }) => {
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.skip-link')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#main-content')).toBeFocused();
+
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const headerBottom = document
+            .querySelector('.site-header')
+            ?.getBoundingClientRect().bottom;
+          const mainTop = document
+            .querySelector('#main-content')
+            ?.getBoundingClientRect().top;
+          return headerBottom === undefined || mainTop === undefined
+            ? Number.NEGATIVE_INFINITY
+            : mainTop - headerBottom;
+        })
+      )
+      .toBeGreaterThanOrEqual(0);
   }
 });
 
@@ -1781,10 +1855,13 @@ test('homepage shows four sourced municipal statistics', async ({
 });
 
 test('homepage motion respects reduced-motion preferences', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
 
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
   await expect(page.getByRole('searchbox')).toBeVisible();
   await expect(page.locator('.hero-services-empty')).toBeVisible();
 
