@@ -91,3 +91,7 @@ Third-party material keeps its own terms:
 - Linked or quoted government documents, public records, and other third-party source material remain subject to their original publishers' terms.
 
 Note: Currently ongoing as a side project, delays or sudden staleness of status are expected.
+
+## Download source code
+
+[Download the current `main` branch as a ZIP file](https://github.com/yenprof/better-ubay/archive/refs/heads/main.zip)
