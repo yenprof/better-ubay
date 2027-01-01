@@ -28,7 +28,7 @@ Notes:
   `printedCharterPages: [173]`, and `extractionDate: "2026-12-31"`. Their
   public `address` values are normalized to a uniform floor/building format
   without `Poblacion` or municipality wording (`Ground Floor, Municipal Hall`,
-  `2nd Floor, Municipal Hall`, `First Floor, Municipal Hall`,
+  `2nd Floor, Municipal Hall`, `1st Floor, Municipal Hall`,
   `Municipal Health Building`, `Ground Floor, Municipal Building`).
   `secretary-sanggunian` splits the grouped directory row (Vice Mayor /
   Sangguniang Bayan / Secretary to the Sanggunian), mirrors `vice-mayor` and
