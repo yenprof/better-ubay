@@ -516,7 +516,7 @@ test('government route exposes listed draft offices and published officials', as
   ).toBeVisible();
   await expect(
     gavas.locator(
-      '.official-sources a[href="https://www.facebook.com/municipalityofubay/posts/congratulations-to-the-newly-elected-leaders-of-ubay-bohol-for-2025-to-2028-your/1135282371965544/"]'
+      '.official-sources a[href="https://dilgbohol.com/LGUs"]'
     )
   ).toBeVisible();
   await expect(

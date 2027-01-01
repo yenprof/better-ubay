@@ -165,10 +165,10 @@ describe('content validation', () => {
       });
     expect(officialById.get('sb-member-facundo-jr-dela-pena-gavas'))
       .toMatchObject({
+        name: 'Gavas, Facundo Jr Dela Peña',
         sourceIds: [
           'dilg-bohol-lgus',
           'ubay-2026-succession-confirmation',
-          'ubay-municipality-facebook-elected-leaders-2025',
         ],
       });
   });

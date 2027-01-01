@@ -14,7 +14,6 @@ on `/barangays`; see [`barangays.md`](barangays.md).
 | `ubay-2026-sb-roster` | Ubay Sangguniang Bayan roster and appointments (maintainer-supplied, December 2026) | Better Ubay maintainer confirmation (yenprof) | None (link-less) | 2026-12-29 | 3 additions: `sb-member-mansueto-diangco`, `ex-officio-sb-member-renildo-mendez-valleser`, `ex-officio-sb-member-john-phillip-s-nebria` |
 | `ubay-municipality-facebook-renildo-valleser-2027` | Facebook post — Renildo M. Valleser | Municipality of Ubay (Facebook page) | <https://www.facebook.com/municipalityofubay/posts/padayon-sa-ligdong-nga-serbisyo-para-sa-mga-ubayano-hon-renildo-m-valleser-of-ba/1249763437184103/> | 2027-01-01 (URL supplied by maintainer; page not fetched) | `ex-officio-sb-member-renildo-mendez-valleser` — supplied term `2025 - 2028` |
 | `ubay-sk-federation-facebook-2027` | SK Federation of Ubay \| Facebook | SK Federation of Ubay (Facebook page) | <https://www.facebook.com/sk.fed.ubay/> | 2027-01-01 (URL supplied by maintainer; page not fetched) | `ex-officio-sb-member-john-phillip-s-nebria` — supplied term `2023 - 2028` |
-| `ubay-municipality-facebook-elected-leaders-2025` | Congratulations to the newly elected leaders of Ubay, Bohol for 2025 to 2028 | Municipality of Ubay (Facebook page) | <https://www.facebook.com/municipalityofubay/posts/congratulations-to-the-newly-elected-leaders-of-ubay-bohol-for-2025-to-2028-your/1135282371965544/> | 2027-01-01 (URL supplied by maintainer; page not fetched) | `sb-member-facundo-jr-dela-pena-gavas` |
 
 Notes:
 
