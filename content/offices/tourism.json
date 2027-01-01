@@ -11,7 +11,8 @@
   "reviewEveryDays": 180,
   "supersededBy": null,
   "name": "Ubay Tourism Office",
-  "address": null,
+  "address": "2nd Floor, Business One Stop Shop (BOSS) Building",
+  "sourceAddress": "2nd Floor of the Business One Stop Shop (BOSS) Building in Poblacion",
   "phone": null,
   "email": null,
   "website": null,
@@ -19,6 +20,6 @@
   "barangayIds": [],
   "directoryListing": "independent",
   "verificationStatus": "needs_office_confirmation",
-  "verificationNote": "Independently sourced (Ubay Tourism Facebook page); not listed in the Citizen's Charter final office directory (PDF p. 175, printed p. 173). Address and phone require confirmation.",
+  "verificationNote": "Address supplied by the maintainer citing the Ubay Tourism Facebook page; confirm with the office before publishing. Phone, email, and website remain unverified.",
   "extractionDate": "2026-12-31"
 }

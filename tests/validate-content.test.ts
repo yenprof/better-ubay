@@ -119,11 +119,58 @@ describe('content validation', () => {
     expect(officeById.get('bplo')).toMatchObject({
       address: null,
       phone: null,
+      directoryListing: 'charter-directory',
+      sourcePdfPages: [175],
+      printedCharterPages: [173],
+      status: 'draft',
+      verification: 'unverified',
+      verificationStatus: 'needs_office_confirmation',
     });
     expect(officeById.get('menro')).toMatchObject({
       address: null,
       phone: null,
     });
+    expect(officeById.get('tourism')).toMatchObject({
+      address: '2nd Floor, Business One Stop Shop (BOSS) Building',
+      sourceAddress:
+        '2nd Floor of the Business One Stop Shop (BOSS) Building in Poblacion',
+      sourceIds: ['ubay-tourism-facebook'],
+      status: 'draft',
+      verification: 'unverified',
+      verificationStatus: 'needs_office_confirmation',
+    });
+
+    const officialById = new Map(
+      content.officials.map(official => [official.id, official])
+    );
+    expect(officialById.get('ex-officio-sb-member-renildo-mendez-valleser'))
+      .toMatchObject({
+        termStart: null,
+        termEnd: null,
+        termText: '2025 - 2028',
+        sourceIds: [
+          'ubay-2026-sb-roster',
+          'ubay-municipality-facebook-renildo-valleser-2027',
+        ],
+      });
+    expect(officialById.get('ex-officio-sb-member-john-phillip-s-nebria'))
+      .toMatchObject({
+        termStart: null,
+        termEnd: null,
+        termText: '2023 - 2028',
+        sourceIds: [
+          'ubay-2026-sb-roster',
+          'ubay-sk-federation-facebook-2027',
+        ],
+      });
+    expect(officialById.get('sb-member-facundo-jr-dela-pena-gavas'))
+      .toMatchObject({
+        sourceIds: [
+          'dilg-bohol-lgus',
+          'ubay-2026-succession-confirmation',
+          'ubay-municipality-facebook-elected-leaders-2025',
+        ],
+      });
   });
 
   it('accepts an empty content repository', async () => {

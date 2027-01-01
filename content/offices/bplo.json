@@ -5,7 +5,12 @@
   "sourceIds": [
     "lgu-ubay-citizens-charter"
   ],
-  "sourcePdfPages": null,
+  "sourcePdfPages": [
+    175
+  ],
+  "printedCharterPages": [
+    173
+  ],
   "lastReviewed": null,
   "reviewedBy": null,
   "reviewEveryDays": 180,
@@ -17,8 +22,8 @@
   "website": null,
   "parentOfficeId": null,
   "barangayIds": [],
-  "directoryListing": "charter-service-section",
+  "directoryListing": "charter-directory",
   "verificationStatus": "needs_office_confirmation",
-  "verificationNote": "Appears in the Citizen's Charter service sections but is not a separate entry in the final office directory (PDF p. 175, printed p. 173); address and phone require confirmation with the office.",
+  "verificationNote": "Listed directly after the Municipal Treasurer in the Citizen's Charter office directory (PDF p. 175, printed p. 173); address and phone require confirmation with the office.",
   "extractionDate": "2026-12-31"
 }

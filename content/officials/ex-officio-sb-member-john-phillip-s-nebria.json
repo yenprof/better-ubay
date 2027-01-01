@@ -3,7 +3,8 @@
   "status": "published",
   "verification": "community-verified",
   "sourceIds": [
-    "ubay-2026-sb-roster"
+    "ubay-2026-sb-roster",
+    "ubay-sk-federation-facebook-2027"
   ],
   "lastReviewed": "2026-12-29T12:00:00.000Z",
   "reviewedBy": "yenprof",
@@ -16,6 +17,6 @@
   "phone": null,
   "termStart": null,
   "termEnd": null,
-  "termText": null,
+  "termText": "2023 - 2028",
   "holdover": false
 }

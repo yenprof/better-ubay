@@ -83,9 +83,12 @@ describe('published Ubay barangay roster', () => {
     expect(
       municipalOfficials.filter(official => official.status === 'archived')
     ).toHaveLength(3);
-    expect(municipalOfficials.every(official => official.termText === null)).toBe(
-      true
-    );
+    expect(
+      municipalOfficials
+        .map(official => official.termText)
+        .filter((termText): termText is string => termText !== null)
+        .sort()
+    ).toEqual(['2023 - 2028', '2025 - 2028']);
     expect(municipalOfficials.every(official => official.phone === null)).toBe(
       true
     );
@@ -113,7 +116,11 @@ describe('published Ubay barangay roster', () => {
       position: 'Association of Barangay Councils (ABC) President',
       termStart: null,
       termEnd: null,
-      sourceIds: ['ubay-2026-sb-roster'],
+      termText: '2025 - 2028',
+      sourceIds: [
+        'ubay-2026-sb-roster',
+        'ubay-municipality-facebook-renildo-valleser-2027',
+      ],
       reviewedBy: 'yenprof',
     });
     expect(
@@ -126,7 +133,8 @@ describe('published Ubay barangay roster', () => {
       position: 'Municipal Federation of Sangguniang Kabataan President',
       termStart: null,
       termEnd: null,
-      sourceIds: ['ubay-2026-sb-roster'],
+      termText: '2023 - 2028',
+      sourceIds: ['ubay-2026-sb-roster', 'ubay-sk-federation-facebook-2027'],
       reviewedBy: 'yenprof',
     });
   });

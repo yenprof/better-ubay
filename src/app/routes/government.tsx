@@ -82,6 +82,8 @@ export default function GovernmentRoute() {
   );
   const renderOfficeCard = (office: Office) => {
     const serviceCount = serviceCountByOffice.get(office.id) ?? 0;
+    const isCharterDirectory =
+      (office.directoryListing ?? 'charter-directory') === 'charter-directory';
     const serviceCountLabel = formatMessage(
       serviceCount === 1
         ? common.serviceCountSingular
@@ -102,6 +104,7 @@ export default function GovernmentRoute() {
             {(office.status === 'draft' ||
               office.verification === 'unverified') &&
               office.address !== null &&
+              !isCharterDirectory &&
               ` · ${notYetVerified}`}
           </span>
           <span className="directory-card-service-count">
@@ -202,6 +205,7 @@ export default function GovernmentRoute() {
                 </h3>
                 <ul className="official-list">
                   {positionOfficials.map(official => {
+                    const termYears = official.termText?.match(/\d{4}/g) ?? [];
                     const isExOfficio = exOfficioPositions.has(
                       official.position
                     );
@@ -252,7 +256,7 @@ export default function GovernmentRoute() {
                                   {official.termStart.slice(0, 4)}
                                 </time>
                               ) : (
-                                notYetVerified
+                                (termYears[0] ?? notYetVerified)
                               )}
                             </dd>
                             <dt>{page.officialTermEnd}</dt>
@@ -262,7 +266,7 @@ export default function GovernmentRoute() {
                                   {official.termEnd.slice(0, 4)}
                                 </time>
                               ) : (
-                                notYetVerified
+                                (termYears[1] ?? notYetVerified)
                               )}
                             </dd>
                             <dt>{page.officialSources}</dt>

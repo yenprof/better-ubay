@@ -413,11 +413,12 @@ test('government route exposes listed draft offices and published officials', as
       name: 'Additional offices and service sections',
     })
   ).toBeVisible();
-  await expect(
-    page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
-      hasText: 'Office of the Secretary to the Sanggunian',
-    })
-  ).toContainText('Not yet verified');
+  const secretaryCard = page.locator(
+    'section[aria-labelledby="offices-heading"] .directory-card',
+    { hasText: 'Office of the Secretary to the Sanggunian' }
+  );
+  await expect(secretaryCard).toContainText('2nd Floor, Municipal Hall');
+  await expect(secretaryCard).not.toContainText('Not yet verified');
   await expect(
     page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
       hasText: 'General Services Office',
@@ -427,7 +428,7 @@ test('government route exposes listed draft offices and published officials', as
     page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
       hasText: 'General Services Office',
     })
-  ).toContainText('Not yet verified');
+  ).not.toContainText('Not yet verified');
   await expect(
     page.locator('section[aria-labelledby="offices-heading"]')
   ).not.toContainText('Poblacion');
@@ -439,6 +440,11 @@ test('government route exposes listed draft offices and published officials', as
       hasText: 'Office of the Business Permits and Licenses',
     })
   ).toContainText('Not yet verified');
+  await expect(
+    page.locator(
+      'section[aria-labelledby="offices-heading"] a[href="/government/offices/bplo"]'
+    )
+  ).toBeVisible();
   await expect(
     page.locator('section[aria-labelledby="offices-heading"] .directory-card', {
       hasText: 'Public Employment Service Office (PESO)',
@@ -485,6 +491,34 @@ test('government route exposes listed draft offices and published officials', as
     'Hon. John Phillip S. Nebria',
     'Hon. Renildo M. Valleser',
   ]);
+  const valleser = page
+    .locator('.official-list-item')
+    .filter({ hasText: 'Hon. Renildo M. Valleser' });
+  const nebria = page
+    .locator('.official-list-item')
+    .filter({ hasText: 'Hon. John Phillip S. Nebria' });
+  const gavas = page
+    .locator('.official-list-item')
+    .filter({ hasText: 'Hon. Facundo D. Gavas Jr' });
+  await expect(valleser.locator('.official-details')).toContainText('2025');
+  await expect(valleser.locator('.official-details')).toContainText('2028');
+  await expect(nebria.locator('.official-details')).toContainText('2023');
+  await expect(nebria.locator('.official-details')).toContainText('2028');
+  await expect(
+    valleser.locator(
+      '.official-sources a[href="https://www.facebook.com/municipalityofubay/posts/padayon-sa-ligdong-nga-serbisyo-para-sa-mga-ubayano-hon-renildo-m-valleser-of-ba/1249763437184103/"]'
+    )
+  ).toBeVisible();
+  await expect(
+    nebria.locator(
+      '.official-sources a[href="https://www.facebook.com/sk.fed.ubay/"]'
+    )
+  ).toBeVisible();
+  await expect(
+    gavas.locator(
+      '.official-sources a[href="https://www.facebook.com/municipalityofubay/posts/congratulations-to-the-newly-elected-leaders-of-ubay-bohol-for-2025-to-2028-your/1135282371965544/"]'
+    )
+  ).toBeVisible();
   await expect(
     page
       .locator('.official-position-group')
@@ -680,6 +714,12 @@ test('draft office detail displays unverified label and hides review cycle field
   ).toBeVisible();
   await expect(page.locator('main')).toContainText('Ubay Tourism');
   await expect(page.locator('main')).toContainText(
+    '2nd Floor, Business One Stop Shop (BOSS) Building'
+  );
+  await expect(
+    page.getByRole('link', { name: 'Ubay Tourism | Facebook' })
+  ).toHaveAttribute('href', 'https://www.facebook.com/AtoNiUbay/');
+  await expect(page.locator('main')).toContainText(
     "No services listed in the Citizen's Charter"
   );
 
@@ -836,9 +876,7 @@ test('barangay detail displays Punong Barangay, term, and sources', async ({
   await expect(
     page.getByRole('heading', { name: 'Achila', exact: true })
   ).toBeVisible();
-  await expect(page.locator('.service-verification')).toContainText(
-    'Verification status: unverified'
-  );
+  await expect(page.locator('.service-verification')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText('Reviewed by');
   await expect(page.locator('main')).not.toContainText('Review cycle');
   const details = page.locator('.barangay-details');

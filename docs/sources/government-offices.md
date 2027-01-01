@@ -11,16 +11,16 @@ Content: all 21 draft office records are retained under `content/offices/*.json`
 (`status: "draft"`, `verification: "unverified"`,
 `verificationStatus: "needs_office_confirmation"`, `reviewedBy: null`,
 `lastReviewed: null`), publicly listed as "Not yet verified"; 0 published.
-`/government` groups them into the 17 `charter-directory` offices and 4
-additional `charter-service-section` (`bplo`, `menro`) or `independent`
+`/government` groups them into the 18 `charter-directory` offices and 3
+additional `charter-service-section` (`menro`) or `independent`
 (`peso`, `tourism`) records.
 
 | Source ID | Title | Publisher | URL | Retrieved | Used by |
 | --- | --- | --- | --- | --- | --- |
-| `lgu-ubay-citizens-charter` | Citizen's Charter (Revised 2023 Edition) — Municipal Ordinance No. 07, Series of 2024 | Municipality of Ubay | <http://www.lguubay.com/ARTA_CC_20240906.pdf> | 2026-12-29 | 17 directory offices from PDF p. 175 / printed p. 173 (`accounting`, `agriculture`, `assessor`, `budget`, `civil-registrar`, `engineering`, `gso`, `health`, `hrmdo`, `mayor`, `mdrrmo`, `mswdo`, `planning`, `sanggunian`, `secretary-sanggunian`, `treasurer`, `vice-mayor`) plus `bplo` and `menro` (service-section records; address/phone `null`) |
+| `lgu-ubay-citizens-charter` | Citizen's Charter (Revised 2023 Edition) — Municipal Ordinance No. 07, Series of 2024 | Municipality of Ubay | <http://www.lguubay.com/ARTA_CC_20240906.pdf> | 2026-12-29 | 18 directory offices from PDF p. 175 / printed p. 173 (`accounting`, `agriculture`, `assessor`, `bplo`, `budget`, `civil-registrar`, `engineering`, `gso`, `health`, `hrmdo`, `mayor`, `mdrrmo`, `mswdo`, `planning`, `sanggunian`, `secretary-sanggunian`, `treasurer`, `vice-mayor`) plus `menro` (service-section record; address/phone `null`) |
 | `peso-ubay-2026-facebook` | PESO UBAY - 2026 \| Facebook | PESO UBAY - 2026 (Facebook page) | <https://www.facebook.com/p/PESO-UBAY-2026-61588894888420/> | 2026-12-29 | `peso` — Public Employment Service Office (PESO) |
 | `dole-ble-about-peso` | About PESO | Bureau of Local Employment (BLE), Department of Labor and Employment (DOLE) | <https://ble.dole.gov.ph/about-peso/> | 2026-12-29 | `peso` — Public Employment Service Office (PESO) |
-| `ubay-tourism-facebook` | Ubay Tourism \| Facebook | Ubay Tourism (Facebook page) | <https://www.facebook.com/AtoNiUbay/> | 2026-12-29 | `tourism` — Ubay Tourism Office |
+| `ubay-tourism-facebook` | Ubay Tourism \| Facebook | Ubay Tourism (Facebook page) | <https://www.facebook.com/AtoNiUbay/> | 2026-12-29 | `tourism` — Ubay Tourism Office; maintainer-supplied address: `2nd Floor, Business One Stop Shop (BOSS) Building`, reported in Poblacion |
 
 Notes:
 
@@ -43,12 +43,17 @@ Notes:
   in `sourceAddress` as provenance only; `sourceAddress` is not displayed
   publicly. `verificationNote` flags that the source prints a different
   locality for office confirmation.
-- `bplo` and `menro` appear in the Charter service sections but not as separate
-  entries in the final office directory; `address`, `phone`, and
-  `sourcePdfPages` are `null` (shown as "Not yet verified").
-- `peso` and `tourism` have unknown address, phone, email, and website fields
-  set to `null` (shown as "Not yet verified"); confirm from verified sources
-  before publishing. The BLE "About PESO" page returned HTTP 403 on direct
+- `bplo` is listed immediately after the Municipal Treasurer in the Charter
+  office directory (PDF p. 175 / printed p. 173); it is now grouped with
+  directory offices. Its address and phone remain `null` (shown as "Not yet
+  verified") pending office confirmation. `menro` appears in the Charter
+  service sections but not as a separate office-directory entry; its address,
+  phone, and `sourcePdfPages` remain `null`.
+- `peso` address, phone, email, and website fields remain `null`; Tourism's
+  address is maintainer-supplied from its cited Facebook page and normalizes
+  to `2nd Floor, Business One Stop Shop (BOSS) Building` (maintainer reports
+  the location as Poblacion). Phone, email, and website remain `null`; both offices still
+  need confirmation before publishing. The BLE "About PESO" page returned HTTP 403 on direct
   fetch; metadata was taken from its indexed title and URL.
 - All 21 records remain `status: "draft"`, `verification: "unverified"`, and
   `needs_office_confirmation`; no extracted Charter record is marked

@@ -84,10 +84,6 @@ export default function BarangayDetailRoute() {
       <div className="directory-heading">
         <p className="section-kicker">{page.kicker}</p>
         <h1>{barangay.name}</h1>
-        <p className="service-verification">
-          {page.verificationLabel}{' '}
-          <strong>{barangay.verification.replaceAll('-', ' ')}</strong>
-        </p>
       </div>
 
       <BarangayDemography
