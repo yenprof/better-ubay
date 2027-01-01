@@ -26,21 +26,21 @@ export default function Footer({
                 </span>
                 {siteConfig.municipalAddress}
               </p>
-              <p>
-                <span className="footer-municipal-contact-label">
-                  {messages.footer.municipalEmailLabel}
-                </span>
+              <p className="footer-municipal-contact-label">
+                {messages.footer.municipalEmailLabel}
+              </p>
+              <div className="footer-municipal-links">
                 <a href={`mailto:${siteConfig.municipalEmail}`}>
                   {siteConfig.municipalEmail}
                 </a>
-              </p>
-              <a
-                href={siteConfig.officialFacebookUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {messages.notice.officialFacebookPage}
-              </a>
+                <a
+                  href={siteConfig.officialFacebookUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {messages.notice.officialFacebookPage}
+                </a>
+              </div>
             </address>
           </div>
         </div>

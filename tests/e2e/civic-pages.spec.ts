@@ -1499,6 +1499,9 @@ test('footer places municipal contacts beside the brand and retains the GitHub l
   await expect(municipalContact).toContainText(
     'Barangay Poblacion, Ubay, Philippines, 06315'
   );
+  await expect(municipalContact).toContainText(
+    'Municipality contact information'
+  );
   await expect(
     municipalContact.getByRole('link', { name: 'lguofubay@gmail.com' })
   ).toHaveAttribute('href', 'mailto:lguofubay@gmail.com');
@@ -1553,12 +1556,14 @@ test('footer places municipal contacts beside the brand and retains the GitHub l
 
     const contactSpacing = await municipalContact.evaluate(element => {
       const address = element.querySelector('.footer-municipal-address');
-      const email = address?.nextElementSibling;
-      const emailLink = email?.querySelector('a');
-      const facebook = email?.nextElementSibling;
+      const label = address?.nextElementSibling;
+      const links = label?.nextElementSibling;
+      const emailLink = links?.querySelector('a[href^="mailto:"]');
+      const facebook = links?.querySelector('a[target="_blank"]');
       if (
         !(address instanceof HTMLElement) ||
-        !(email instanceof HTMLElement) ||
+        !(label instanceof HTMLElement) ||
+        !(links instanceof HTMLElement) ||
         !(emailLink instanceof HTMLElement) ||
         !(facebook instanceof HTMLElement)
       ) {
@@ -1566,17 +1571,27 @@ test('footer places municipal contacts beside the brand and retains the GitHub l
       }
 
       return {
-        addressToEmail:
-          email.getBoundingClientRect().top -
+        addressToLabel:
+          label.getBoundingClientRect().top -
           address.getBoundingClientRect().bottom,
-        emailToFacebook:
+        labelToLinks:
+          links.getBoundingClientRect().top -
+          label.getBoundingClientRect().bottom,
+        linkGap:
+          facebook.getBoundingClientRect().left -
+          emailLink.getBoundingClientRect().right,
+        linkTopDelta: Math.abs(
           facebook.getBoundingClientRect().top -
-          emailLink.getBoundingClientRect().bottom,
+            emailLink.getBoundingClientRect().top
+        ),
       };
     });
     expect(contactSpacing).not.toBeNull();
-    expect(contactSpacing?.addressToEmail).toBeGreaterThanOrEqual(11);
-    expect(contactSpacing?.emailToFacebook).toBeLessThanOrEqual(6);
+    expect(contactSpacing?.addressToLabel).toBeGreaterThanOrEqual(11);
+    expect(contactSpacing?.labelToLinks).toBeLessThanOrEqual(6);
+    expect(contactSpacing?.linkGap).toBeGreaterThanOrEqual(0);
+    expect(contactSpacing?.linkGap).toBeLessThanOrEqual(12);
+    expect(contactSpacing?.linkTopDelta).toBeLessThan(1);
   }
 });
 

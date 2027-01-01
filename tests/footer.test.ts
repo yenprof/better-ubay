@@ -31,6 +31,10 @@ describe('Footer', () => {
     expect(html).toContain('© 2027 Better Ubay contributors');
     expect(html).toContain('Website code is MIT-licensed');
     expect(html).toContain(siteConfig.municipalAddress);
+    expect(html).toContain('Municipality contact information');
+    expect(html.indexOf('Municipality contact information')).toBeLessThan(
+      html.indexOf(`href="mailto:${siteConfig.municipalEmail}"`)
+    );
     expect(html).toContain(
       `href="mailto:${siteConfig.municipalEmail}"`
     );

@@ -58,7 +58,7 @@ export const enMessages = {
     navigationLabel: 'Footer navigation',
     tagline: 'Community information portal · Ubay, Bohol',
     municipalAddressLabel: 'Municipal address',
-    municipalEmailLabel: 'Municipal contact email',
+    municipalEmailLabel: 'Municipality contact information',
     explore: 'Explore',
     accountability: 'Accountability',
     services: 'Services',
