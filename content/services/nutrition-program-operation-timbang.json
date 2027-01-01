@@ -20,7 +20,7 @@
   "whoCanApply": "Ubay Constituents, Non-Ubay Constituents (who was born in Ubay)",
   "requirements": [
     {
-      "item": "Nutrition (BF1KD, School Nutrition Collaboration in DepEd, LGU Fresh Milk Prevention, DOH, Nutrition Program Implementation",
+      "item": "Nutrition (BF1KD, School Nutrition Collaboration in DepEd, LGU Fresh Milk Provention, DOH, Nutrition Program Implementation",
       "whereToGet": "Ubay Municipal Health Office"
     }
   ],
@@ -39,6 +39,7 @@
     "newborn-and-child-health-epi-vaccination",
     "prenatal-delivery-post-partum-bemonc"
   ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (pp. 157–158, printed pp. 155–156): the Nutrition checklist entry and section heading print \"LGU Fresh Milk Provention\" (heading \"PROVENTION\") and the checklist entry has no closing parenthesis.",
   "titleCeb": "Maternal, Newborn ug Child Health and Nutrition — Nutrition (BF1KD, School Nutrition, Operation Timbang)",
   "summaryCeb": "Mag-aktibo sa Operation Timbang ug municipal nutrition programs sa Ubay Municipal Health Office."
 }

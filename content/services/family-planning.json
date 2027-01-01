@@ -31,7 +31,7 @@
       "whereToGet": "Ubay Municipal Health Office"
     },
     {
-      "item": "Nutrition (BF1KD, School Nutrition Collaboration in DepEd, LGU Fresh Milk Prevention, DOH, Nutrition Program Implementation",
+      "item": "Nutrition (BF1KD, School Nutrition Collaboration in DepEd, LGU Fresh Milk Provention, DOH, Nutrition Program Implementation",
       "whereToGet": "Ubay Municipal Health Office"
     }
   ],
@@ -60,6 +60,7 @@
     "prenatal-delivery-post-partum-bemonc",
     "newborn-and-child-health-epi-vaccination"
   ],
+  "sourceNote": "Printed verbatim from the Citizen's Charter PDF (p. 154, printed p. 152): the Nutrition checklist entry reads \"LGU Fresh Milk Provention\" and has no closing parenthesis.",
   "titleCeb": "Maternal, Newborn ug Child Health and Nutrition — Family Planning",
   "summaryCeb": "Makuha og impormasyon, counseling, ug pagprobisyon sa modern o natural na pamamaraan sa family planning sa Ubay Municipal Health Office."
 }

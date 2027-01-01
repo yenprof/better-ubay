@@ -5,7 +5,9 @@
   "sourceIds": [
     "lgu-ubay-citizens-charter"
   ],
-  "sourcePdfPages": null,
+  "sourcePdfPages": [
+    133
+  ],
   "lastReviewed": null,
   "reviewedBy": null,
   "reviewEveryDays": 180,
@@ -19,6 +21,9 @@
   "barangayIds": [],
   "directoryListing": "charter-service-section",
   "verificationStatus": "needs_office_confirmation",
-  "verificationNote": "Appears in the Citizen's Charter service sections but is not a separate entry in the final office directory (PDF p. 175, printed p. 173); address and phone require confirmation with the office.",
+  "verificationNote": "Appears as a service section in the Citizen's Charter (PDF p. 133, printed p. 131); not a separate entry in the final List of Offices (PDF p. 175, printed p. 173). Address and phone require confirmation with the office.",
+  "printedCharterPages": [
+    131
+  ],
   "extractionDate": "2026-12-31"
 }

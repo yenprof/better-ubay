@@ -119,9 +119,9 @@ describe('content validation', () => {
     expect(officeById.get('bplo')).toMatchObject({
       address: null,
       phone: null,
-      directoryListing: 'charter-directory',
-      sourcePdfPages: [175],
-      printedCharterPages: [173],
+      directoryListing: 'charter-service-section',
+      sourcePdfPages: [36],
+      printedCharterPages: [34],
       status: 'draft',
       verification: 'unverified',
       verificationStatus: 'needs_office_confirmation',
@@ -129,7 +129,39 @@ describe('content validation', () => {
     expect(officeById.get('menro')).toMatchObject({
       address: null,
       phone: null,
+      directoryListing: 'charter-service-section',
+      sourcePdfPages: [133],
+      printedCharterPages: [131],
     });
+    const officeIdsByListing = (listing: string) =>
+      content.offices
+        .filter(office => office.directoryListing === listing)
+        .map(office => office.id)
+        .sort();
+    expect(officeIdsByListing('charter-directory')).toEqual([
+      'accounting',
+      'agriculture',
+      'assessor',
+      'budget',
+      'civil-registrar',
+      'engineering',
+      'gso',
+      'health',
+      'hrmdo',
+      'mayor',
+      'mdrrmo',
+      'mswdo',
+      'planning',
+      'sanggunian',
+      'secretary-sanggunian',
+      'treasurer',
+      'vice-mayor',
+    ]);
+    expect(officeIdsByListing('charter-service-section')).toEqual([
+      'bplo',
+      'menro',
+    ]);
+    expect(officeIdsByListing('independent')).toEqual(['peso', 'tourism']);
     expect(officeById.get('tourism')).toMatchObject({
       address: '2nd Floor, Business One Stop Shop (BOSS) Building',
       sourceAddress:

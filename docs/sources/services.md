@@ -32,6 +32,20 @@ details with printed personnel. Its `sourceNote` preserves the source caveats:
 no printed TOTAL row (derived 45–55-minute sum), the blank fee cell beside
 sub-action (c), and the section-divider "Internal Service" label. The GSO record sets `audience: "staff"` from the printed Department Heads / Internal Service audience; `audience` is an optional service schema field (`public`, `staff`, or `barangay`) defaulting to `public` for legacy records.
 
+Verification (2027-01-02): all 117 draft service records were checked against
+the Citizen's Charter PDF (pp. 11–172) in office/page batches, using OCR and
+visual page inspection for scanned pages (PDF pp. 32–35, 37–42, and
+142–147). Ten records were corrected where the source disagreed: budget step
+time (`25 days and 3 minutes`; printed Total `50 days and 3minutes`,
+documented in `sourceNote`), BPLO online source notes (renewal heading, NGA
+Clearance column conflict, `GCASH/LBP Linkbys Portal`), cedula requirement
+lines aligned to the printed truncation, RA 9048 printed `Any three (2)`
+heading note, Pharmacy split step timings with no printed total, `LGU Fresh
+Milk Provention` checklist entries, prenatal processing-time summary, and
+supplier-claims printed `i. OBR` note. Printed typos, totals, and truncations
+remain recorded in relevant `sourceNote` fields; all records remain
+draft/unverified with null review metadata and unchanged Cebuano copy.
+
 The `/feedback-and-complaints` page reproduces the Citizen's Charter feedback
 and complaints mechanism (PDF pp. 173–174 / printed pp. 171–172) as guidance
 only; it has no submission form and is not a service record. Linked office
