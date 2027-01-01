@@ -3501,22 +3501,21 @@ main {
 }
 
 .footer-brand {
-  display: grid;
-  align-content: start;
-  gap: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
   min-width: 0;
 }
 
 .footer-brand-heading {
-  display: flex;
-  align-items: center;
-  gap: 14px;
   min-width: 0;
+  flex: 1;
 }
 
 .footer-brand img {
   width: 64px;
   height: 64px;
+  flex: none;
 }
 
 .footer-brand strong {
@@ -3532,21 +3531,24 @@ main {
 
 .footer-municipal-contact {
   display: grid;
-  gap: 8px;
+  row-gap: 0;
   margin: 12px 0 0;
   color: rgb(255 255 255 / 72%);
   font-size: 12px;
   font-style: normal;
   line-height: 1.5;
-  text-align: center;
 }
 
 .footer-municipal-contact p {
   margin: 0;
 }
 
+.footer-municipal-contact .footer-municipal-address {
+  margin-bottom: 12px;
+}
+
 .footer-municipal-contact > a {
-  justify-self: center;
+  justify-self: start;
 }
 
 .footer-municipal-contact-label {
@@ -4329,10 +4331,6 @@ main {
     height: 48px;
   }
 
-  .footer-brand-heading {
-    align-items: flex-start;
-  }
-
   .footer-base {
     width: min(100% - 28px, 1180px);
     height: auto;
@@ -4538,11 +4536,6 @@ main {
 
   .footer-brand {
     min-width: 0;
-    align-content: start;
-  }
-
-  .footer-brand-heading {
-    align-items: flex-start;
   }
 
   .footer-brand img {

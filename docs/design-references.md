@@ -434,9 +434,9 @@ targets for links without introducing cards or a new visual theme.
 
 ## Municipal contact hierarchy — 2027-01-02
 
-Task: Reorganize the footer so Better Ubay's identity leads into municipal
-address and contact information, following the maintainer's green reference
-while retaining Better Ubay's existing GitHub text link in its original place.
+Task: Place municipal address and contact information beside Better Ubay's
+identity, following the maintainer's green reference while retaining the
+existing GitHub text link in its original place.
 
 ### Better Naguilian — maintainer-supplied footer screenshot
 
@@ -466,7 +466,8 @@ while retaining Better Ubay's existing GitHub text link in its original place.
 
 ### Combined direction
 
-Group the mark, name, and tagline together, with the existing municipal
-address, email, and Facebook link centered directly below. Keep the current
-palette, correction contact, cost note, navigation, and legal text. Retain the
-GitHub text link in its existing project-information column, not as a button.
+Keep the mark beside the name, tagline, and municipal contact block. Add
+clear separation between the address and email label, but keep the email and
+Facebook links close together. Keep the current palette, correction contact,
+cost note, navigation, and legal text. Retain the GitHub text link in its
+existing project-information column, not as a button.

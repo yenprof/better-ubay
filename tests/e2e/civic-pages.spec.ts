@@ -1479,7 +1479,7 @@ test('unverified draft documents show details, downloads, sources, and hosted PD
   }
 });
 
-test('footer centers municipal contacts below the brand and retains the text GitHub link', async ({
+test('footer places municipal contacts beside the brand and retains the GitHub link', async ({
   page,
 }) => {
   await page.goto('/');
@@ -1496,7 +1496,6 @@ test('footer centers municipal contacts below the brand and retains the text Git
   await expect(footer).toContainText('Website code is MIT-licensed');
 
   const municipalContact = footer.locator('.footer-municipal-contact');
-  await expect(municipalContact).toHaveCSS('text-align', 'center');
   await expect(municipalContact).toContainText(
     'Barangay Poblacion, Ubay, Philippines, 06315'
   );
@@ -1504,7 +1503,7 @@ test('footer centers municipal contacts below the brand and retains the text Git
     municipalContact.getByRole('link', { name: 'lguofubay@gmail.com' })
   ).toHaveAttribute('href', 'mailto:lguofubay@gmail.com');
   const municipalFacebookLink = municipalContact.getByRole('link', {
-    name: 'Official Facebook Page',
+    name: 'Official LGU Facebook Page',
   });
   await expect(municipalFacebookLink).toHaveAttribute(
     'href',
@@ -1535,25 +1534,49 @@ test('footer centers municipal contacts below the brand and retains the text Git
 
   for (const width of [360, 1280]) {
     await page.setViewportSize({ width, height: 900 });
-    const contactCenters = await municipalContact.evaluate(element => {
-      const brandHeading = element.parentElement?.querySelector(
-        '.footer-brand-heading'
+    const sideGap = await footer.locator('.footer-brand').evaluate(element => {
+      const mark = element.querySelector(':scope > img');
+      const brandContent = element.querySelector(
+        ':scope > .footer-brand-heading'
       );
-      if (!brandHeading) {
+      if (!mark || !brandContent) {
         return null;
       }
 
-      const heading = brandHeading.getBoundingClientRect();
-      const contact = element.getBoundingClientRect();
-      return Math.abs(
-        heading.left +
-          heading.width / 2 -
-          contact.left -
-          contact.width / 2
+      return (
+        brandContent.getBoundingClientRect().left -
+        mark.getBoundingClientRect().right
       );
     });
-    expect(contactCenters).not.toBeNull();
-    expect(contactCenters).toBeLessThan(1);
+    expect(sideGap).not.toBeNull();
+    expect(sideGap).toBeGreaterThanOrEqual(10);
+
+    const contactSpacing = await municipalContact.evaluate(element => {
+      const address = element.querySelector('.footer-municipal-address');
+      const email = address?.nextElementSibling;
+      const emailLink = email?.querySelector('a');
+      const facebook = email?.nextElementSibling;
+      if (
+        !(address instanceof HTMLElement) ||
+        !(email instanceof HTMLElement) ||
+        !(emailLink instanceof HTMLElement) ||
+        !(facebook instanceof HTMLElement)
+      ) {
+        return null;
+      }
+
+      return {
+        addressToEmail:
+          email.getBoundingClientRect().top -
+          address.getBoundingClientRect().bottom,
+        emailToFacebook:
+          facebook.getBoundingClientRect().top -
+          emailLink.getBoundingClientRect().bottom,
+      };
+    });
+    expect(contactSpacing).not.toBeNull();
+    expect(contactSpacing?.addressToEmail).toBeGreaterThanOrEqual(11);
+    expect(contactSpacing?.emailToFacebook).toBeLessThanOrEqual(6);
   }
 });
 
@@ -1583,14 +1606,14 @@ test('corrections page provides the maintainer-supplied email', async ({
   ).toHaveAttribute('href', '/ceb/emergency');
 });
 
-test('trust notice links to the official Ubay Facebook Page', async ({
+test('trust notice links to the official Ubay LGU Facebook Page', async ({
   page,
 }) => {
   await page.goto('/');
   const facebookLink = page
     .getByRole('complementary', { name: 'Portal status' })
     .getByRole('link', {
-      name: 'Official Facebook Page',
+      name: 'Official LGU Facebook Page',
     });
 
   await expect(facebookLink).toHaveAttribute(

@@ -37,7 +37,7 @@ describe('Footer', () => {
     expect(html).toContain(
       `href="${siteConfig.officialFacebookUrl}"`
     );
-    expect(html).toContain('Official Facebook Page');
+    expect(html).toContain('Official LGU Facebook Page');
     expect(html).toContain(
       `href="mailto:${siteConfig.correctionsEmail}"`
     );
