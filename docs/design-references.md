@@ -436,7 +436,7 @@ targets for links without introducing cards or a new visual theme.
 
 Task: Reorganize the footer so Better Ubay's identity leads into municipal
 address and contact information, following the maintainer's green reference
-without its GitHub contribution action.
+while retaining Better Ubay's existing GitHub text link in its original place.
 
 ### Better Naguilian — maintainer-supplied footer screenshot
 
@@ -448,7 +448,7 @@ without its GitHub contribution action.
 - Why it suits Ubay: Residents can identify the community portal before
   reaching the municipality's supplied contact channels.
 - Rejected: Naguilian's address, phone, wording, color palette, and GitHub
-  contribution button.
+  contribution button treatment.
 
 ### GOV.UK and U.S. Web Design System — footer patterns
 
@@ -467,6 +467,6 @@ without its GitHub contribution action.
 ### Combined direction
 
 Group the mark, name, and tagline together, with the existing municipal
-address, email, and Facebook link directly below. Keep the current palette,
-correction contact, cost note, navigation, and legal text; remove the GitHub
-contribution action.
+address, email, and Facebook link centered directly below. Keep the current
+palette, correction contact, cost note, navigation, and legal text. Retain the
+GitHub text link in its existing project-information column, not as a button.

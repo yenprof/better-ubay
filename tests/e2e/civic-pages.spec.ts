@@ -1479,7 +1479,7 @@ test('unverified draft documents show details, downloads, sources, and hosted PD
   }
 });
 
-test('footer shows municipal contacts and project information without a GitHub CTA', async ({
+test('footer centers municipal contacts below the brand and retains the text GitHub link', async ({
   page,
 }) => {
   await page.goto('/');
@@ -1489,13 +1489,14 @@ test('footer shows municipal contacts and project information without a GitHub C
     'Community-run, unofficial site; not a government website.'
   );
   await expect(footer).toContainText('Public records link to sources where available.');
-  const projectInfo = footer.locator('.footer-project-info');
-  await expect(projectInfo).toContainText('Cost to the people of Ubay:');
-  await expect(projectInfo.locator('.footer-cost-value')).toHaveText('₱0');
+  const contribution = footer.locator('.footer-contribution');
+  await expect(contribution).toContainText('Cost to the people of Ubay:');
+  await expect(contribution.locator('.footer-cost-value')).toHaveText('₱0');
   await expect(footer).toContainText('© 2027 Better Ubay contributors');
   await expect(footer).toContainText('Website code is MIT-licensed');
 
   const municipalContact = footer.locator('.footer-municipal-contact');
+  await expect(municipalContact).toHaveCSS('text-align', 'center');
   await expect(municipalContact).toContainText(
     'Barangay Poblacion, Ubay, Philippines, 06315'
   );
@@ -1512,14 +1513,18 @@ test('footer shows municipal contacts and project information without a GitHub C
   await expect(municipalFacebookLink).toHaveAttribute('target', '_blank');
   await expect(municipalFacebookLink).toHaveAttribute('rel', 'noreferrer');
 
-  await expect(
-    footer.getByRole('link', { name: /GitHub|Contribute code/i })
-  ).toHaveCount(0);
-
-  const correctionsLink = footer.getByRole('link', {
-    name: 'Email for corrections or concerns',
+  const githubLink = footer.getByRole('link', {
+    name: 'Contribute code to Better Ubay on GitHub',
   });
-  await expect(correctionsLink).toHaveAttribute(
+  await expect(githubLink).toHaveAttribute(
+    'href',
+    'https://github.com/yenprof/better-ubay'
+  );
+  await expect(githubLink).toHaveAttribute('target', '_blank');
+
+  await expect(
+    footer.getByRole('link', { name: 'Email for corrections or concerns' })
+  ).toHaveAttribute(
     'href',
     'mailto:better-ubay@proton.me'
   );
@@ -1527,6 +1532,29 @@ test('footer shows municipal contacts and project information without a GitHub C
     municipalContact.getByRole('link', { name: 'lguofubay@gmail.com' })
   ).toHaveCSS('min-height', '44px');
   await expect(municipalFacebookLink).toHaveCSS('min-height', '44px');
+
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const contactCenters = await municipalContact.evaluate(element => {
+      const brandHeading = element.parentElement?.querySelector(
+        '.footer-brand-heading'
+      );
+      if (!brandHeading) {
+        return null;
+      }
+
+      const heading = brandHeading.getBoundingClientRect();
+      const contact = element.getBoundingClientRect();
+      return Math.abs(
+        heading.left +
+          heading.width / 2 -
+          contact.left -
+          contact.width / 2
+      );
+    });
+    expect(contactCenters).not.toBeNull();
+    expect(contactCenters).toBeLessThan(1);
+  }
 });
 
 test('corrections page provides the maintainer-supplied email', async ({

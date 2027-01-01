@@ -82,6 +82,7 @@ export const enMessages = {
     copyright: '© 2027 Better Ubay contributors',
     licenseNote:
       'Website code is MIT-licensed; third-party materials may have separate terms.',
+    repoLink: 'Contribute code to Better Ubay on GitHub',
   },
   notice: {
     ariaLabel: 'Portal status',

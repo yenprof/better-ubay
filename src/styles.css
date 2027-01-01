@@ -3538,10 +3538,15 @@ main {
   font-size: 12px;
   font-style: normal;
   line-height: 1.5;
+  text-align: center;
 }
 
 .footer-municipal-contact p {
   margin: 0;
+}
+
+.footer-municipal-contact > a {
+  justify-self: center;
 }
 
 .footer-municipal-contact-label {
@@ -3566,7 +3571,7 @@ main {
   color: #fff;
 }
 
-.footer-project-info {
+.footer-contribution {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3597,7 +3602,7 @@ main {
   line-height: 1;
 }
 
-.footer-project-info a {
+.footer-contribution a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3612,11 +3617,11 @@ main {
   text-underline-offset: 3px;
 }
 
-.footer-project-info a:hover {
+.footer-contribution a:hover {
   color: #fff;
 }
 
-.footer-project-info a svg {
+.footer-contribution a svg {
   width: 16px;
   height: 16px;
   flex: none;

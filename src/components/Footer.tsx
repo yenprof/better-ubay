@@ -1,9 +1,14 @@
-import { Mail } from 'lucide-react';
+import { Github, Mail } from 'lucide-react';
 import { Link } from './RouteTransition';
 import { siteConfig } from '../data/siteConfig';
 import { useI18n } from '../i18n/useI18n';
 
-export default function Footer() {
+export default function Footer({
+  repoUrl = siteConfig.repoUrl,
+}: {
+  repoUrl?: string | null;
+}) {
+  const trimmedRepoUrl = repoUrl?.trim();
   const { messages, to } = useI18n();
 
   return (
@@ -42,7 +47,7 @@ export default function Footer() {
           </address>
         </div>
 
-        <div className="footer-project-info">
+        <div className="footer-contribution">
           <div className="footer-cost">
             <span className="footer-cost-label">
               {messages.footer.costLabel}
@@ -55,6 +60,12 @@ export default function Footer() {
             <Mail aria-hidden />
             {messages.footer.correctionsEmail}
           </a>
+          {trimmedRepoUrl ? (
+            <a href={trimmedRepoUrl} target="_blank" rel="noreferrer">
+              <Github aria-hidden />
+              {messages.footer.repoLink}
+            </a>
+          ) : null}
         </div>
 
         <nav
