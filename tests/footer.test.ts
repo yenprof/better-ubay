@@ -5,20 +5,23 @@ import { describe, expect, it } from 'vitest';
 import Footer from '../src/components/Footer';
 import { siteConfig } from '../src/data/siteConfig';
 
-function renderFooter(repoUrl?: string | null, pathname = '/') {
+function renderFooter(pathname = '/') {
   return renderToStaticMarkup(
     createElement(
       MemoryRouter,
       { initialEntries: [pathname] },
-      createElement(Footer, repoUrl === undefined ? {} : { repoUrl })
+      createElement(Footer)
     )
   );
 }
 
 describe('Footer', () => {
-  it('shows source guidance, correction contact, license, and repository link', () => {
+  it('shows municipal contacts and project information without a GitHub CTA', () => {
     const html = renderFooter();
 
+    expect(html.indexOf('class="footer-brand-heading"')).toBeLessThan(
+      html.indexOf('class="footer-municipal-contact"')
+    );
     expect(html).toContain(
       'Community-run, unofficial site; not a government website.'
     );
@@ -38,11 +41,8 @@ describe('Footer', () => {
     expect(html).toContain(
       `href="mailto:${siteConfig.correctionsEmail}"`
     );
-    expect(siteConfig.repoUrl).toBe('https://github.com/yenprof/better-ubay');
-    expect(html).toContain(`href="${siteConfig.repoUrl}"`);
-    expect(html).toContain('target="_blank"');
-    expect(html).toContain('rel="noreferrer"');
-    expect(html).toContain('Contribute code to Better Ubay on GitHub');
+    expect(html).not.toContain('github.com');
+    expect(html).not.toContain('Contribute code to Better Ubay on GitHub');
     expect(html).toContain('href="/feedback-and-complaints"');
     expect(html.indexOf('Cost to the people of Ubay:')).toBeLessThan(
       html.indexOf('class="footer-cost-value">₱0</strong>')
@@ -50,30 +50,10 @@ describe('Footer', () => {
     expect(html.indexOf('class="footer-cost-value">₱0</strong>')).toBeLessThan(
       html.indexOf(`href="mailto:${siteConfig.correctionsEmail}"`)
     );
-    expect(html.indexOf(`href="mailto:${siteConfig.correctionsEmail}"`)).toBeLessThan(
-      html.indexOf(`href="${siteConfig.repoUrl}"`)
-    );
-  });
-
-  it('hides the repository link when the repo URL is unset', () => {
-    const html = renderFooter(null);
-
-    expect(html).not.toContain('Contribute code to Better Ubay on GitHub');
-    expect(html).not.toContain('github.com');
-    expect(html).toContain('Cost to the people of Ubay:');
-    expect(html).toContain('class="footer-cost-value">₱0</strong>');
-  });
-
-  it('hides the repository link when the repo URL is blank', () => {
-    const html = renderFooter('   ');
-
-    expect(html).not.toContain('Contribute code to Better Ubay on GitHub');
-    expect(html).toContain('Cost to the people of Ubay:');
-    expect(html).toContain('class="footer-cost-value">₱0</strong>');
   });
 
   it('prefixes internal links under /ceb and translates footer copy', () => {
-    const html = renderFooter(undefined, '/ceb');
+    const html = renderFooter('/ceb');
 
     expect(html).toContain('href="/ceb/services"');
     expect(html).toContain('href="/ceb/government"');
@@ -86,7 +66,7 @@ describe('Footer', () => {
     );
     expect(html).toContain('Gasto sa katawhan sa Ubay:');
     expect(html).toContain('class="footer-cost-value">₱0</strong>');
-    expect(html).toContain('Motampo sa code sa Better Ubay sa GitHub');
+    expect(html).not.toContain('GitHub');
     expect(html).not.toContain('language-switcher');
   });
 });

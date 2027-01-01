@@ -99,7 +99,6 @@ export const cebMessages: Messages = {
     copyright: '© 2027 Better Ubay contributors',
     licenseNote:
       'Ang code sa website adunay lisensya nga MIT; mahimong lahi ang mga termino sa materyal sa ikatulong partido.',
-    repoLink: 'Motampo sa code sa Better Ubay sa GitHub',
   },
   notice: {
     ariaLabel: 'Estado sa portal',

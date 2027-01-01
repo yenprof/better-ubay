@@ -1,51 +1,48 @@
-import { Github, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { Link } from './RouteTransition';
 import { siteConfig } from '../data/siteConfig';
 import { useI18n } from '../i18n/useI18n';
 
-export default function Footer({
-  repoUrl = siteConfig.repoUrl,
-}: {
-  repoUrl?: string | null;
-}) {
-  const trimmedRepoUrl = repoUrl?.trim();
+export default function Footer() {
   const { messages, to } = useI18n();
 
   return (
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <img src="/better-ubay-mark.svg" alt="" />
-          <div>
-            <strong>{messages.common.brandName}</strong>
-            <p>{messages.footer.tagline}</p>
-            <address className="footer-municipal-contact">
-              <p>
-                <span className="footer-municipal-contact-label">
-                  {messages.footer.municipalAddressLabel}
-                </span>
-                {siteConfig.municipalAddress}
-              </p>
-              <p>
-                <span className="footer-municipal-contact-label">
-                  {messages.footer.municipalEmailLabel}
-                </span>
-                <a href={`mailto:${siteConfig.municipalEmail}`}>
-                  {siteConfig.municipalEmail}
-                </a>
-              </p>
-              <a
-                href={siteConfig.officialFacebookUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {messages.notice.officialFacebookPage}
-              </a>
-            </address>
+          <div className="footer-brand-heading">
+            <img src="/better-ubay-mark.svg" alt="" />
+            <div>
+              <strong>{messages.common.brandName}</strong>
+              <p>{messages.footer.tagline}</p>
+            </div>
           </div>
+          <address className="footer-municipal-contact">
+            <p>
+              <span className="footer-municipal-contact-label">
+                {messages.footer.municipalAddressLabel}
+              </span>
+              {siteConfig.municipalAddress}
+            </p>
+            <p>
+              <span className="footer-municipal-contact-label">
+                {messages.footer.municipalEmailLabel}
+              </span>
+              <a href={`mailto:${siteConfig.municipalEmail}`}>
+                {siteConfig.municipalEmail}
+              </a>
+            </p>
+            <a
+              href={siteConfig.officialFacebookUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {messages.notice.officialFacebookPage}
+            </a>
+          </address>
         </div>
 
-        <div className="footer-contribution">
+        <div className="footer-project-info">
           <div className="footer-cost">
             <span className="footer-cost-label">
               {messages.footer.costLabel}
@@ -58,12 +55,6 @@ export default function Footer({
             <Mail aria-hidden />
             {messages.footer.correctionsEmail}
           </a>
-          {trimmedRepoUrl ? (
-            <a href={trimmedRepoUrl} target="_blank" rel="noreferrer">
-              <Github aria-hidden />
-              {messages.footer.repoLink}
-            </a>
-          ) : null}
         </div>
 
         <nav

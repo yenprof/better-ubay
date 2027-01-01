@@ -431,3 +431,42 @@ link, and a separate grouped copyright/license line. Use only mail and GitHub
 icons beside descriptive text links; keep them decorative to assistive
 technology. On mobile, let the legal note wrap and provide at least 44 px
 targets for links without introducing cards or a new visual theme.
+
+## Municipal contact hierarchy — 2027-01-02
+
+Task: Reorganize the footer so Better Ubay's identity leads into municipal
+address and contact information, following the maintainer's green reference
+without its GitHub contribution action.
+
+### Better Naguilian — maintainer-supplied footer screenshot
+
+- URL: https://betternaguilianlu.vercel.app/
+- Observed (2027-01-02 screenshot): The logo and municipality name share the
+  first row; municipal address and phone appear below the introductory text.
+- Principle: Keep identity and location easy to scan, then group practical
+  contact details below them.
+- Why it suits Ubay: Residents can identify the community portal before
+  reaching the municipality's supplied contact channels.
+- Rejected: Naguilian's address, phone, wording, color palette, and GitHub
+  contribution button.
+
+### GOV.UK and U.S. Web Design System — footer patterns
+
+- URLs: https://design-system.service.gov.uk/components/footer/ and
+  https://designsystem.digital.gov/components/footer/
+- Observed (2027-01-01; see the footer studies above): GOV.UK separates
+  licensing from contact links; USWDS describes responsive footer densities
+  and mobile-friendly contact links.
+- Principle: Keep legal notes distinct and make contact links work at narrow
+  widths.
+- Why it suits Ubay: The footer retains source guidance, license details,
+  correction contact, and municipal information across screen sizes.
+- Rejected: Government-specific styling and branding, US placeholder content,
+  and added decorative elements.
+
+### Combined direction
+
+Group the mark, name, and tagline together, with the existing municipal
+address, email, and Facebook link directly below. Keep the current palette,
+correction contact, cost note, navigation, and legal text; remove the GitHub
+contribution action.

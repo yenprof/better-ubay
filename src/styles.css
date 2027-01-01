@@ -3494,15 +3494,24 @@ main {
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(240px, 280px) minmax(0, 1.4fr);
-  align-items: center;
+  align-items: start;
   gap: 18px;
+  padding: 28px 0;
   border-bottom: 1px solid rgb(255 255 255 / 12%);
 }
 
 .footer-brand {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.footer-brand-heading {
   display: flex;
   align-items: center;
   gap: 14px;
+  min-width: 0;
 }
 
 .footer-brand img {
@@ -3557,7 +3566,7 @@ main {
   color: #fff;
 }
 
-.footer-contribution {
+.footer-project-info {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3588,7 +3597,7 @@ main {
   line-height: 1;
 }
 
-.footer-contribution a {
+.footer-project-info a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3603,11 +3612,11 @@ main {
   text-underline-offset: 3px;
 }
 
-.footer-contribution a:hover {
+.footer-project-info a:hover {
   color: #fff;
 }
 
-.footer-contribution a svg {
+.footer-project-info a svg {
   width: 16px;
   height: 16px;
   flex: none;
@@ -4315,6 +4324,10 @@ main {
     height: 48px;
   }
 
+  .footer-brand-heading {
+    align-items: flex-start;
+  }
+
   .footer-base {
     width: min(100% - 28px, 1180px);
     height: auto;
@@ -4520,6 +4533,10 @@ main {
 
   .footer-brand {
     min-width: 0;
+    align-content: start;
+  }
+
+  .footer-brand-heading {
     align-items: flex-start;
   }
 
