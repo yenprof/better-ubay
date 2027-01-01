@@ -19,7 +19,51 @@ export default function Footer({
           <div>
             <strong>{messages.common.brandName}</strong>
             <p>{messages.footer.tagline}</p>
+            <address className="footer-municipal-contact">
+              <p>
+                <span className="footer-municipal-contact-label">
+                  {messages.footer.municipalAddressLabel}
+                </span>
+                {siteConfig.municipalAddress}
+              </p>
+              <p>
+                <span className="footer-municipal-contact-label">
+                  {messages.footer.municipalEmailLabel}
+                </span>
+                <a href={`mailto:${siteConfig.municipalEmail}`}>
+                  {siteConfig.municipalEmail}
+                </a>
+              </p>
+              <a
+                href={siteConfig.officialFacebookUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {messages.notice.officialFacebookPage}
+              </a>
+            </address>
           </div>
+        </div>
+
+        <div className="footer-contribution">
+          <div className="footer-cost">
+            <span className="footer-cost-label">
+              {messages.footer.costLabel}
+            </span>
+            <strong className="footer-cost-value">
+              {messages.footer.costAmount}
+            </strong>
+          </div>
+          <a href={`mailto:${siteConfig.correctionsEmail}`}>
+            <Mail aria-hidden />
+            {messages.footer.correctionsEmail}
+          </a>
+          {trimmedRepoUrl ? (
+            <a href={trimmedRepoUrl} target="_blank" rel="noreferrer">
+              <Github aria-hidden />
+              {messages.footer.repoLink}
+            </a>
+          ) : null}
         </div>
 
         <nav
@@ -45,10 +89,6 @@ export default function Footer({
             <Link to={to('/about')}>{messages.footer.aboutPortal}</Link>
             <Link to={to('/sources')}>{messages.footer.sources}</Link>
             <Link to={to('/corrections')}>{messages.footer.corrections}</Link>
-            <a href={`mailto:${siteConfig.correctionsEmail}`}>
-              <Mail aria-hidden />
-              {messages.footer.correctionsEmail}
-            </a>
             <Link to={to('/feedback-and-complaints')}>
               {messages.footer.feedbackAndComplaints}
             </Link>
@@ -62,17 +102,10 @@ export default function Footer({
       <div className="footer-base">
         <p className="footer-disclaimer">{messages.footer.disclaimer}</p>
         <div className="footer-meta">
-          <span>{messages.footer.cost}</span>
           <div className="footer-legal">
             <span>{messages.footer.copyright}</span>
             <span>{messages.footer.licenseNote}</span>
           </div>
-          {trimmedRepoUrl ? (
-            <a href={trimmedRepoUrl} target="_blank" rel="noreferrer">
-              <Github aria-hidden />
-              {messages.footer.repoLink}
-            </a>
-          ) : null}
         </div>
       </div>
     </footer>

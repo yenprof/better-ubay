@@ -57,6 +57,8 @@ export const enMessages = {
   footer: {
     navigationLabel: 'Footer navigation',
     tagline: 'Community information portal · Ubay, Bohol',
+    municipalAddressLabel: 'Municipal address',
+    municipalEmailLabel: 'Municipal contact email',
     explore: 'Explore',
     accountability: 'Accountability',
     services: 'Services',
@@ -69,13 +71,14 @@ export const enMessages = {
     aboutPortal: 'About this portal',
     sources: 'Sources',
     corrections: 'Corrections',
-    correctionsEmail: 'Email for corrections',
+    correctionsEmail: 'Email for corrections or concerns',
     feedbackAndComplaints: 'Feedback and complaints',
     privacy: 'Privacy',
     accessibility: 'Accessibility',
     disclaimer:
       'Community-run, unofficial site; not a government website. Public records link to sources where available. Confirm current details with the responsible office.',
-    cost: 'Cost to the people of Ubay: ₱0',
+    costLabel: 'Cost to the people of Ubay:',
+    costAmount: '₱0',
     copyright: '© 2027 Better Ubay contributors',
     licenseNote:
       'Website code is MIT-licensed; third-party materials may have separate terms.',
@@ -690,6 +693,7 @@ export const enMessages = {
     emergencyConcernsTitle: 'Emergency concerns',
     emergencyConcernsBody:
       'Better Ubay does not process emergency requests. Use the official emergency numbers and responsible local disaster office.',
+    emergencyConcernsLink: 'View emergency contacts',
   },
   feedbackPage: {
     kicker: 'Citizen feedback and complaints',

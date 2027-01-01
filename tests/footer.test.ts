@@ -23,9 +23,18 @@ describe('Footer', () => {
       'Community-run, unofficial site; not a government website.'
     );
     expect(html).toContain('Public records link to sources where available.');
-    expect(html).toContain('Cost to the people of Ubay: ₱0');
+    expect(html).toContain('Cost to the people of Ubay:');
+    expect(html).toContain('class="footer-cost-value">₱0</strong>');
     expect(html).toContain('© 2027 Better Ubay contributors');
     expect(html).toContain('Website code is MIT-licensed');
+    expect(html).toContain(siteConfig.municipalAddress);
+    expect(html).toContain(
+      `href="mailto:${siteConfig.municipalEmail}"`
+    );
+    expect(html).toContain(
+      `href="${siteConfig.officialFacebookUrl}"`
+    );
+    expect(html).toContain('Official Facebook Page');
     expect(html).toContain(
       `href="mailto:${siteConfig.correctionsEmail}"`
     );
@@ -35,6 +44,15 @@ describe('Footer', () => {
     expect(html).toContain('rel="noreferrer"');
     expect(html).toContain('Contribute code to Better Ubay on GitHub');
     expect(html).toContain('href="/feedback-and-complaints"');
+    expect(html.indexOf('Cost to the people of Ubay:')).toBeLessThan(
+      html.indexOf('class="footer-cost-value">₱0</strong>')
+    );
+    expect(html.indexOf('class="footer-cost-value">₱0</strong>')).toBeLessThan(
+      html.indexOf(`href="mailto:${siteConfig.correctionsEmail}"`)
+    );
+    expect(html.indexOf(`href="mailto:${siteConfig.correctionsEmail}"`)).toBeLessThan(
+      html.indexOf(`href="${siteConfig.repoUrl}"`)
+    );
   });
 
   it('hides the repository link when the repo URL is unset', () => {
@@ -42,14 +60,16 @@ describe('Footer', () => {
 
     expect(html).not.toContain('Contribute code to Better Ubay on GitHub');
     expect(html).not.toContain('github.com');
-    expect(html).toContain('Cost to the people of Ubay: ₱0');
+    expect(html).toContain('Cost to the people of Ubay:');
+    expect(html).toContain('class="footer-cost-value">₱0</strong>');
   });
 
   it('hides the repository link when the repo URL is blank', () => {
     const html = renderFooter('   ');
 
     expect(html).not.toContain('Contribute code to Better Ubay on GitHub');
-    expect(html).toContain('Cost to the people of Ubay: ₱0');
+    expect(html).toContain('Cost to the people of Ubay:');
+    expect(html).toContain('class="footer-cost-value">₱0</strong>');
   });
 
   it('prefixes internal links under /ceb and translates footer copy', () => {
@@ -64,7 +84,8 @@ describe('Footer', () => {
     expect(html).toContain(
       'Portal nga gipadagan sa komunidad ug dili opisyal; dili kini website sa gobyerno.'
     );
-    expect(html).toContain('Gasto sa katawhan sa Ubay: ₱0');
+    expect(html).toContain('Gasto sa katawhan sa Ubay:');
+    expect(html).toContain('class="footer-cost-value">₱0</strong>');
     expect(html).toContain('Motampo sa code sa Better Ubay sa GitHub');
     expect(html).not.toContain('language-switcher');
   });

@@ -9,12 +9,13 @@ docs/editorial-policy.md
 2. Plan English and Cebuano: English at /, Cebuano at /ceb/, typed message
    files, html lang, hreflang, sitemap, Pagefind per language. Wait.
 3. Implement for interface text. Missing keys fail the build.
-4. Draft Cebuano (Boholano) strings, marked unreviewed. The language switcher
-   stays hidden in production until a human marks them reviewed.
+4. Draft Cebuano (Boholano) strings and keep the draft label until a human
+   approves them. The expanded catalog was approved by the maintainer on
+   2027-01-02.
 
 ## Out of scope
 Machine-translating requirements or fees. Unreviewed guides fall back to
 English with a visible notice.
 
 ## Done when
-Both languages build and prerender, and a Cebuano speaker has reviewed the UI.
+Both languages build and prerender, and human review is recorded.

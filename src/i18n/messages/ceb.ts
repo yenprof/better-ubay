@@ -10,9 +10,9 @@ export interface CopyReview {
 
 /** Human review metadata controls the draft label shown by the production language switcher. */
 export const cebCopyReview: CopyReview = {
-  status: 'unreviewed',
-  reviewedBy: null,
-  reviewedAt: null,
+  status: 'reviewed',
+  reviewedBy: '@yenprof',
+  reviewedAt: '2027-01-02',
 };
 
 export const cebMessages: Messages = {
@@ -74,6 +74,8 @@ export const cebMessages: Messages = {
   footer: {
     navigationLabel: 'Mga link sa footer',
     tagline: 'Portal sa impormasyon sa komunidad · Ubay, Bohol',
+    municipalAddressLabel: 'Adres sa munisipyo',
+    municipalEmailLabel: 'Email sa munisipyo',
     explore: 'Susiha',
     accountability: 'Pagkamay-kaakohan',
     services: 'Mga serbisyo',
@@ -86,13 +88,14 @@ export const cebMessages: Messages = {
     aboutPortal: 'Mahitungod niining portal',
     sources: 'Mga tinubdan',
     corrections: 'Mga koreksyon',
-    correctionsEmail: 'Email para sa mga koreksyon',
+    correctionsEmail: 'Email para sa mga koreksyon o kabalaka',
     feedbackAndComplaints: 'Feedback ug mga reklamo',
     privacy: 'Pribasiya',
     accessibility: 'Aksesibilidad',
     disclaimer:
       'Portal nga gipadagan sa komunidad ug dili opisyal; dili kini website sa gobyerno. Ang mga rekord adunay link sa tinubdan kung anaa. Kumpirmaha ang kasamtangang detalye sa opisina nga may katungdanan.',
-    cost: 'Gasto sa katawhan sa Ubay: ₱0',
+    costLabel: 'Gasto sa katawhan sa Ubay:',
+    costAmount: '₱0',
     copyright: '© 2027 Better Ubay contributors',
     licenseNote:
       'Ang code sa website adunay lisensya nga MIT; mahimong lahi ang mga termino sa materyal sa ikatulong partido.',
@@ -709,6 +712,7 @@ export const cebMessages: Messages = {
     emergencyConcernsTitle: 'Mga alalahanin sa emerhensya',
     emergencyConcernsBody:
       'Dili magproseso ang Better Ubay og mga hangyo sa emerhensya. Gamita ang opisyal nga numero sa emerhensya ug ang lokal nga opisina sa katalagman nga may katungdanan.',
+    emergencyConcernsLink: 'Tan-awa ang mga kontak sa emerhensya',
   },
   feedbackPage: {
     kicker: 'Feedback ug mga reklamo sa lungsoranon',

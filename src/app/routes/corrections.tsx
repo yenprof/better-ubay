@@ -1,4 +1,5 @@
 import { Mail } from 'lucide-react';
+import { Link } from '../../components/RouteTransition';
 import TrustPage from '../../components/TrustPage';
 import { siteConfig } from '../../data/siteConfig';
 import { buildPageMeta } from '../../i18n/seo';
@@ -13,7 +14,7 @@ export function meta({
 }
 
 export default function CorrectionsRoute() {
-  const { messages } = useI18n();
+  const { messages, to } = useI18n();
   const page = messages.correctionsPage;
 
   return (
@@ -44,7 +45,17 @@ export default function CorrectionsRoute() {
         },
         {
           title: page.emergencyConcernsTitle,
-          content: <p>{page.emergencyConcernsBody}</p>,
+          content: (
+            <p>
+              {page.emergencyConcernsBody}{' '}
+              <Link
+                className="text-link corrections-emergency-link"
+                to={to('/emergency')}
+              >
+                {page.emergencyConcernsLink}
+              </Link>
+            </p>
+          ),
         },
       ]}
     />

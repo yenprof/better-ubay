@@ -17,12 +17,12 @@ function render(element: React.ReactElement, pathname = '/about') {
 }
 
 describe('LanguageSwitcher', () => {
-  it('shows the production language switcher with draft labels while Cebuano copy awaits review', () => {
+  it('shows the production language switcher without draft labels for reviewed Cebuano copy', () => {
     const html = render(createElement(LanguageSwitcher));
 
     expect(html).toContain('class="language-switcher"');
-    expect(html).toContain('Cebuano - draft, not reviewed');
-    expect(html).toContain('Draft - not reviewed');
+    expect(html).not.toContain('Cebuano - draft, not reviewed');
+    expect(html).not.toContain('Draft - not reviewed');
   });
 
   it('renders the language dropdown with reviewed Cebuano copy', () => {

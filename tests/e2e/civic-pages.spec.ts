@@ -1489,9 +1489,28 @@ test('footer shows source guidance, correction contact, license, and contributio
     'Community-run, unofficial site; not a government website.'
   );
   await expect(footer).toContainText('Public records link to sources where available.');
-  await expect(footer).toContainText('Cost to the people of Ubay: ₱0');
+  const contribution = footer.locator('.footer-contribution');
+  await expect(contribution).toContainText('Cost to the people of Ubay:');
+  await expect(contribution.locator('.footer-cost-value')).toHaveText('₱0');
   await expect(footer).toContainText('© 2027 Better Ubay contributors');
   await expect(footer).toContainText('Website code is MIT-licensed');
+
+  const municipalContact = footer.locator('.footer-municipal-contact');
+  await expect(municipalContact).toContainText(
+    'Barangay Poblacion, Ubay, Philippines, 06315'
+  );
+  await expect(
+    municipalContact.getByRole('link', { name: 'lguofubay@gmail.com' })
+  ).toHaveAttribute('href', 'mailto:lguofubay@gmail.com');
+  const municipalFacebookLink = municipalContact.getByRole('link', {
+    name: 'Official Facebook Page',
+  });
+  await expect(municipalFacebookLink).toHaveAttribute(
+    'href',
+    'https://www.facebook.com/municipalityofubay/'
+  );
+  await expect(municipalFacebookLink).toHaveAttribute('target', '_blank');
+  await expect(municipalFacebookLink).toHaveAttribute('rel', 'noreferrer');
 
   const githubLink = footer.getByRole('link', {
     name: 'Contribute code to Better Ubay on GitHub',
@@ -1503,8 +1522,18 @@ test('footer shows source guidance, correction contact, license, and contributio
   await expect(githubLink).toHaveAttribute('target', '_blank');
 
   await expect(
-    footer.getByRole('link', { name: 'Email for corrections' })
+    footer.getByRole('link', { name: 'Email for corrections or concerns' })
   ).toHaveAttribute('href', 'mailto:better-ubay@proton.me');
+  await expect(municipalFacebookLink).toHaveCSS('min-height', '44px');
+  const contributionText = await contribution.innerText();
+  expect(contributionText.indexOf('Cost to the people of Ubay:')).toBeLessThan(
+    contributionText.indexOf('Email for corrections or concerns')
+  );
+  expect(
+    contributionText.indexOf('Email for corrections or concerns')
+  ).toBeLessThan(
+    contributionText.indexOf('Contribute code to Better Ubay on GitHub')
+  );
 });
 
 test('corrections page provides the maintainer-supplied email', async ({
@@ -1519,15 +1548,29 @@ test('corrections page provides the maintainer-supplied email', async ({
   await expect(page.locator('main')).toContainText(
     'not government feedback or complaints'
   );
+  await page.setViewportSize({ width: 360, height: 800 });
+  const emergencyLink = page.getByRole('link', {
+    name: 'View emergency contacts',
+  });
+  await expect(emergencyLink).toHaveAttribute('href', '/emergency');
+  const emergencyLinkBox = await emergencyLink.boundingBox();
+  expect(emergencyLinkBox?.height).toBeGreaterThanOrEqual(44);
+
+  await page.goto('/ceb/corrections');
+  await expect(
+    page.getByRole('link', { name: 'Tan-awa ang mga kontak sa emerhensya' })
+  ).toHaveAttribute('href', '/ceb/emergency');
 });
 
 test('trust notice links to the official Ubay Facebook Page', async ({
   page,
 }) => {
   await page.goto('/');
-  const facebookLink = page.getByRole('link', {
-    name: 'Official Facebook Page',
-  });
+  const facebookLink = page
+    .getByRole('complementary', { name: 'Portal status' })
+    .getByRole('link', {
+      name: 'Official Facebook Page',
+    });
 
   await expect(facebookLink).toHaveAttribute(
     'href',
@@ -2390,7 +2433,7 @@ test('service result order matches across home, header, search, and services', a
   }
 });
 
-test('language switcher exposes draft labels while Cebuano copy awaits review', async ({
+test('language switcher presents reviewed Cebuano copy without draft labels', async ({
   page,
 }) => {
   await page.goto('/');
@@ -2401,14 +2444,17 @@ test('language switcher exposes draft labels while Cebuano copy awaits review', 
   await page.locator('.language-trigger').click();
   const menuLink = page.locator('.language-menu a');
   await expect(menuLink).toBeVisible();
-  await expect(menuLink).toContainText('Draft - not reviewed');
-  await expect(menuLink).toHaveAttribute('aria-label', /draft, not reviewed/i);
+  await expect(menuLink).not.toContainText('Draft - not reviewed');
+  await expect(menuLink).not.toHaveAttribute(
+    'aria-label',
+    /draft, not reviewed/i
+  );
 
   await page.goto('/ceb');
   await waitForHydration(page);
   await expect(page.locator('.language-switcher')).toHaveCount(1);
   await expect(page.locator('.language-switcher')).toBeVisible();
-  await expect(page.locator('.language-trigger')).toContainText(
+  await expect(page.locator('.language-trigger')).not.toContainText(
     'Draft - not reviewed'
   );
 });
