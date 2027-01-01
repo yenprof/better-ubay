@@ -1592,6 +1592,23 @@ test('footer places municipal contacts beside the brand and retains the GitHub l
     expect(contactSpacing?.linkGap).toBeGreaterThanOrEqual(0);
     expect(contactSpacing?.linkGap).toBeLessThanOrEqual(12);
     expect(contactSpacing?.linkTopDelta).toBeLessThan(1);
+
+    const contributionCenterOffset = await footer
+      .locator('.footer-inner')
+      .evaluate(element => {
+        const contribution = element.querySelector('.footer-contribution');
+        if (!(contribution instanceof HTMLElement)) {
+          return null;
+        }
+
+        const inner = element.getBoundingClientRect();
+        const box = contribution.getBoundingClientRect();
+        return Math.abs(
+          box.left + box.width / 2 - (inner.left + inner.width / 2)
+        );
+      });
+    expect(contributionCenterOffset).not.toBeNull();
+    expect(contributionCenterOffset).toBeLessThan(1);
   }
 });
 

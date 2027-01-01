@@ -3500,6 +3500,12 @@ main {
   border-bottom: 1px solid rgb(255 255 255 / 12%);
 }
 
+@media (min-width: 1130px) {
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 280px) minmax(0, 1fr);
+  }
+}
+
 .footer-brand {
   display: flex;
   align-items: flex-start;
